@@ -3,13 +3,29 @@
    (pink → navy in hue order), filters them by what the person picked in onboarding, and adds a clinic finder. */
 (function(){
 /* ---------- copy ---------- */
-Object.assign(STR.en,{what:'What is a mammogram?',why:'Why do I need one?',steps:'What happens, step by step',time:'How long does it take?',where:'Where can I get one?',cost:'How much does it cost?',costQ:'How much does it cost?',
+Object.assign(STR.en,{
+ forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
+ g0T:'You don’t need routine mammograms yet.',g0B:'Get to know how your breasts normally look and feel, and tell a doctor about any changes.',
+ g1T:'Mammograms usually start at 40.',g1B:'Use these years to learn your family history. If your risk is high, your doctor may suggest starting sooner.',
+ g2T:'It’s time to start: once every 2 years.',g2B:'Screening every 2 years from age 40 finds cancer early, when it’s easiest to treat.',
+ g3T:'Keep going: once every 2 years until 74.',g3B:'Regular mammograms catch changes early. After 75, decide with your doctor.',
+ gxT:'Most women should get a mammogram every 2 years from 40 to 74.',gxB:'It can find cancer early, often before you can feel a lump.',
+ gFam:'With your family history, ask your doctor if you should start earlier or go more often.',
+ what:'What is a mammogram?',why:'Why do I need one?',steps:'What happens, step by step',time:'How long does it take?',where:'Where can I get one?',cost:'How much does it cost?',costQ:'How much does it cost?',
  forYou:'Picked for you',allTopics:n=>`See all ${n} topics`,fewer:'Show my picks only',
  findT:'Find screening near me',findH:'Enter your ZIP code or address to see places in Kern County that offer mammograms.',findPh:'ZIP code or address',findGo:'Search',
  near:q=>`Near ${q}`,places:n=>`${n} places`,call:'Call',dir:'Directions',ewc:'You may qualify for a free mammogram through Every Woman Counts. Ask when you call.',
  tag3d:'3D mammogram',tagWomen:'Women’s center',tagEve:'Evening & weekend hours',tagScreen:'Screening mammogram',tagSlide:'Sliding-scale fees',tagUnins:'Uninsured welcome',tagRef:'Ask for a referral',tagAll:'Serves everyone',
  addr3:'3 locations in Bakersfield',findEmpty:'Type a ZIP code or address first'});
-Object.assign(STR.es,{what:'¿Qué es una mamografía?',why:'¿Por qué la necesito?',steps:'Qué pasa, paso a paso',time:'¿Cuánto tarda?',where:'¿Dónde me la hago?',cost:'¿Cuánto cuesta?',costQ:'¿Cuánto cuesta?',
+Object.assign(STR.es,{
+ forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
+ g0T:'Todavía no necesitas mamografías de rutina.',g0B:'Conoce cómo se ven y se sienten tus senos normalmente y cuéntale a un médico cualquier cambio.',
+ g1T:'Las mamografías suelen empezar a los 40.',g1B:'Aprovecha para conocer tu historial familiar. Si tu riesgo es alto, tu médico podría sugerir empezar antes.',
+ g2T:'Es hora de empezar: una vez cada 2 años.',g2B:'Hacerla cada 2 años desde los 40 detecta el cáncer temprano, cuando es más fácil de tratar.',
+ g3T:'Sigue: una vez cada 2 años hasta los 74.',g3B:'Las mamografías regulares detectan cambios a tiempo. Después de los 75, decide con tu médico.',
+ gxT:'La mayoría de las mujeres debe hacerse una mamografía cada 2 años de los 40 a los 74.',gxB:'Puede detectar el cáncer temprano, a menudo antes de sentir un bulto.',
+ gFam:'Por tu historial familiar, pregunta a tu médico si debes empezar antes o ir más seguido.',
+ what:'¿Qué es una mamografía?',why:'¿Por qué la necesito?',steps:'Qué pasa, paso a paso',time:'¿Cuánto tarda?',where:'¿Dónde me la hago?',cost:'¿Cuánto cuesta?',costQ:'¿Cuánto cuesta?',
  forYou:'Elegido para ti',allTopics:n=>`Ver los ${n} temas`,fewer:'Solo mis temas',
  findT:'Encuentra dónde hacerte la mamografía',findH:'Escribe tu código postal o dirección para ver lugares en el condado de Kern.',findPh:'Código postal o dirección',findGo:'Buscar',
  near:q=>`Cerca de ${q}`,places:n=>`${n} lugares`,call:'Llamar',dir:'Cómo llegar',ewc:'Podrías calificar para una mamografía gratis con Every Woman Counts. Pregunta al llamar.',
@@ -62,6 +78,12 @@ const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:
 
 /* ---------- styles ---------- */
 const css=`
+.bf-age{background:var(--pearl);border-radius:20px;padding:16px 18px 14px;margin-bottom:14px}
+.bf-age .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.bf-age h3{margin-top:10px;font-size:18px;font-weight:700;line-height:1.25;color:var(--nightfall)}
+.bf-age p{margin-top:6px;font-size:14px;font-weight:500;line-height:1.4;color:var(--ink-slate)}
+.bf-age .fam{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:14px;background:#f0fdb5;color:var(--nightfall);font-size:13px;font-weight:600;line-height:1.35}
+.bf-age small{display:block;margin-top:10px;font-size:11px;font-weight:500;color:rgba(107,111,146,.8)}
 .bf-fold{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;text-transform:inherit;color:inherit}
 .bf-fchev{width:32px;height:32px;border-radius:50%;background:var(--pearl);display:flex;align-items:center;justify-content:center;transition:transform .24s cubic-bezier(.23,1,.32,1)}
 .bf-fchev.up{transform:rotate(180deg)}
@@ -147,10 +169,14 @@ function reveal(){setTimeout(()=>{const r=app.querySelector('#bf-res'),sc=app.qu
 document.addEventListener('submit',e=>{if(e.target.id!=='bf-near')return;e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v){toast(t('findEmpty'));return}S.near=v;render();reveal()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a&&window.top!==window)toast(t('calling')?t('calling',a.dataset.call):a.dataset.call)});
 
+/* age-based guidance on "Why do I need one?" (USPSTF 2024: every 2 years, ages 40–74) */
+function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i;
+ return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${i==null?t('forAll'):t('forYouAge',t(a.age))}</span>
+ <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam">${check('#1d2567',14)}<span>${t('gFam')}</span></div>`:''}<small>${t('src')}</small></div>`}
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
 /* topic page: no title text next to the back button */
-const _vt=V.topic;V.topic=function(){const tp=TOPICS.find(o=>o.id===S.topic)||TOPICS[0],keep=PEOPLE.map(p=>p.bg);PEOPLE.forEach(p=>{p.bg=tp.bg});const html=_vt();PEOPLE.forEach((p,i)=>{p.bg=keep[i]});return html.replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
+const _vt=V.topic;V.topic=function(){const tp=TOPICS.find(o=>o.id===S.topic)||TOPICS[0],keep=PEOPLE.map(p=>p.bg);PEOPLE.forEach(p=>{p.bg=tp.bg});let html=_vt();PEOPLE.forEach((p,i)=>{p.bg=keep[i]});if(tp.id==='why')html=html.replace('<div class="scroll" style="top:247px;padding:0 16px 170px">',m=>m+ageCard(tp));return html.replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
 /* playlist sheet mirrors the topics on Home, in the same colors and shapes */
 window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTopics)?Q:p,clk=window.bfClk?bfClk():{};
  if(!show.some(q=>q.id===S.open))S.open=show[0].id;
@@ -175,10 +201,11 @@ const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){OB=JSON.parse(JSON
 const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip();return _skip()};
 /* a review preset that shows the filtered Home */
 PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
+PRESETS['why-age']={s:'topic',topic:'why',ans:{age:'age2',fam:'fam0',top:['top1']}};
 PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
-GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me']);
+GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['why-age','Why do I need one? (age 40–49)']);
 
-if(frameId&&(frameId==='home-picked'||frameId==='home-find')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
 else if(frameId&&S)render();
 else shell();
 })();
