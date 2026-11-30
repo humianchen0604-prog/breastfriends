@@ -173,7 +173,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if
 /* age-based guidance on "Why do I need one?" (USPSTF 2024: every 2 years, ages 40–74) */
 function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i;
  return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')} · ${i==null?t('forAll'):t(a.age)}</span>
- <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam"><span>${t('gFam')}</span></div>`:''}</div>`}
+ <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 40%,#fff)"><span>${t('gFam')}</span></div>`:''}</div>`}
 /* "Insights" on every topic page, tailored to onboarding answers */
 const X=(en,es)=>({en,es});
 const SRC={usp:X('U.S. Preventive Services Task Force, 2024','U.S. Preventive Services Task Force, 2024'),
@@ -181,15 +181,12 @@ const SRC={usp:X('U.S. Preventive Services Task Force, 2024','U.S. Preventive Se
  ewc:X('CA Dept. of Health Care Services','CA Dept. of Health Care Services')};
 const INS={
  what:a=>({T:X('A quick, low-dose X-ray of your breasts.','Una radiografía rápida y de dosis baja de los senos.'),
-   B:X('A tech takes pictures of each breast to look for changes too small to feel.','Una técnica toma imágenes de cada seno para buscar cambios demasiado pequeños para sentirlos.'),
-   N:a.last==='last0'?X('Your first one becomes the baseline that later mammograms are compared to.','La primera sirve de referencia para comparar las siguientes.'):null}),
+   B:X('A tech takes pictures of each breast to look for changes too small to feel.','Una técnica toma imágenes de cada seno para buscar cambios demasiado pequeños para sentirlos.')}),
  why:null,
  steps:a=>({T:X('Check in, change, a few quick pictures, done.','Te registras, te cambias, unas fotos rápidas y listo.'),
-   B:X('You undress from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Te quitas la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.'),
-   N:X('Skip deodorant, lotion or powder that day. They can show up on the pictures.','Ese día no uses desodorante, crema ni talco. Pueden salir en las imágenes.')}),
+   B:X('You undress from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Te quitas la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.')}),
  hurt:a=>({T:X('Most women feel pressure, not pain.','La mayoría siente presión, no dolor.'),
-   B:X('Each squeeze lasts only a few seconds and stops as soon as the plate lifts.','Cada presión dura solo unos segundos y termina al levantar la placa.'),
-   N:a.age==='age3'?null:X('Breasts can be more tender around your period. Try booking the week after.','Los senos pueden estar más sensibles cerca del periodo. Intenta agendar la semana después.')}),
+   B:X('Each squeeze lasts only a few seconds and stops as soon as the plate lifts.','Cada presión dura solo unos segundos y termina al levantar la placa.')}),
  time:a=>({T:X('Usually under an hour, start to finish.','Normalmente menos de una hora en total.'),
    B:X('Most of it is check-in and changing. The pictures take just a few minutes.','Casi todo es registro y cambiarte. Las imágenes toman solo unos minutos.'),
    N:a.last==='last0'?X('Bring your ID and insurance card, and arrive a little early for paperwork.','Lleva tu identificación y tarjeta de seguro, y llega un poco antes para los papeles.'):null}),
@@ -209,9 +206,9 @@ const INS={
    return low?{T:X('Start with a community clinic.','Empieza con una clínica comunitaria.'),B:X('Clinica Sierra Vista and Omni Family Health in Bakersfield charge based on income and welcome people without insurance.','Clinica Sierra Vista y Omni Family Health en Bakersfield cobran según tus ingresos y atienden a personas sin seguro.'),go:1}
      :{T:X('5 places in Kern County take mammogram appointments.','5 lugares en el condado de Kern hacen mamografías.'),B:X('Several offer 3D mammograms, and Quest Imaging has evening and weekend hours.','Varios ofrecen mamografía 3D, y Quest Imaging abre tardes y fines de semana.'),go:1}}};
 function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c=f(a);
- const ctx=c.chipX?L(c.chipX):(a.age?t(a.age):'');
+ const ctx=c.chipX?L(c.chipX):'';
  return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')}${ctx?` · ${ctx}`:''}</span>
- <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam"><span>${L(c.N)}</span></div>`:''}
+ <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 40%,#fff)"><span>${L(c.N)}</span></div>`:''}
  ${c.go?`<button class="bf-go press" style="height:40px;margin-top:12px;font-size:14px" data-a="gofind">${t('findT')}</button>`:''}</div>`}
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
