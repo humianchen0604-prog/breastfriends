@@ -169,7 +169,7 @@ Object.assign(ACT,{
 });
 
 /* keep the layout fitted after any render on these screens */
-const _render=render;render=function(anim){_render(anim);if(S&&S.s==='onboard')fit()};
+const _render=render;render=function(anim){if(S&&S.s==='onboard'&&(S.ob||0)===0)anim='';_render(anim);if(S&&S.s==='onboard')fit()};
 
 /* ---------- review board + clickable entry ---------- */
 const sel={age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
