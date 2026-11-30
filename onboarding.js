@@ -14,7 +14,7 @@ Object.assign(STR.en,{
  pay0:'I have my own insurance',pay1:'Medi-Cal or Medicare',pay2:'No insurance',pay2s:'Free screenings may be available',pay3:'I’m not sure',
  obTopQ:'What do you want to know first?',obTopH:'Pick any. We’ll start your playlist with these.',
  top0:'What is a mammogram?',top1:'Why do I need a mammogram?',top2:'What happens, step by step',top3:'Does it hurt?',top4:'How long does it take?',top5:'How much does it cost?',top6:'Where can I get one?',
- obDone:'Your playlist is ready'});
+ obDone:'Your playlist is ready',building:'Building your playlist'});
 Object.assign(STR.es,{
  obHead:'Aprende sobre la mamografía con historias reales.',obStart:'Comenzar',skip:'Omitir',cont:'Continuar',build:'Crear mi lista',noSay:'Prefiero no decirlo',
  obAgeQ:'¿Cuántos años tienes?',obAgeH:'Te mostraremos historias y pasos que van contigo.',
@@ -27,14 +27,16 @@ Object.assign(STR.es,{
  pay0:'Tengo mi propio seguro',pay1:'Medi-Cal o Medicare',pay2:'Sin seguro',pay2s:'Puede haber mamografías gratis',pay3:'No estoy segura',
  obTopQ:'¿Qué quieres saber primero?',obTopH:'Elige las que quieras. Tu lista empieza con estas.',
  top0:'¿Qué es una mamografía?',top1:'¿Por qué necesito una?',top2:'Qué pasa, paso a paso',top3:'¿Duele?',top4:'¿Cuánto tarda?',top5:'¿Cuánto cuesta?',top6:'¿Dónde me la hago?',
- obDone:'Tu lista está lista'});
+ obDone:'Tu lista está lista',building:'Creando tu lista'});
 
 /* ---------- styles (Figma values, Pangram) ---------- */
 const css=`
 .ob{position:absolute;inset:0;background:var(--sand);font-family:var(--pg)}
 .ob-hero{position:absolute;left:0;top:0;width:390px;height:400px;background:var(--nightfall);overflow:hidden;display:block}
-.ob-fall{transform-box:fill-box;transform-origin:50% 100%;animation:obfall 1.25s both}
-.ob-s1{animation-delay:.08s;--r:-14deg}.ob-s2{animation-delay:.26s;--r:10deg}.ob-s3{animation-delay:.42s;--r:-18deg}
+.ob-fall{transform-box:fill-box;transform-origin:50% 100%;animation:obfall 1.05s both}
+.ob-s1{animation-delay:0s;--r:-14deg}.ob-s2{animation-delay:.07s;--r:10deg}.ob-s3{animation-delay:.14s;--r:-18deg}
+.ob-big{animation:obtitle .75s var(--ease) .42s both}
+@keyframes obtitle{from{opacity:0;transform:translateY(28px)}}
 @keyframes obfall{
  0%{transform:translateY(-560px) rotate(var(--r));animation-timing-function:cubic-bezier(.55,0,1,.45)}
  58%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
@@ -77,6 +79,18 @@ const css=`
 .ob-body.out-l>*,.ob-body.out-r>*{pointer-events:none}
 @keyframes obinR{from{transform:translateX(60px);opacity:0}}@keyframes obinL{from{transform:translateX(-60px);opacity:0}}
 @keyframes oboutL{to{transform:translateX(-60px);opacity:0}}@keyframes oboutR{to{transform:translateX(60px);opacity:0}}
+.ob-build{display:block}
+.ob-spin{position:absolute;left:161px;top:343px;width:69px;height:68px;animation:obpop .5s cubic-bezier(.23,1,.32,1) both}
+.ob-spin svg{display:block;animation:obspin 1.6s cubic-bezier(.77,0,.175,1) .25s infinite;transform-origin:50% 50%}
+@keyframes obspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.86)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes obpop{from{opacity:0;transform:scale(.9)}}
+.ob-load{position:absolute;left:94px;top:427px;width:201px;font-size:24px;font-weight:600;line-height:1.125;text-align:center;letter-spacing:-.24px;color:var(--nightfall);
+ background:linear-gradient(100deg,#1d2567 0%,#1d2567 38%,#9faff8 50%,#1d2567 62%,#1d2567 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ animation:obpop .5s cubic-bezier(.23,1,.32,1) .08s both,obshine 1.8s linear .4s infinite}
+@keyframes obshine{from{background-position:100% 0}to{background-position:-50% 0}}
+.layer.ob-fade{animation:obfade .3s cubic-bezier(.23,1,.32,1)}
+@keyframes obfade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ob-spin svg{animation:none!important}.ob-load{animation:none!important;-webkit-text-fill-color:currentColor;background:none}}
 .ob-dash{display:inline-block;width:.34em;height:.1em;margin:0 .16em;border-radius:.05em;background:currentColor;vertical-align:.32em}
 .ob-tile span{display:block;width:110px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.52px;opacity:.85}
 .ob-tile .ob-ck{position:absolute;left:137px;top:14px}
@@ -92,6 +106,7 @@ const CK_ON='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle c
 const CK_OFF='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.75" fill="none" stroke="#1D2567" stroke-opacity=".22" stroke-width="2.5"/></svg>';
 const CK_TILE='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1D2567"/><circle cx="13" cy="13" r="12.25" fill="none" stroke="#F4F1EC" stroke-width="1.5"/><path d="M7.5 13.5l3.6 3.6L18.5 9.6" stroke="#F4F1EC" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const QUAD='<svg viewBox="67 0 68.8 68" width="69" height="68"><g fill="#E56296"><circle cx="85.35" cy="18.35" r="18.35"/><circle cx="117.45" cy="18.35" r="18.35"/><circle cx="85.35" cy="49.65" r="18.35"/><circle cx="117.45" cy="49.65" r="18.35"/></g></svg>';
 const HERO='<svg class="ob-hero" viewBox="0 0 390 400" aria-hidden="true"><g class="ob-fall ob-s1"><path d="M35.7723 256.65C75.0272 271.842 111.899 271.109 118.128 255.013C124.357 238.918 97.5844 213.554 58.3295 198.363C19.0746 183.171 -17.7973 183.904 -24.0263 200C-30.2553 216.096 -3.48258 241.459 35.7723 256.65Z" fill="#9AB0FE"/><path d="M18.4038 301.531C57.6586 316.722 94.5306 315.989 100.76 299.894C106.989 283.798 80.2159 258.434 40.961 243.243C1.70611 228.051 -35.1659 228.784 -41.3949 244.88C-47.6239 260.976 -20.8511 286.339 18.4038 301.531Z" fill="#9AB0FE"/><path d="M1.0352 346.411C40.2901 361.603 77.162 360.87 83.3911 344.774C89.6201 328.678 62.8473 303.315 23.5924 288.123C-15.6625 272.932 -52.5344 273.665 -58.7634 289.76C-64.9924 305.856 -38.2197 331.22 1.0352 346.411Z" fill="#9AB0FE"/></g><g class="ob-fall ob-s2"><path d="M322.277 333.792L322.277 333.79C322.277 321.204 312.074 311 299.487 311L240.79 311C228.204 311 218 321.204 218 333.79L218 333.792C218 346.379 228.204 356.583 240.79 356.583L299.487 356.583C312.074 356.583 322.277 346.379 322.277 333.792Z" fill="#D8EFFB"/><path d="M322.277 376.681L322.277 376.68C322.277 364.093 312.074 353.889 299.487 353.889L240.79 353.889C228.204 353.889 218 364.093 218 376.68L218 376.681C218 389.268 228.204 399.472 240.79 399.472L299.487 399.472C312.074 399.472 322.277 389.268 322.277 376.681Z" fill="#D8EFFB"/></g><g class="ob-fall ob-s3"><path d="M339.518 219.716C356.391 216.049 367.097 199.399 363.431 182.525C359.765 165.652 343.114 154.946 326.241 158.613C309.368 162.279 298.662 178.93 302.328 195.803C305.994 212.676 322.645 223.382 339.518 219.716Z" fill="#EFF1B6"/><path d="M392.976 208.1C409.849 204.433 420.555 187.783 416.888 170.909C413.222 154.036 396.571 143.33 379.698 146.997C362.825 150.663 352.119 167.314 355.785 184.187C359.452 201.06 376.102 211.766 392.976 208.1Z" fill="#EFF1B6"/><path d="M350.844 271.838C367.717 268.171 378.423 251.521 374.757 234.648C371.09 217.775 354.44 207.068 337.567 210.735C320.694 214.401 309.987 231.052 313.654 247.925C317.32 264.798 333.971 275.504 350.844 271.838Z" fill="#EFF1B6"/><path d="M404.301 260.222C421.175 256.555 431.881 239.905 428.214 223.032C424.548 206.159 407.897 195.452 391.024 199.119C374.151 202.785 363.445 219.436 367.111 236.309C370.778 253.182 387.428 263.888 404.301 260.222Z" fill="#EFF1B6"/></g></svg>';
 
 /* ---------- steps ---------- */
@@ -118,6 +133,7 @@ V.onboard=function(){const n=S.ob||0,a=A();
  if(n===0)return `<div class="ob">${HERO}<div class="ob-brand">Breast Friends</div>
   <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
   <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
+ if(n===6)return `<div class="ob ob-build" role="status" aria-live="polite"><div class="ob-spin" aria-hidden="true">${QUAD}</div><h1 class="ob-load" data-t="${t('building')}">${t('building')}</h1></div>`;
  const s=STEPS[n];
  if(n===1)return `<div class="ob"><div class="ob-body">${question(s)}
   <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div></div>${header(1)}
@@ -142,10 +158,12 @@ function step(n,dir){const from=S.ob||0;S.ob=n;const ob=app.querySelector('.ob')
  ob.querySelectorAll('.ob-cta').forEach(c=>c.remove());nob.querySelectorAll('.ob-cta').forEach(c=>ob.appendChild(c));
  const nb=nob.querySelector('.ob-body');old.classList.add(dir>0?'out-l':'out-r');nb.classList.add(dir>0?'in-r':'in-l');old.after(nb);fit(nb);
  let gone=false;const rm=()=>{if(!gone){gone=true;old.remove()}};old.addEventListener('animationend',rm);setTimeout(rm,450)}
-function finish(){S.onboarded=true;hist=[];S.s='home';S.sheet=null;render('push');syncRail();setTimeout(()=>toast(t('obDone')),260)}
+function finish(){S.onboarded=true;hist=[];S.s='home';S.sheet=null;render('push');syncRail()}
+let buildT;
+function build(){S.ob=6;render('ob-fade');clearTimeout(buildT);buildT=setTimeout(()=>{if(S.s==='onboard'&&S.ob===6)finish()},2600)}
 Object.assign(ACT,{
- obnext(){const n=S.ob||0;if(n>=5)return finish();step(nextOf(n),1)},
- obback(){const n=S.ob||0;if(n<=0)return;step(prevOf(n),-1)},
+ obnext(){const n=S.ob||0;if(n>=6)return;if(n===5)return build();step(nextOf(n),1)},
+ obback(){const n=S.ob||0;if(n<=0||n>=6)return;step(prevOf(n),-1)},
  obskip(){finish()},
  obnosay(){A().age=null;step(nextOf(1),1)},
  obpick(v){const[k,val]=v.split(':'),a=A();
@@ -164,8 +182,9 @@ Object.assign(PRESETS,{
  'ob-family':{s:'onboard',ob:2,ans:{age:sel.age,fam:sel.fam,top:[]}},
  'ob-last':{s:'onboard',ob:3,ans:{age:sel.age,fam:sel.fam,last:sel.last,top:[]}},
  'ob-coverage':{s:'onboard',ob:4,ans:{age:sel.age,fam:sel.fam,last:sel.last,pay:sel.pay,top:[]}},
- 'ob-topics':{s:'onboard',ob:5,ans:{...sel}}});
-GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-age','Age'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first']]]);
+ 'ob-topics':{s:'onboard',ob:5,ans:{...sel}},
+ 'ob-building':{s:'onboard',ob:6,ans:{...sel}}});
+GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-age','Age'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first'],['ob-building','Building your playlist']]]);
 // the clickable prototype starts at the welcome screen; history for the onboarding screens is linear
 const _load=load;load=function(id){_load(id);if(S.s==='onboard'){hist=[];if(id==='ob-welcome')S.ans={top:[]};fit()}};
 current='ob-welcome';

@@ -1,0 +1,143 @@
+/* Breast Friends — Home driven by onboarding + "Find screening near me".
+   Loads after onboarding.js. Replaces the five Home topics with the seven first-timer questions
+   (pink → navy in hue order), filters them by what the person picked in onboarding, and adds a clinic finder. */
+(function(){
+/* ---------- copy ---------- */
+Object.assign(STR.en,{what:'What is a mammogram?',why:'Why do I need one?',steps:'What happens, step by step',time:'How long does it take?',where:'Where can I get one?',cost:'How much does it cost?',costQ:'How much does it cost?',
+ forYou:'Picked for you',allTopics:n=>`See all ${n} topics`,fewer:'Show my picks only',
+ findT:'Find screening near me',findH:'Enter your ZIP code or address to see places in Kern County that offer mammograms.',findPh:'ZIP code or address',findGo:'Search',
+ near:q=>`Near ${q}`,places:n=>`${n} places`,call:'Call',dir:'Directions',ewc:'You may qualify for a free mammogram through Every Woman Counts. Ask when you call.',
+ tag3d:'3D mammogram',tagWomen:'Women’s center',tagEve:'Evening & weekend hours',tagScreen:'Screening mammogram',tagSlide:'Sliding-scale fees',tagUnins:'Uninsured welcome',tagRef:'Ask for a referral',tagAll:'Serves everyone',
+ addr3:'3 locations in Bakersfield',findEmpty:'Type a ZIP code or address first'});
+Object.assign(STR.es,{what:'¿Qué es una mamografía?',why:'¿Por qué la necesito?',steps:'Qué pasa, paso a paso',time:'¿Cuánto tarda?',where:'¿Dónde me la hago?',cost:'¿Cuánto cuesta?',costQ:'¿Cuánto cuesta?',
+ forYou:'Elegido para ti',allTopics:n=>`Ver los ${n} temas`,fewer:'Solo mis temas',
+ findT:'Encuentra dónde hacerte la mamografía',findH:'Escribe tu código postal o dirección para ver lugares en el condado de Kern.',findPh:'Código postal o dirección',findGo:'Buscar',
+ near:q=>`Cerca de ${q}`,places:n=>`${n} lugares`,call:'Llamar',dir:'Cómo llegar',ewc:'Podrías calificar para una mamografía gratis con Every Woman Counts. Pregunta al llamar.',
+ tag3d:'Mamografía 3D',tagWomen:'Centro para mujeres',tagEve:'Horario de tarde y fin de semana',tagScreen:'Mamografía de detección',tagSlide:'Tarifa según ingresos',tagUnins:'Sin seguro, bienvenida',tagRef:'Pide una referencia',tagAll:'Atiende a todas',
+ addr3:'3 sedes en Bakersfield',findEmpty:'Escribe primero un código postal o dirección'});
+if(STR.pa)Object.assign(STR.pa,{what:'ਮੈਮੋਗ੍ਰਾਮ ਕੀ ਹੈ?',why:'ਮੈਨੂੰ ਇਸਦੀ ਲੋੜ ਕਿਉਂ ਹੈ?',steps:'ਕੀ ਹੁੰਦਾ ਹੈ, ਕਦਮ-ਦਰ-ਕਦਮ',time:'ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?',where:'ਮੈਂ ਕਿੱਥੇ ਕਰਵਾ ਸਕਦੀ ਹਾਂ?',cost:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ?',costQ:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ?'});
+
+/* ---------- shapes (Figma vocabulary: quads, pills, waves, stacks) ---------- */
+const SH={
+ quad:c=>`<svg viewBox="0 0 75 75" width="100%" height="100%"><g fill="${c}"><circle cx="20" cy="20" r="20"/><circle cx="55" cy="20" r="20"/><circle cx="20" cy="55" r="20"/><circle cx="55" cy="55" r="20"/></g></svg>`,
+ pills:c=>`<svg viewBox="0 0 76 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="39" height="90" rx="19.5"/><rect x="37" y="0" width="39" height="90" rx="19.5"/></g></svg>`,
+ waves:c=>`<svg viewBox="0 0 86 90" width="100%" height="100%"><g fill="${c}"><ellipse cx="43" cy="17.5" rx="43" ry="17.5"/><ellipse cx="43" cy="45" rx="43" ry="17.5"/><ellipse cx="43" cy="72.5" rx="43" ry="17.5"/></g></svg>`,
+ stack:c=>`<svg viewBox="0 0 104 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="104" height="46" rx="23"/><rect x="0" y="43" width="104" height="47" rx="23"/></g></svg>`,
+ combs:c=>`<svg viewBox="0 0 76 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="30" height="110" rx="15"/><rect x="23" y="0" width="30" height="110" rx="15"/><rect x="46" y="0" width="30" height="110" rx="15"/></g></svg>`};
+/* order = onboarding order = hue order (pink → navy) */
+const Q=[
+ {id:'what',k:'top0',bg:'#e56296',ink:'#f4f1ec',sc:'rgba(244,241,236,.32)',sh:'quad',kw:'what mammogram x-ray qué es radiografía'},
+ {id:'why',k:'top1',bg:'#fb4238',ink:'#f4f1ec',sc:'rgba(240,253,181,.4)',sh:'pills',kw:'why need early porque necesito'},
+ {id:'steps',k:'top2',bg:'#f0fdb5',ink:'#1d2567',sc:'rgba(165,182,222,.7)',sh:'waves',kw:'steps process happens proceso pasos'},
+ {id:'hurt',k:'top3',bg:'#dceff8',ink:'#1d2567',sc:'rgba(181,198,248,.85)',sh:'stack',kw:'pain hurt squeeze dolor duele ਦਰਦ'},
+ {id:'time',k:'top4',bg:'#c4d5f8',ink:'#1d2567',sc:'rgba(159,175,248,.9)',sh:'combs',kw:'time long minutes tiempo tarda'},
+ {id:'cost',k:'top5',bg:'#9faff8',ink:'#1d2567',sc:'rgba(229,98,150,.75)',sh:'quad',kw:'cost price free insurance costo cuesta gratis seguro ਖਰਚਾ ਮੁਫ਼ਤ'},
+ {id:'where',k:'top6',bg:'#1d2567',ink:'#f4f1ec',sc:'rgba(159,175,248,.6)',sh:'pills',kw:'where clinic near van dónde clínica cerca'}];
+
+/* stories per question, re-using the real survivor and clinician videos already in the prototype */
+const VIDEOS=window.VIDEOS,V0=VIDEOS,H0=V0.hurt.slice(),C0=V0.cost.slice(),F0=V0.family,A0=V0.after,G0=V0.getting;
+Object.assign(VIDEOS,{
+ what:[H0[1],H0[2],H0[3]],
+ why:[F0[0],H0[5],A0[3],C0[2]],
+ steps:[H0[2],H0[0],H0[1]],
+ hurt:H0,
+ time:[H0[2],H0[0],H0[3]],
+ cost:C0,
+ where:[G0[0],C0[0],G0[2],G0[1]]});
+const old=TOPICS.filter(x=>!Q.some(q=>q.id===x.id));
+TOPICS.splice(0,TOPICS.length,...Q.map(q=>({id:q.id,bg:q.bg,ink:q.ink,n:VIDEOS[q.id].length,kw:q.kw,icon:'',tile:''})),...old);
+for(const q of Q){
+ SHAPES[q.id]=`<span class="abs" aria-hidden="true" style="left:292px;top:36px;width:80px;height:80px">${SH[q.sh](q.sc)}</span>`;
+ TILE[q.id]=`<span class="abs" aria-hidden="true" style="right:-12px;bottom:-16px;width:72px;height:72px">${SH[q.sh](q.sc)}</span>`;
+ HERO[q.id]=`<span class="abs" aria-hidden="true" style="left:250px;top:-16px;width:140px;height:140px">${SH[q.sh](q.sc)}</span>`}
+
+/* ---------- clinics (public listings, Kern County) ---------- */
+const CLINICS=[
+ {n:'Kern Radiology – Women’s Center',a:'9920 Brimhall Rd, Bakersfield, CA 93312',tel:'6615017180',zip:'93312',tags:['tag3d','tagWomen'],free:false},
+ {n:'Quest Imaging · Adventist Health',a:null,q:'Quest Imaging Adventist Health Bakersfield',tel:'6616335000',zip:'',tags:['tag3d','tagEve'],free:false},
+ {n:'Kern Radiology Old River',a:'9900 Stockdale Hwy, Ste 100, Bakersfield, CA 93311',tel:'6613620126',zip:'93311',tags:['tagScreen','tag3d'],free:false},
+ {n:'Clinica Sierra Vista · 34th Street',a:'2000 Physicians Blvd, Bakersfield, CA 93301',tel:'6616353050',zip:'93301',tags:['tagSlide','tagUnins'],free:true},
+ {n:'Omni Family Health · White Lane',a:'4151 Mexicali Dr, Bakersfield, CA 93313',tel:'8667076664',zip:'93313',tags:['tagSlide','tagAll','tagRef'],free:true}];
+const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d;
+
+/* ---------- styles ---------- */
+const css=`
+.stack .bf-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin:2px 0 8px;border-radius:999px;font-size:15px;font-weight:600;color:var(--nightfall)}
+.stack .bf-sec{margin-top:28px}
+.bf-find{background:var(--pearl);border-radius:24px;padding:20px 16px 16px}
+.bf-find p{font-size:15px;font-weight:500;line-height:1.4;color:var(--ink-slate)}
+.bf-form{display:flex;gap:8px;margin-top:16px}
+.bf-in{flex:1;min-width:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--sand)}
+.bf-in input{flex:1;min-width:0;border:0;background:none;font:500 16px var(--pg);color:var(--nightfall);outline:none}
+.bf-in input::placeholder{color:rgba(107,111,146,.8)}
+.bf-go{height:52px;padding:0 18px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-size:16px;font-weight:600;flex:none}
+.bf-chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bf-chips button{height:32px;padding:0 12px;border-radius:999px;background:var(--sand);font-size:14px;font-weight:600}
+.bf-res{margin-top:12px}
+.bf-res-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 10px;font-size:15px;font-weight:600}
+.bf-res-h span{color:var(--ink-slate);font-weight:500}
+.bf-ewc{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:20px;background:#f8d3e2;color:var(--nightfall);font-size:14px;font-weight:500;line-height:1.35;margin-bottom:10px}
+.bf-cl{background:var(--pearl);border-radius:20px;padding:16px;margin-bottom:10px}
+.bf-cl b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.bf-cl .ad{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.3;color:var(--ink-slate)}
+.bf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bf-tags i{font-style:normal;height:26px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;background:var(--sand);font-size:12px;font-weight:600}
+.bf-tags i.free{background:#f0fdb5}
+.bf-acts{display:flex;gap:8px;margin-top:14px}
+.bf-acts a{flex:1;white-space:nowrap;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.bf-acts .c{flex:1.35;background:var(--nightfall);color:var(--sand)}
+.bf-acts .d{background:var(--sand);color:var(--nightfall)}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+const PIN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b6f92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const PHONE=c=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>`;
+const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2567" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
+const CHEV=up=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2567" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${up?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg>`;
+
+/* answers survive moving around the review rail */
+let OB=null;
+const ans=()=>S.ans||OB||{};
+const picked=()=>{const top=(ans().top)||[];return Q.filter(q=>top.includes(q.k))};
+
+function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
+ let list=CLINICS.slice();
+ if(q){const z=(q.match(/\b9\d{4}\b/)||[])[0];list.sort((x,y)=>((y.zip&&y.zip===z)-(x.zip&&x.zip===z))||(low?(y.free-x.free):0))}
+ else if(low)list.sort((x,y)=>y.free-x.free);
+ const card=c=>{const where=c.a||t('addr3'),mq=encodeURIComponent(c.a||c.q);
+  return `<div class="bf-cl"><b>${c.n}</b><span class="ad">${where}</span>
+  <div class="bf-tags">${c.tags.map(k=>`<i class="${(k==='tagSlide'||k==='tagUnins')?'free':''}">${t(k)}</i>`).join('')}</div>
+  <div class="bf-acts"><a class="c press" href="tel:+1${c.tel}" data-call="${fmtTel(c.tel)}">${PHONE('#f4f1ec')}${fmtTel(c.tel)}</a><a class="d press" href="https://www.google.com/maps/search/?api=1&query=${mq}" target="_blank" rel="noopener">${ARROW}${t('dir')}</a></div></div>`};
+ return `<div class="bf-find"><p>${t('findH')}</p>
+  <form class="bf-form" id="bf-near" role="search"><label class="bf-in">${PIN}<input id="bf-zip" name="zip" inputmode="text" autocomplete="postal-code" placeholder="${t('findPh')}" value="${q?esc(q):''}" aria-label="${t('findPh')}"></label><button class="bf-go press" type="submit">${t('findGo')}</button></form>
+  <div class="bf-chips">${['93301','93312','Arvin','Delano'].map(c=>`<button type="button" data-a="near:${c}">${c}</button>`).join('')}</div></div>
+  ${q?`<div class="bf-res" id="bf-res"><div class="bf-res-h">${t('near',esc(q))}<span>${t('places',list.length)}</span></div>
+   ${low?`<div class="bf-ewc">${check('#1d2567',16)}<span>${t('ewc')}</span></div>`:''}${list.map(card).join('')}</div>`:''}`}
+
+V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
+ return `${apphead(t('hello'))}
+ <div class="scroll" style="top:123px"><div class="stack"><h2>${p.length&&!S.allTopics?t('forYou'):t('mam')}</h2>
+ ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
+ ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
+ <h2 class="bf-sec">${t('findT')}</h2>${finder()}
+ </div></div>${playbar()}${tabbar('home')}`};
+
+Object.assign(ACT,{
+ alltopics(){S.allTopics=!S.allTopics;render()},
+ near(v){S.near=v;render();reveal()}});
+function reveal(){setTimeout(()=>{const r=app.querySelector('#bf-res'),sc=app.querySelector('.scroll');if(r&&sc)sc.scrollTo({top:r.offsetTop-12,behavior:'smooth'})},30)}
+document.addEventListener('submit',e=>{if(e.target.id!=='bf-near')return;e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v){toast(t('findEmpty'));return}S.near=v;render();reveal()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a&&window.top!==window)toast(t('calling')?t('calling',a.dataset.call):a.dataset.call)});
+
+/* remember onboarding answers when it finishes */
+const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5)OB=JSON.parse(JSON.stringify(S.ans||{}));return _fin()};
+const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));return _skip()};
+/* a review preset that shows the filtered Home */
+PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
+PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
+GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me']);
+
+if(frameId&&(frameId==='home-picked'||frameId==='home-find')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+else if(frameId&&S)render();
+else shell();
+})();
