@@ -173,7 +173,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if
 /* age-based guidance on "Why do I need one?" (USPSTF 2024: every 2 years, ages 40–74) */
 function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i;
  return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')} · ${i==null?t('forAll'):t(a.age)}</span>
- <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 40%,#fff)"><span>${t('gFam')}</span></div>`:''}</div>`}
+ <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)"><span>${t('gFam')}</span></div>`:''}</div>`}
 /* "Insights" on every topic page, tailored to onboarding answers */
 const X=(en,es)=>({en,es});
 const SRC={usp:X('U.S. Preventive Services Task Force, 2024','U.S. Preventive Services Task Force, 2024'),
@@ -208,7 +208,7 @@ const INS={
 function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c=f(a);
  const ctx=c.chipX?L(c.chipX):'';
  return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')}${ctx?` · ${ctx}`:''}</span>
- <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 40%,#fff)"><span>${L(c.N)}</span></div>`:''}
+ <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)"><span>${L(c.N)}</span></div>`:''}
  ${c.go?`<button class="bf-go press" style="height:40px;margin-top:12px;font-size:14px" data-a="gofind">${t('findT')}</button>`:''}</div>`}
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
