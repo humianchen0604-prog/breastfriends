@@ -62,6 +62,9 @@ const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:
 
 /* ---------- styles ---------- */
 const css=`
+.hero-topic b{white-space:normal!important;max-width:262px;line-height:1.15}
+#scr:has(.tabbar) .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 104px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 104px),transparent 100%)}
+#scr:has(.tabbar) .scroll.bf-up{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 104px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 104px),transparent 100%)}
 .stack .bf-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin:2px 0 8px;border-radius:999px;font-size:15px;font-weight:600;color:var(--nightfall)}
 .stack .bf-sec{margin-top:28px}
 .bf-find{background:var(--pearl);border-radius:24px;padding:20px 16px 16px}
@@ -120,7 +123,7 @@ V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
  <h2 class="bf-sec">${t('findT')}</h2>${finder()}
- </div></div>${window.bfPlayed&&bfPlayed()?playbar():''}${tabbar('home')}`};
+ </div></div>${playbar()}${tabbar('home')}`};
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
@@ -129,6 +132,13 @@ function reveal(){setTimeout(()=>{const r=app.querySelector('#bf-res'),sc=app.qu
 document.addEventListener('submit',e=>{if(e.target.id!=='bf-near')return;e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v){toast(t('findEmpty'));return}S.near=v;render();reveal()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a&&window.top!==window)toast(t('calling')?t('calling',a.dataset.call):a.dataset.call)});
 
+/* no play bar anywhere until a story has actually been played */
+const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()?_pb():''};
+/* edge fades follow scrolling; topic list starts under a (possibly two-line) banner */
+const upd=el=>{if(el&&el.classList&&el.classList.contains('scroll'))el.classList.toggle('bf-up',el.scrollTop>4)};
+document.addEventListener('scroll',e=>upd(e.target),true);
+const _r=render;render=function(anim){_r(anim);if(!app)return;const sc=app.querySelector('#scr .scroll');
+ if(S&&S.s==='topic'){const h=app.querySelector('.hero-topic');if(h&&sc)sc.style.top=(h.offsetTop+h.offsetHeight+16)+'px'}upd(sc)};
 /* remember onboarding answers when it finishes */
 const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5)OB=JSON.parse(JSON.stringify(S.ans||{}));return _fin()};
 const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));return _skip()};
