@@ -135,7 +135,7 @@ V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
  <div class="scroll" style="top:123px"><div class="stack"><h2>${p.length&&!S.allTopics?t('forYou'):t('mam')}</h2>
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
- <h2 class="bf-sec"><button class="bf-fold" data-a="findfold" aria-expanded="${S.findOpen!==false}">${t('findT')}<span class="bf-fchev${S.findOpen!==false?' up':''}">${CHEV(false)}</span></button></h2>${S.findOpen!==false?finder():''}
+ <h2 class="bf-sec">${t('findT')}</h2>${finder()}
  </div></div>${playbar()}${tabbar('home')}`};
 
 Object.assign(ACT,{
