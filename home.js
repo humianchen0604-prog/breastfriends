@@ -4,7 +4,7 @@
 (function(){
 /* ---------- copy ---------- */
 Object.assign(STR.en,{
- forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
+ insights:'Insights',srcL:'Source',forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
  g0T:'You don’t need routine mammograms yet.',g0B:'Get to know how your breasts normally look and feel, and tell a doctor about any changes.',
  g1T:'Mammograms usually start at 40.',g1B:'Use these years to learn your family history. If your risk is high, your doctor may suggest starting sooner.',
  g2T:'It’s time to start: once every 2 years.',g2B:'Screening every 2 years from age 40 finds cancer early, when it’s easiest to treat.',
@@ -18,7 +18,7 @@ Object.assign(STR.en,{
  tag3d:'3D mammogram',tagWomen:'Women’s center',tagEve:'Evening & weekend hours',tagScreen:'Screening mammogram',tagSlide:'Sliding-scale fees',tagUnins:'Uninsured welcome',tagRef:'Ask for a referral',tagAll:'Serves everyone',
  addr3:'3 locations in Bakersfield',findEmpty:'Type a ZIP code or address first'});
 Object.assign(STR.es,{
- forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
+ insights:'Resumen',srcL:'Fuente',forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
  g0T:'Todavía no necesitas mamografías de rutina.',g0B:'Conoce cómo se ven y se sienten tus senos normalmente y cuéntale a un médico cualquier cambio.',
  g1T:'Las mamografías suelen empezar a los 40.',g1B:'Aprovecha para conocer tu historial familiar. Si tu riesgo es alto, tu médico podría sugerir empezar antes.',
  g2T:'Es hora de empezar: una vez cada 2 años.',g2B:'Hacerla cada 2 años desde los 40 detecta el cáncer temprano, cuando es más fácil de tratar.',
@@ -162,6 +162,7 @@ V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
+ gofind(){hist=[];S.s='home';S.sheet=null;render('push');syncRail();setTimeout(()=>{const h=[...app.querySelectorAll('.bf-sec')].pop(),sc=app.querySelector('.scroll');if(h&&sc)sc.scrollTo({top:h.offsetTop-8,behavior:'smooth'})},60)},
  findfold(){S.findOpen=S.findOpen===false;render()},
  pl(v){const[id,i]=v.split(':');S.open=id;closeSheet();window.bfStart(id,+i);render()},
  near(v){S.near=v;render();reveal()}});
@@ -171,12 +172,51 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if
 
 /* age-based guidance on "Why do I need one?" (USPSTF 2024: every 2 years, ages 40–74) */
 function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i;
- return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${i==null?t('forAll'):t('forYouAge',t(a.age))}</span>
- <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam">${check('#1d2567',14)}<span>${t('gFam')}</span></div>`:''}<small>${t('src')}</small></div>`}
+ return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')} · ${i==null?t('forAll'):t(a.age)}</span>
+ <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam"><span>${t('gFam')}</span></div>`:''}</div>`}
+/* "Insights" on every topic page, tailored to onboarding answers */
+const X=(en,es)=>({en,es});
+const SRC={usp:X('U.S. Preventive Services Task Force, 2024','U.S. Preventive Services Task Force, 2024'),
+ cost:X('Medicare.gov · CA Dept. of Health Care Services (Every Woman Counts) · GoodRx','Medicare.gov · CA Dept. of Health Care Services (Every Woman Counts) · GoodRx'),
+ ewc:X('CA Dept. of Health Care Services','CA Dept. of Health Care Services')};
+const INS={
+ what:a=>({T:X('A quick, low-dose X-ray of your breasts.','Una radiografía rápida y de dosis baja de los senos.'),
+   B:X('A tech takes pictures of each breast to look for changes too small to feel.','Una técnica toma imágenes de cada seno para buscar cambios demasiado pequeños para sentirlos.'),
+   N:a.last==='last0'?X('Your first one becomes the baseline that later mammograms are compared to.','La primera sirve de referencia para comparar las siguientes.'):null}),
+ why:null,
+ steps:a=>({T:X('Check in, change, a few quick pictures, done.','Te registras, te cambias, unas fotos rápidas y listo.'),
+   B:X('You undress from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Te quitas la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.'),
+   N:X('Skip deodorant, lotion or powder that day. They can show up on the pictures.','Ese día no uses desodorante, crema ni talco. Pueden salir en las imágenes.')}),
+ hurt:a=>({T:X('Most women feel pressure, not pain.','La mayoría siente presión, no dolor.'),
+   B:X('Each squeeze lasts only a few seconds and stops as soon as the plate lifts.','Cada presión dura solo unos segundos y termina al levantar la placa.'),
+   N:a.age==='age3'?null:X('Breasts can be more tender around your period. Try booking the week after.','Los senos pueden estar más sensibles cerca del periodo. Intenta agendar la semana después.')}),
+ time:a=>({T:X('Usually under an hour, start to finish.','Normalmente menos de una hora en total.'),
+   B:X('Most of it is check-in and changing. The pictures take just a few minutes.','Casi todo es registro y cambiarte. Las imágenes toman solo unos minutos.'),
+   N:a.last==='last0'?X('Bring your ID and insurance card, and arrive a little early for paperwork.','Lleva tu identificación y tarjeta de seguro, y llega un poco antes para los papeles.'):null}),
+ cost:a=>{const p=a.pay;
+   if(p==='pay0')return{chipX:X('Your own insurance','Seguro propio'),T:X('Likely $0 for a screening mammogram.','Probablemente $0 por una mamografía de detección.'),
+     B:X('Private plans must cover screening every 1 to 2 years from age 40.','Los planes privados deben cubrir la detección cada 1 o 2 años desde los 40.'),
+     N:X('A follow-up (diagnostic) mammogram can cost more. Ask your plan before you go.','Una mamografía de seguimiento (diagnóstica) puede costar más. Pregunta a tu plan.'),S:SRC.cost};
+   if(p==='pay1')return{chipX:X('Medi-Cal or Medicare','Medi-Cal o Medicare'),T:X('Likely $0 for your screening.','Probablemente $0 por tu mamografía.'),
+     B:X('Medicare covers a screening mammogram every 12 months from 40, with no cost when the provider accepts Medicare. Medi-Cal covers screening too.','Medicare cubre una mamografía cada 12 meses desde los 40, sin costo si el proveedor acepta Medicare. Medi-Cal también la cubre.'),
+     N:X('A follow-up (diagnostic) mammogram may have a cost.','Una mamografía de seguimiento (diagnóstica) puede tener costo.'),S:SRC.cost};
+   if(p==='pay2')return{chipX:X('No insurance','Sin seguro'),T:X('It can be free through Every Woman Counts.','Puede ser gratis con Every Woman Counts.'),
+     B:X('California’s program covers mammograms for women 40 and older with low income and no or limited insurance. Paying yourself is often $100–$300.','El programa de California cubre mamografías para mujeres de 40 o más con bajos ingresos y sin seguro o con seguro limitado. Pagarla tú suele costar $100–$300.'),
+     N:X('Call Every Woman Counts at (800) 511-2300, any time.','Llama a Every Woman Counts al (800) 511-2300, a cualquier hora.'),S:SRC.cost};
+   return{T:X('With insurance, a screening mammogram is usually $0.','Con seguro, la mamografía de detección suele costar $0.'),
+     B:X('Without insurance it’s often $100–$300, and Every Woman Counts may cover it for free.','Sin seguro suele costar $100–$300, y Every Woman Counts podría cubrirla gratis.'),S:SRC.cost}},
+ where:a=>{const low=a.pay==='pay2'||a.pay==='pay3';
+   return low?{T:X('Start with a community clinic.','Empieza con una clínica comunitaria.'),B:X('Clinica Sierra Vista and Omni Family Health in Bakersfield charge based on income and welcome people without insurance.','Clinica Sierra Vista y Omni Family Health en Bakersfield cobran según tus ingresos y atienden a personas sin seguro.'),go:1}
+     :{T:X('5 places in Kern County take mammogram appointments.','5 lugares en el condado de Kern hacen mamografías.'),B:X('Several offer 3D mammograms, and Quest Imaging has evening and weekend hours.','Varios ofrecen mamografía 3D, y Quest Imaging abre tardes y fines de semana.'),go:1}}};
+function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c=f(a);
+ const ctx=c.chipX?L(c.chipX):(a.age?t(a.age):'');
+ return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')}${ctx?` · ${ctx}`:''}</span>
+ <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam"><span>${L(c.N)}</span></div>`:''}
+ ${c.go?`<button class="bf-go press" style="height:40px;margin-top:12px;font-size:14px" data-a="gofind">${t('findT')}</button>`:''}</div>`}
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
 /* topic page: no title text next to the back button */
-const _vt=V.topic;V.topic=function(){const tp=TOPICS.find(o=>o.id===S.topic)||TOPICS[0],keep=PEOPLE.map(p=>p.bg);PEOPLE.forEach(p=>{p.bg=tp.bg});let html=_vt();PEOPLE.forEach((p,i)=>{p.bg=keep[i]});if(tp.id==='why')html=html.replace('<div class="scroll" style="top:247px;padding:0 16px 170px">',m=>m+ageCard(tp));return html.replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
+const _vt=V.topic;V.topic=function(){const tp=TOPICS.find(o=>o.id===S.topic)||TOPICS[0],keep=PEOPLE.map(p=>p.bg);PEOPLE.forEach(p=>{p.bg=tp.bg});let html=_vt();PEOPLE.forEach((p,i)=>{p.bg=keep[i]});html=html.replace('<div class="scroll" style="top:247px;padding:0 16px 170px">',m=>m+insightCard(tp));return html.replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
 /* playlist sheet mirrors the topics on Home, in the same colors and shapes */
 window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTopics)?Q:p,clk=window.bfClk?bfClk():{};
  if(!show.some(q=>q.id===S.open))S.open=show[0].id;
@@ -201,11 +241,12 @@ const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){OB=JSON.parse(JSON
 const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip();return _skip()};
 /* a review preset that shows the filtered Home */
 PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
+PRESETS['cost-medi']={s:'topic',topic:'cost',ans:{age:'age2',pay:'pay1',top:['top5']}};
 PRESETS['why-age']={s:'topic',topic:'why',ans:{age:'age2',fam:'fam0',top:['top1']}};
 PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
-GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['why-age','Why do I need one? (age 40–49)']);
+GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['why-age','Why do I need one? (age 40–49)'],['cost-medi','How much does it cost? (Medi-Cal)']);
 
-if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
 else if(frameId&&S)render();
 else shell();
 })();
