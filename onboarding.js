@@ -1,0 +1,148 @@
+/* Breast Friends — onboarding (from Figma "Onboarding · draft", node 207:2).
+   Drop-in: extends STR, V, ACT, PRESETS and GROUPS from index.html. */
+(function(){
+/* ---------- copy ---------- */
+Object.assign(STR.en,{
+ obHead:'Learn more about mammogram through real stories.',obStart:'Get started',skip:'Skip',cont:'Continue',build:'Build my playlist',noSay:'Prefer not to say',
+ obAgeQ:'How old are you?',obAgeH:'We’ll show the stories and next steps that fit where you are.',
+ age0:'Under 30',age0s:'Learn the basics',age1:'30–39',age1s:'Know your risk',age2:'40–49',age2s:'Time to start screening',age3:'50 or older',age3s:'Keep it every 2 years',
+ obFamQ:'Has anyone in your family had breast or ovarian cancer?',obFamH:'Family history can change when screening should start. You can always change this later.',
+ fam0:'Yes: immediate family',fam0s:'Mother, sister, daughter, etc',fam1:'Yes: extended family',fam1s:'Grandmother, aunt, cousin, etc',fam2:'No',fam3:'I’m not sure',
+ obLastQ:'Have you had a mammogram before?',obLastH:'A mammogram is a quick X-ray of your breasts that checks for early signs of cancer.',
+ last0:'Never',last0s:'We’ll walk you through the first one',last1:'In the last 2 years',last1s:'You’re on track',last2:'More than 2 years ago',last2s:'It may be time again',last3:'I’m not sure',
+ obPayQ:'How would you pay for a mammogram?',obPayH:'This helps us point you to free or low-cost options near you.',
+ pay0:'I have my own insurance',pay1:'Medi-Cal or Medicare',pay2:'No insurance',pay2s:'Free screenings may be available',pay3:'I’m not sure',
+ obTopQ:'What do you want to know first?',obTopH:'Pick any. We’ll start your playlist with these.',
+ top0:'What is a mammogram?',top1:'Why do I need a mammogram?',top2:'What happens, step by step',top3:'Does it hurt?',top4:'How long does it take?',top5:'How much does it cost?',top6:'Where can I get one?',
+ obDone:'Your playlist is ready'});
+Object.assign(STR.es,{
+ obHead:'Aprende sobre la mamografía con historias reales.',obStart:'Comenzar',skip:'Omitir',cont:'Continuar',build:'Crear mi lista',noSay:'Prefiero no decirlo',
+ obAgeQ:'¿Cuántos años tienes?',obAgeH:'Te mostraremos historias y pasos que van contigo.',
+ age0:'Menos de 30',age0s:'Lo básico',age1:'30–39',age1s:'Conoce tu riesgo',age2:'40–49',age2s:'Hora de empezar',age3:'50 o más',age3s:'Cada 2 años',
+ obFamQ:'¿Alguien en tu familia ha tenido cáncer de mama o de ovario?',obFamH:'Los antecedentes familiares pueden cambiar cuándo empezar. Puedes cambiar esto después.',
+ fam0:'Sí: familia directa',fam0s:'Madre, hermana, hija, etc.',fam1:'Sí: otros familiares',fam1s:'Abuela, tía, prima, etc.',fam2:'No',fam3:'No estoy segura',
+ obLastQ:'¿Te has hecho una mamografía?',obLastH:'Una mamografía es una radiografía rápida de los senos que busca señales tempranas de cáncer.',
+ last0:'Nunca',last0s:'Te guiamos en la primera',last1:'En los últimos 2 años',last1s:'Vas bien',last2:'Hace más de 2 años',last2s:'Puede ser hora otra vez',last3:'No estoy segura',
+ obPayQ:'¿Cómo pagarías una mamografía?',obPayH:'Así te mostramos opciones gratis o de bajo costo cerca de ti.',
+ pay0:'Tengo mi propio seguro',pay1:'Medi-Cal o Medicare',pay2:'Sin seguro',pay2s:'Puede haber mamografías gratis',pay3:'No estoy segura',
+ obTopQ:'¿Qué quieres saber primero?',obTopH:'Elige las que quieras. Tu lista empieza con estas.',
+ top0:'¿Qué es una mamografía?',top1:'¿Por qué necesito una?',top2:'Qué pasa, paso a paso',top3:'¿Duele?',top4:'¿Cuánto tarda?',top5:'¿Cuánto cuesta?',top6:'¿Dónde me la hago?',
+ obDone:'Tu lista está lista'});
+
+/* ---------- styles (Figma values, Pangram) ---------- */
+const css=`
+.ob{position:absolute;inset:0;background:var(--sand);font-family:var(--pg)}
+.ob-hero{position:absolute;left:0;top:0;width:390px;height:400px;background:url(assets/ob-hero.svg) 0 0/390px 400px no-repeat}
+.ob-brand{position:absolute;left:24px;top:72px;font-size:20px;font-weight:700;color:var(--sand);letter-spacing:-.2px}
+.ob-globe{position:absolute;left:322px;top:62px;width:44px;height:44px;border-radius:26px;background:#fc95be;display:flex;align-items:center;justify-content:center}
+.ob-big{position:absolute;left:24px;top:428px;width:342px;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.32px;color:var(--nightfall)}
+.ob-top{position:absolute;left:0;right:0;top:62px;height:28px}
+.ob-back{position:absolute;left:16px;top:0;width:28px;height:28px}
+.ob-back::after{content:"";position:absolute;inset:-8px}
+.ob-prog{position:absolute;left:120px;top:11px;width:150px;height:6px;display:flex;gap:4px}
+.ob-prog i{flex:1;height:6px;border-radius:3px;background:rgba(29,37,103,.15);transition:background .3s}
+.ob-prog i.on{background:var(--nightfall)}
+.ob-skip{position:absolute;right:20px;top:4px;font-size:15px;font-weight:600;color:rgba(29,37,103,.55)}
+.ob-q{position:absolute;left:20px;top:124px;width:350px}
+.ob-q h1{font-size:30px;font-weight:700;line-height:1.12;letter-spacing:-.3px;color:var(--nightfall)}
+.ob-q p{margin-top:12px;width:340px;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink-slate)}
+.ob-opts{position:absolute;left:16px;width:358px;display:flex;flex-direction:column;gap:10px}
+.ob-opts.tight{gap:8px}
+.ob-opt{display:flex;align-items:center;gap:12px;width:100%;padding:19px 18px 19px 20px;background:var(--pearl);border-radius:20px;transition:transform .16s ease}
+.ob-opt.has-sub{padding-top:15px;padding-bottom:15px}
+.ob-opts.tight .ob-opt{padding-top:16px;padding-bottom:16px}
+.ob-opt:active{transform:scale(.98)}
+.ob-opt .t{flex:1;min-width:0}
+.ob-opt b{display:block;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.085px;color:var(--nightfall)}
+.ob-opt small{display:block;margin-top:3px;font-size:14px;font-weight:500;line-height:1.25;color:var(--ink-slate)}
+.ob-ck{width:26px;height:26px;flex:none}
+.ob-grid{position:absolute;left:16px;top:242px;width:358px;display:grid;grid-template-columns:175px 175px;gap:8px}
+.ob-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;width:175px;height:175px;border-radius:24px;overflow:hidden;padding:18px 16px;background-size:175px 175px;transition:transform .16s ease}
+.ob-tile:active{transform:scale(.97)}
+.ob-tile b{display:block;width:150px;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.26px}
+.ob-tile span{display:block;width:110px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.52px;opacity:.85}
+.ob-tile .ob-ck{position:absolute;left:137px;top:14px}
+.ob-cta{position:absolute;left:16px;width:358px;height:56px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-size:17px;font-weight:600;text-align:center;transition:transform .16s ease,opacity .2s}
+.ob-cta:active{transform:scale(.98)}
+.ob-cta[disabled]{opacity:.35;pointer-events:none}
+.ob-cta.ghost{background:none;color:var(--nightfall)}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+/* ---------- icons ---------- */
+const CK_ON='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1D2567"/><path d="M7.5 13.5l3.6 3.6L18.5 9.6" stroke="#F4F1EC" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CK_OFF='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.75" fill="none" stroke="#1D2567" stroke-opacity=".22" stroke-width="2.5"/></svg>';
+const CK_TILE='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1D2567"/><circle cx="13" cy="13" r="12.25" fill="none" stroke="#F4F1EC" stroke-width="1.5"/><path d="M7.5 13.5l3.6 3.6L18.5 9.6" stroke="#F4F1EC" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- steps ---------- */
+// keys: age, fam, last, pay (single) · top (multi)
+const STEPS=[null,
+ {k:'age',q:'obAgeQ',h:'obAgeH'},
+ {k:'fam',q:'obFamQ',h:'obFamH',opts:[['fam0','fam0s'],['fam1','fam1s'],['fam2'],['fam3']],y:332},
+ {k:'last',q:'obLastQ',h:'obLastH',opts:[['last0','last0s'],['last1','last1s'],['last2','last2s'],['last3']],y:276},
+ {k:'pay',q:'obPayQ',h:'obPayH',opts:[['pay0'],['pay1'],['pay2','pay2s'],['pay3']],y:276},
+ {k:'top',q:'obTopQ',h:'obTopH',opts:[['top0'],['top1'],['top2'],['top3'],['top4'],['top5'],['top6']],y:250,multi:true}];
+const TILES=[['age0','#1d2567'],['age1','#1d2567'],['age2','#1b2569'],['age3','#f4f1ec']];
+const A=()=>S.ans||(S.ans={top:[]});
+// people under 30 skip the "last mammogram" question
+const skipStep=n=>n===3&&A().age==='age0';
+function nextOf(n){let m=n+1;while(skipStep(m))m++;return m}
+function prevOf(n){let m=n-1;while(m>0&&skipStep(m))m--;return m}
+
+function header(n){return `<div class="ob-top"><button class="ob-back" data-a="obback" aria-label="${t('back')}">${img('ic-back-navy.svg',28)}</button>
+ <div class="ob-prog" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>
+ <button class="ob-skip" data-a="obskip">${t('skip')}</button></div>`}
+function question(s){return `<div class="ob-q"><h1>${t(s.q)}</h1><p>${t(s.h)}</p></div>`}
+
+V.onboard=function(){const n=S.ob||0,a=A();
+ if(n===0)return `<div class="ob"><div class="ob-hero"></div><div class="ob-brand">Breast Friends</div>
+  <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
+  <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
+ const s=STEPS[n];
+ if(n===1)return `<div class="ob">${header(1)}${question(s)}
+  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k)}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div>
+  <button class="ob-cta" style="top:712px" data-a="obnext" ${a.age?'':'disabled'}>${t('cont')}</button>
+  <button class="ob-cta ghost" style="top:768px" data-a="obnosay">${t('noSay')}</button></div>`;
+ const has=k=>s.multi?a.top.includes(k):a[s.k]===k,ready=s.multi?a.top.length>0:!!a[s.k];
+ return `<div class="ob">${header(n)}${question(s)}
+  <div class="ob-opts${s.multi?' tight':''}" style="top:${s.y}px" role="${s.multi?'group':'radiogroup'}" aria-label="${t(s.q)}">
+  ${s.opts.map(([k,sub])=>{const on=has(k);return `<button class="ob-opt${sub?' has-sub':''}" role="${s.multi?'checkbox':'radio'}" aria-checked="${on}" data-a="obpick:${s.k}:${k}"><span class="t"><b>${t(k)}</b>${sub?`<small>${t(sub)}</small>`:''}</span>${on?CK_ON:CK_OFF}</button>`}).join('')}
+  </div><button class="ob-cta" style="top:740px" data-a="obnext" ${ready?'':'disabled'}>${t(n===5?'build':'cont')}</button></div>`};
+
+/* fit the question layout: keep options below the helper text in every language */
+function fit(){const q=app&&app.querySelector('.ob-q'),o=app&&app.querySelector('.ob-opts,.ob-grid');if(!q||!o)return;
+ const need=q.offsetTop+q.offsetHeight+(o.classList.contains('ob-grid')?24:24);if(o.offsetTop<need)o.style.top=need+'px'}
+
+function step(n,anim){S.ob=n;render(anim);fit()}
+function finish(){S.onboarded=true;hist=[];S.s='home';S.sheet=null;render('push');syncRail();setTimeout(()=>toast(t('obDone')),260)}
+Object.assign(ACT,{
+ obnext(){const n=S.ob||0;if(n>=5)return finish();step(nextOf(n),'push')},
+ obback(){const n=S.ob||0;if(n<=0)return;step(prevOf(n),'push')},
+ obskip(){finish()},
+ obnosay(){A().age=null;step(nextOf(1),'push')},
+ obpick(v){const[k,val]=v.split(':'),a=A();
+  if(k==='top'){const i=a.top.indexOf(val);i<0?a.top.push(val):a.top.splice(i,1)}else a[k]=val;
+  render()}
+});
+
+/* keep the layout fitted after any render on these screens */
+const _render=render;render=function(anim){_render(anim);if(S&&S.s==='onboard')fit()};
+
+/* ---------- review board + clickable entry ---------- */
+const sel={age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
+Object.assign(PRESETS,{
+ 'ob-welcome':{s:'onboard',ob:0},
+ 'ob-age':{s:'onboard',ob:1,ans:{age:sel.age,top:[]}},
+ 'ob-family':{s:'onboard',ob:2,ans:{age:sel.age,fam:sel.fam,top:[]}},
+ 'ob-last':{s:'onboard',ob:3,ans:{age:sel.age,fam:sel.fam,last:sel.last,top:[]}},
+ 'ob-coverage':{s:'onboard',ob:4,ans:{age:sel.age,fam:sel.fam,last:sel.last,pay:sel.pay,top:[]}},
+ 'ob-topics':{s:'onboard',ob:5,ans:{...sel}}});
+GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-age','Age'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first']]]);
+// the clickable prototype starts at the welcome screen; history for the onboarding screens is linear
+const _load=load;load=function(id){_load(id);if(S.s==='onboard'){hist=[];if(id==='ob-welcome')S.ans={top:[]};fit()}};
+current='ob-welcome';
+
+if(frameId&&PRESETS[frameId]&&frameId.startsWith('ob-')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+else if(frameId&&S)render();
+else shell();
+})();
