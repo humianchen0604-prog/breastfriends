@@ -342,7 +342,7 @@ document.addEventListener('click',e=>{const tr=e.target.closest('#scr .track');i
  CLK.t=Math.min(CLK.dur,Math.max(0,((x-12)/318)*CLK.dur));paint();paintTranscript(true);ytCmd('seekTo',[Math.floor(CLK.t),true]);if(CLK.t>=CLK.dur-.5){CLK.t=CLK.dur;finish()}});
 document.addEventListener('click',e=>{if(e.target.closest('.bf-ytpill')&&S&&S.playing){S.playing=false;paint();syncYT()}});
 
-window.VIDEOS=VIDEOS; /* shared with home.js */
+window.VIDEOS=VIDEOS;window.bfPlayed=()=>!!CLK.k; /* shared with home.js */
 /* ---------- review board: two new frames ---------- */
 PRESETS['topic-progress']={s:'topic',topic:'family'};
 PRESETS['next-steps']={s:'topic',topic:'family',sheet:'nextsteps'};

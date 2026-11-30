@@ -26,13 +26,13 @@ const SH={
  combs:c=>`<svg viewBox="0 0 76 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="30" height="110" rx="15"/><rect x="23" y="0" width="30" height="110" rx="15"/><rect x="46" y="0" width="30" height="110" rx="15"/></g></svg>`};
 /* order = onboarding order = hue order (pink → navy) */
 const Q=[
- {id:'what',k:'top0',bg:'#e56296',ink:'#f4f1ec',sc:'rgba(244,241,236,.32)',sh:'quad',kw:'what mammogram x-ray qué es radiografía'},
- {id:'why',k:'top1',bg:'#fb4238',ink:'#f4f1ec',sc:'rgba(240,253,181,.4)',sh:'pills',kw:'why need early porque necesito'},
- {id:'steps',k:'top2',bg:'#f0fdb5',ink:'#1d2567',sc:'rgba(165,182,222,.7)',sh:'waves',kw:'steps process happens proceso pasos'},
- {id:'hurt',k:'top3',bg:'#dceff8',ink:'#1d2567',sc:'rgba(181,198,248,.85)',sh:'stack',kw:'pain hurt squeeze dolor duele ਦਰਦ'},
- {id:'time',k:'top4',bg:'#c4d5f8',ink:'#1d2567',sc:'rgba(159,175,248,.9)',sh:'combs',kw:'time long minutes tiempo tarda'},
- {id:'cost',k:'top5',bg:'#9faff8',ink:'#1d2567',sc:'rgba(229,98,150,.75)',sh:'quad',kw:'cost price free insurance costo cuesta gratis seguro ਖਰਚਾ ਮੁਫ਼ਤ'},
- {id:'where',k:'top6',bg:'#1d2567',ink:'#f4f1ec',sc:'rgba(159,175,248,.6)',sh:'pills',kw:'where clinic near van dónde clínica cerca'}];
+ {id:'what',k:'top0',bg:'#e56296',ink:'#f4f1ec',sc:'#f0a3c3',sh:'quad',kw:'what mammogram x-ray qué es radiografía'},
+ {id:'why',k:'top1',bg:'#fb4238',ink:'#f4f1ec',sc:'#fd9a74',sh:'pills',kw:'why need early porque necesito'},
+ {id:'steps',k:'top2',bg:'#f0fdb5',ink:'#1d2567',sc:'#b9c6e4',sh:'waves',kw:'steps process happens proceso pasos'},
+ {id:'hurt',k:'top3',bg:'#dceff8',ink:'#1d2567',sc:'#b5c6f8',sh:'stack',kw:'pain hurt squeeze dolor duele ਦਰਦ'},
+ {id:'time',k:'top4',bg:'#c4d5f8',ink:'#1d2567',sc:'#9faff8',sh:'combs',kw:'time long minutes tiempo tarda'},
+ {id:'cost',k:'top5',bg:'#9faff8',ink:'#1d2567',sc:'#e56296',sh:'quad',kw:'cost price free insurance costo cuesta gratis seguro ਖਰਚਾ ਮੁਫ਼ਤ'},
+ {id:'where',k:'top6',bg:'#1d2567',ink:'#f4f1ec',sc:'#5f6ab8',sh:'pills',kw:'where clinic near van dónde clínica cerca'}];
 
 /* stories per question, re-using the real survivor and clinician videos already in the prototype */
 const VIDEOS=window.VIDEOS,V0=VIDEOS,H0=V0.hurt.slice(),C0=V0.cost.slice(),F0=V0.family,A0=V0.after,G0=V0.getting;
@@ -120,7 +120,7 @@ V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
  <h2 class="bf-sec">${t('findT')}</h2>${finder()}
- </div></div>${playbar()}${tabbar('home')}`};
+ </div></div>${window.bfPlayed&&bfPlayed()?playbar():''}${tabbar('home')}`};
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
