@@ -32,7 +32,16 @@ Object.assign(STR.es,{
 /* ---------- styles (Figma values, Pangram) ---------- */
 const css=`
 .ob{position:absolute;inset:0;background:var(--sand);font-family:var(--pg)}
-.ob-hero{position:absolute;left:0;top:0;width:390px;height:400px;background:url(assets/ob-hero.svg) 0 0/390px 400px no-repeat}
+.ob-hero{position:absolute;left:0;top:0;width:390px;height:400px;background:var(--nightfall);overflow:hidden;display:block}
+.ob-fall{transform-box:fill-box;transform-origin:50% 100%;animation:obfall 1.25s both}
+.ob-s1{animation-delay:.08s;--r:-14deg}.ob-s2{animation-delay:.26s;--r:10deg}.ob-s3{animation-delay:.42s;--r:-18deg}
+@keyframes obfall{
+ 0%{transform:translateY(-560px) rotate(var(--r));animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 58%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 72%{transform:translateY(-34px) rotate(calc(var(--r) * -.25));animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 84%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 92%{transform:translateY(-9px);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 100%{transform:translateY(0)}}
 .ob-brand{position:absolute;left:24px;top:72px;font-size:20px;font-weight:700;color:var(--sand);letter-spacing:-.2px}
 .ob-globe{position:absolute;left:322px;top:62px;width:44px;height:44px;border-radius:26px;background:#fc95be;display:flex;align-items:center;justify-content:center}
 .ob-big{position:absolute;left:24px;top:428px;width:342px;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.32px;color:var(--nightfall)}
@@ -60,6 +69,7 @@ const css=`
 .ob-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;width:175px;height:175px;border-radius:24px;overflow:hidden;padding:18px 16px;background-size:175px 175px;transition:transform .16s ease}
 .ob-tile:active{transform:scale(.97)}
 .ob-tile b{display:block;width:150px;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.26px}
+.ob-dash{display:inline-block;width:.34em;height:.1em;margin:0 .16em;border-radius:.05em;background:currentColor;vertical-align:.32em}
 .ob-tile span{display:block;width:110px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.52px;opacity:.85}
 .ob-tile .ob-ck{position:absolute;left:137px;top:14px}
 .ob-cta{position:absolute;left:16px;width:358px;height:56px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-size:17px;font-weight:600;text-align:center;transition:transform .16s ease,opacity .2s}
@@ -73,6 +83,8 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const CK_ON='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1D2567"/><path d="M7.5 13.5l3.6 3.6L18.5 9.6" stroke="#F4F1EC" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CK_OFF='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.75" fill="none" stroke="#1D2567" stroke-opacity=".22" stroke-width="2.5"/></svg>';
 const CK_TILE='<svg class="ob-ck" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1D2567"/><circle cx="13" cy="13" r="12.25" fill="none" stroke="#F4F1EC" stroke-width="1.5"/><path d="M7.5 13.5l3.6 3.6L18.5 9.6" stroke="#F4F1EC" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const HERO='<svg class="ob-hero" viewBox="0 0 390 400" aria-hidden="true"><g class="ob-fall ob-s1"><path d="M35.7723 256.65C75.0272 271.842 111.899 271.109 118.128 255.013C124.357 238.918 97.5844 213.554 58.3295 198.363C19.0746 183.171 -17.7973 183.904 -24.0263 200C-30.2553 216.096 -3.48258 241.459 35.7723 256.65Z" fill="#9AB0FE"/><path d="M18.4038 301.531C57.6586 316.722 94.5306 315.989 100.76 299.894C106.989 283.798 80.2159 258.434 40.961 243.243C1.70611 228.051 -35.1659 228.784 -41.3949 244.88C-47.6239 260.976 -20.8511 286.339 18.4038 301.531Z" fill="#9AB0FE"/><path d="M1.0352 346.411C40.2901 361.603 77.162 360.87 83.3911 344.774C89.6201 328.678 62.8473 303.315 23.5924 288.123C-15.6625 272.932 -52.5344 273.665 -58.7634 289.76C-64.9924 305.856 -38.2197 331.22 1.0352 346.411Z" fill="#9AB0FE"/></g><g class="ob-fall ob-s2"><path d="M322.277 333.792L322.277 333.79C322.277 321.204 312.074 311 299.487 311L240.79 311C228.204 311 218 321.204 218 333.79L218 333.792C218 346.379 228.204 356.583 240.79 356.583L299.487 356.583C312.074 356.583 322.277 346.379 322.277 333.792Z" fill="#D8EFFB"/><path d="M322.277 376.681L322.277 376.68C322.277 364.093 312.074 353.889 299.487 353.889L240.79 353.889C228.204 353.889 218 364.093 218 376.68L218 376.681C218 389.268 228.204 399.472 240.79 399.472L299.487 399.472C312.074 399.472 322.277 389.268 322.277 376.681Z" fill="#D8EFFB"/></g><g class="ob-fall ob-s3"><path d="M339.518 219.716C356.391 216.049 367.097 199.399 363.431 182.525C359.765 165.652 343.114 154.946 326.241 158.613C309.368 162.279 298.662 178.93 302.328 195.803C305.994 212.676 322.645 223.382 339.518 219.716Z" fill="#EFF1B6"/><path d="M392.976 208.1C409.849 204.433 420.555 187.783 416.888 170.909C413.222 154.036 396.571 143.33 379.698 146.997C362.825 150.663 352.119 167.314 355.785 184.187C359.452 201.06 376.102 211.766 392.976 208.1Z" fill="#EFF1B6"/><path d="M350.844 271.838C367.717 268.171 378.423 251.521 374.757 234.648C371.09 217.775 354.44 207.068 337.567 210.735C320.694 214.401 309.987 231.052 313.654 247.925C317.32 264.798 333.971 275.504 350.844 271.838Z" fill="#EFF1B6"/><path d="M404.301 260.222C421.175 256.555 431.881 239.905 428.214 223.032C424.548 206.159 407.897 195.452 391.024 199.119C374.151 202.785 363.445 219.436 367.111 236.309C370.778 253.182 387.428 263.888 404.301 260.222Z" fill="#EFF1B6"/></g></svg>';
 
 /* ---------- steps ---------- */
 // keys: age, fam, last, pay (single) · top (multi)
@@ -95,12 +107,12 @@ function header(n){return `<div class="ob-top"><button class="ob-back" data-a="o
 function question(s){return `<div class="ob-q"><h1>${t(s.q)}</h1><p>${t(s.h)}</p></div>`}
 
 V.onboard=function(){const n=S.ob||0,a=A();
- if(n===0)return `<div class="ob"><div class="ob-hero"></div><div class="ob-brand">Breast Friends</div>
+ if(n===0)return `<div class="ob">${HERO}<div class="ob-brand">Breast Friends</div>
   <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
   <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
  const s=STEPS[n];
  if(n===1)return `<div class="ob">${header(1)}${question(s)}
-  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k)}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div>
+  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div>
   <button class="ob-cta" style="top:712px" data-a="obnext" ${a.age?'':'disabled'}>${t('cont')}</button>
   <button class="ob-cta ghost" style="top:768px" data-a="obnosay">${t('noSay')}</button></div>`;
  const has=k=>s.multi?a.top.includes(k):a[s.k]===k,ready=s.multi?a.top.length>0:!!a[s.k];
