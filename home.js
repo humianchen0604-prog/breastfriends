@@ -18,7 +18,7 @@ Object.assign(STR.es,{what:'¿Qué es una mamografía?',why:'¿Por qué la neces
 if(STR.pa)Object.assign(STR.pa,{what:'ਮੈਮੋਗ੍ਰਾਮ ਕੀ ਹੈ?',why:'ਮੈਨੂੰ ਇਸਦੀ ਲੋੜ ਕਿਉਂ ਹੈ?',steps:'ਕੀ ਹੁੰਦਾ ਹੈ, ਕਦਮ-ਦਰ-ਕਦਮ',time:'ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?',where:'ਮੈਂ ਕਿੱਥੇ ਕਰਵਾ ਸਕਦੀ ਹਾਂ?',cost:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ?',costQ:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ?'});
 
 /* ---------- shapes (Figma vocabulary: quads, pills, waves, stacks) ---------- */
-const SH={
+const SHP={
  quad:c=>`<svg viewBox="0 0 75 75" width="100%" height="100%"><g fill="${c}"><circle cx="20" cy="20" r="20"/><circle cx="55" cy="20" r="20"/><circle cx="20" cy="55" r="20"/><circle cx="55" cy="55" r="20"/></g></svg>`,
  pills:c=>`<svg viewBox="0 0 76 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="39" height="90" rx="19.5"/><rect x="37" y="0" width="39" height="90" rx="19.5"/></g></svg>`,
  waves:c=>`<svg viewBox="0 0 86 90" width="100%" height="100%"><g fill="${c}"><ellipse cx="43" cy="17.5" rx="43" ry="17.5"/><ellipse cx="43" cy="45" rx="43" ry="17.5"/><ellipse cx="43" cy="72.5" rx="43" ry="17.5"/></g></svg>`,
@@ -47,9 +47,9 @@ Object.assign(VIDEOS,{
 const old=TOPICS.filter(x=>!Q.some(q=>q.id===x.id));
 TOPICS.splice(0,TOPICS.length,...Q.map(q=>({id:q.id,bg:q.bg,ink:q.ink,n:VIDEOS[q.id].length,kw:q.kw,icon:'',tile:''})),...old);
 for(const q of Q){
- SHAPES[q.id]=`<span class="abs" aria-hidden="true" style="left:292px;top:36px;width:80px;height:80px">${SH[q.sh](q.sc)}</span>`;
- TILE[q.id]=`<span class="abs" aria-hidden="true" style="right:-12px;bottom:-16px;width:72px;height:72px">${SH[q.sh](q.sc)}</span>`;
- HERO[q.id]=`<span class="abs" aria-hidden="true" style="left:250px;top:-16px;width:140px;height:140px">${SH[q.sh](q.sc)}</span>`}
+ SHAPES[q.id]=`<span class="abs" aria-hidden="true" style="left:292px;top:36px;width:80px;height:80px">${SHP[q.sh](q.sc)}</span>`;
+ TILE[q.id]=`<span class="abs" aria-hidden="true" style="right:-12px;bottom:-16px;width:72px;height:72px">${SHP[q.sh](q.sc)}</span>`;
+ HERO[q.id]=`<span class="abs" aria-hidden="true" style="left:250px;top:-16px;width:140px;height:140px">${SHP[q.sh](q.sc)}</span>`}
 
 /* ---------- clinics (public listings, Kern County) ---------- */
 const CLINICS=[
@@ -62,6 +62,19 @@ const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:
 
 /* ---------- styles ---------- */
 const css=`
+.bf-fold{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;text-transform:inherit;color:inherit}
+.bf-fchev{width:32px;height:32px;border-radius:50%;background:var(--pearl);display:flex;align-items:center;justify-content:center;transition:transform .24s cubic-bezier(.23,1,.32,1)}
+.bf-fchev.up{transform:rotate(180deg)}
+.bf-pl section{border-radius:20px;padding:20px;margin-bottom:12px}
+.bf-pl .hd{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.bf-pl .hd .l{display:flex;gap:12px;align-items:center;min-width:0}
+.bf-pl .hd b{display:block;font-size:20px;font-weight:700;line-height:1.15}
+.bf-pl .hd small{display:block;font-size:16px;opacity:.85;margin-top:2px}
+.bf-pl .cv{flex:none;transition:transform .24s cubic-bezier(.23,1,.32,1)}
+.bf-pl .it{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.bf-pl .it .who{display:flex;gap:10px;align-items:center;min-width:0;text-align:left}
+.bf-pl .it b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf-pl .it small{display:block;font-size:14px;opacity:.8;white-space:nowrap}
 .hero-topic b{white-space:normal!important;max-width:262px;line-height:1.15}
 #scr:has(.tabbar) .scroll{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 104px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 104px),transparent 100%)}
 #scr:has(.tabbar) .scroll.bf-up{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 104px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 104px),transparent 100%)}
@@ -118,20 +131,36 @@ function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
    ${low?`<div class="bf-ewc">${check('#1d2567',16)}<span>${t('ewc')}</span></div>`:''}${list.map(card).join('')}</div>`:''}`}
 
 V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
- return `${apphead(t('hello'))}
+ return `${apphead(t('hello'),true)}
  <div class="scroll" style="top:123px"><div class="stack"><h2>${p.length&&!S.allTopics?t('forYou'):t('mam')}</h2>
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
- <h2 class="bf-sec">${t('findT')}</h2>${finder()}
+ <h2 class="bf-sec"><button class="bf-fold" data-a="findfold" aria-expanded="${S.findOpen!==false}">${t('findT')}<span class="bf-fchev${S.findOpen!==false?' up':''}">${CHEV(false)}</span></button></h2>${S.findOpen!==false?finder():''}
  </div></div>${playbar()}${tabbar('home')}`};
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
+ findfold(){S.findOpen=S.findOpen===false;render()},
+ pl(v){const[id,i]=v.split(':');S.open=id;closeSheet();window.bfStart(id,+i);render()},
  near(v){S.near=v;render();reveal()}});
 function reveal(){setTimeout(()=>{const r=app.querySelector('#bf-res'),sc=app.querySelector('.scroll');if(r&&sc)sc.scrollTo({top:r.offsetTop-12,behavior:'smooth'})},30)}
 document.addEventListener('submit',e=>{if(e.target.id!=='bf-near')return;e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v){toast(t('findEmpty'));return}S.near=v;render();reveal()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a&&window.top!==window)toast(t('calling')?t('calling',a.dataset.call):a.dataset.call)});
 
+/* profile photos sit on pink everywhere */
+PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
+/* topic page: no title text next to the back button */
+const _vt=V.topic;V.topic=function(){return _vt().replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
+/* playlist sheet mirrors the topics on Home, in the same colors and shapes */
+window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTopics)?Q:p,clk=window.bfClk?bfClk():{};
+ if(!show.some(q=>q.id===S.open))S.open=show[0].id;
+ const chev=(c,op)=>`<svg class="cv" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${op?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg>`;
+ const keb=c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="${c}"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`;
+ const btn=(q,on)=>`<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="${q.ink==='#1d2567'?'#1d2567':'#ffffff'}"/>${on?`<rect x="9.5" y="8.5" width="3.2" height="11" rx="1.2" fill="${q.bg}"/><rect x="15.3" y="8.5" width="3.2" height="11" rx="1.2" fill="${q.bg}"/>`:`<path d="M11.4 8.6c-1-.6-2.2.1-2.2 1.3v8.2c0 1.2 1.2 1.9 2.2 1.3l6.6-4.1c1-.6 1-2 0-2.6z" fill="${q.bg}" transform="translate(1 0)"/>`}</svg>`;
+ return `<h2 style="position:absolute;top:50px">${t('playlist')}</h2><div class="inner-scroll bf-pl" style="margin-top:41px;height:703px;padding:0 16px 48px">
+ ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id),op=S.open===q.id;return `<section style="background:${q.bg};color:${q.ink}">
+  <button class="hd" data-a="open:${q.id}" aria-expanded="${op}"><span class="l"><span style="width:40px;height:40px;flex:none;display:block">${SHP[q.sh](q.sc)}</span><span><b>${t(q.id)}</b><small>${t('clips',x.n)}</small></span></span>${chev(q.ink,op)}</button>
+  ${op?PEOPLE.slice(0,x.n).map((pp,i)=>{const on=clk.k===q.id+':'+i&&S.playing;return `<div class="it"><button class="who" data-a="pl:${q.id}:${i}">${av(pp,40)}<span style="min-width:0"><b>${pp.name}</b><small>${L(pp.role)}</small></span></button><span style="display:flex;gap:10px;flex:none;align-items:center"><button data-a="pl:${q.id}:${i}" aria-label="${t(on?'pause':'play')}">${btn(q,on)}</button><button data-a="share:${i}" aria-label="${t('share')}">${keb(q.ink)}</button></span></div>`}).join(''):''}</section>`}).join('')}</div>`};
 /* no play bar anywhere until a story has actually been played */
 const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()?_pb():''};
 /* edge fades follow scrolling; topic list starts under a (possibly two-line) banner */
