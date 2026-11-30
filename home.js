@@ -26,13 +26,13 @@ const SHP={
  combs:c=>`<svg viewBox="0 0 76 90" width="100%" height="100%"><g fill="${c}"><rect x="0" y="0" width="30" height="110" rx="15"/><rect x="23" y="0" width="30" height="110" rx="15"/><rect x="46" y="0" width="30" height="110" rx="15"/></g></svg>`};
 /* order = onboarding order = hue order (pink → navy) */
 const Q=[
- {id:'what',k:'top0',bg:'#e56296',ink:'#f4f1ec',sc:'#f0a3c3',sh:'quad',kw:'what mammogram x-ray qué es radiografía'},
- {id:'why',k:'top1',bg:'#fb4238',ink:'#f4f1ec',sc:'#fd9a74',sh:'pills',kw:'why need early porque necesito'},
- {id:'steps',k:'top2',bg:'#f0fdb5',ink:'#1d2567',sc:'#b9c6e4',sh:'waves',kw:'steps process happens proceso pasos'},
- {id:'hurt',k:'top3',bg:'#dceff8',ink:'#1d2567',sc:'#b5c6f8',sh:'stack',kw:'pain hurt squeeze dolor duele ਦਰਦ'},
- {id:'time',k:'top4',bg:'#c4d5f8',ink:'#1d2567',sc:'#9faff8',sh:'combs',kw:'time long minutes tiempo tarda'},
+ {id:'what',k:'top0',bg:'#e56296',ink:'#f4f1ec',sc:'#9ab0fe',sh:'quad',kw:'what mammogram x-ray qué es radiografía'},
+ {id:'why',k:'top1',bg:'#fb4238',ink:'#f4f1ec',sc:'#f0fdb5',sh:'pills',kw:'why need early porque necesito'},
+ {id:'steps',k:'top2',bg:'#f0fdb5',ink:'#1d2567',sc:'#ff2524',sh:'waves',kw:'steps process happens proceso pasos'},
+ {id:'hurt',k:'top3',bg:'#dceff8',ink:'#1d2567',sc:'#1d2567',sh:'stack',kw:'pain hurt squeeze dolor duele ਦਰਦ'},
+ {id:'time',k:'top4',bg:'#c4d5f8',ink:'#1d2567',sc:'#1d2567',sh:'combs',kw:'time long minutes tiempo tarda'},
  {id:'cost',k:'top5',bg:'#9faff8',ink:'#1d2567',sc:'#e56296',sh:'quad',kw:'cost price free insurance costo cuesta gratis seguro ਖਰਚਾ ਮੁਫ਼ਤ'},
- {id:'where',k:'top6',bg:'#1d2567',ink:'#f4f1ec',sc:'#5f6ab8',sh:'pills',kw:'where clinic near van dónde clínica cerca'}];
+ {id:'where',k:'top6',bg:'#1d2567',ink:'#f4f1ec',sc:'#d8effb',sh:'pills',kw:'where clinic near van dónde clínica cerca'}];
 
 /* stories per question, re-using the real survivor and clinician videos already in the prototype */
 const VIDEOS=window.VIDEOS,V0=VIDEOS,H0=V0.hurt.slice(),C0=V0.cost.slice(),F0=V0.family,A0=V0.after,G0=V0.getting;
@@ -162,15 +162,17 @@ window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTop
   <button class="hd" data-a="open:${q.id}" aria-expanded="${op}"><span class="l"><span style="width:40px;height:40px;flex:none;display:block">${SHP[q.sh](q.sc)}</span><span><b>${t(q.id)}</b><small>${t('clips',x.n)}</small></span></span>${chev(q.ink,op)}</button>
   ${op?PEOPLE.slice(0,x.n).map((pp,i)=>{const on=clk.k===q.id+':'+i&&S.playing;return `<div class="it"><button class="who" data-a="pl:${q.id}:${i}">${av(pp,40)}<span style="min-width:0"><b>${pp.name}</b><small>${L(pp.role)}</small></span></button><span style="display:flex;gap:10px;flex:none;align-items:center"><button data-a="pl:${q.id}:${i}" aria-label="${t(on?'pause':'play')}">${btn(q,on)}</button><button data-a="share:${i}" aria-label="${t('share')}">${keb(q.ink)}</button></span></div>`}).join(''):''}</section>`}).join('')}</div>`};
 /* no play bar anywhere until a story has actually been played */
-const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()?_pb():''};
+const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()&&S.playing?_pb():''};
+/* onboarding is a fresh start: nothing is selected when it ends */
+const clearClip=()=>{const c=window.bfClk&&bfClk();if(c){c.k=null;c.t=0}S.playing=false};
 /* edge fades follow scrolling; topic list starts under a (possibly two-line) banner */
 const upd=el=>{if(el&&el.classList&&el.classList.contains('scroll'))el.classList.toggle('bf-up',el.scrollTop>4)};
 document.addEventListener('scroll',e=>upd(e.target),true);
 const _r=render;render=function(anim){_r(anim);if(!app)return;const sc=app.querySelector('#scr .scroll');
  if(S&&S.s==='topic'){const h=app.querySelector('.hero-topic');if(h&&sc)sc.style.top=(h.offsetTop+h.offsetHeight+16)+'px'}upd(sc)};
 /* remember onboarding answers when it finishes */
-const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5)OB=JSON.parse(JSON.stringify(S.ans||{}));return _fin()};
-const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));return _skip()};
+const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip()}return _fin()};
+const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip();return _skip()};
 /* a review preset that shows the filtered Home */
 PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
 PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
