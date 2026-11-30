@@ -69,6 +69,14 @@ const css=`
 .ob-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;width:175px;height:175px;border-radius:24px;overflow:hidden;padding:18px 16px;background-size:175px 175px;transition:transform .16s ease}
 .ob-tile:active{transform:scale(.97)}
 .ob-tile b{display:block;width:150px;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.26px}
+.ob{overflow:hidden}
+.ob-body{position:absolute;inset:0;pointer-events:none}
+.ob-body>*{pointer-events:auto}
+.ob-body.in-r{animation:obinR .42s var(--ease) both}.ob-body.in-l{animation:obinL .42s var(--ease) both}
+.ob-body.out-l{animation:oboutL .32s var(--ease) both;pointer-events:none}.ob-body.out-r{animation:oboutR .32s var(--ease) both;pointer-events:none}
+.ob-body.out-l>*,.ob-body.out-r>*{pointer-events:none}
+@keyframes obinR{from{transform:translateX(60px);opacity:0}}@keyframes obinL{from{transform:translateX(-60px);opacity:0}}
+@keyframes oboutL{to{transform:translateX(-60px);opacity:0}}@keyframes oboutR{to{transform:translateX(60px);opacity:0}}
 .ob-dash{display:inline-block;width:.34em;height:.1em;margin:0 .16em;border-radius:.05em;background:currentColor;vertical-align:.32em}
 .ob-tile span{display:block;width:110px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.52px;opacity:.85}
 .ob-tile .ob-ck{position:absolute;left:137px;top:14px}
@@ -111,27 +119,35 @@ V.onboard=function(){const n=S.ob||0,a=A();
   <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
   <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
  const s=STEPS[n];
- if(n===1)return `<div class="ob">${header(1)}${question(s)}
-  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div>
+ if(n===1)return `<div class="ob"><div class="ob-body">${question(s)}
+  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div></div>${header(1)}
   <button class="ob-cta" style="top:712px" data-a="obnext" ${a.age?'':'disabled'}>${t('cont')}</button>
   <button class="ob-cta ghost" style="top:768px" data-a="obnosay">${t('noSay')}</button></div>`;
  const has=k=>s.multi?a.top.includes(k):a[s.k]===k,ready=s.multi?a.top.length>0:!!a[s.k];
- return `<div class="ob">${header(n)}${question(s)}
+ return `<div class="ob"><div class="ob-body">${question(s)}
   <div class="ob-opts${s.multi?' tight':''}" style="top:${s.y}px" role="${s.multi?'group':'radiogroup'}" aria-label="${t(s.q)}">
   ${s.opts.map(([k,sub])=>{const on=has(k);return `<button class="ob-opt${sub?' has-sub':''}" role="${s.multi?'checkbox':'radio'}" aria-checked="${on}" data-a="obpick:${s.k}:${k}"><span class="t"><b>${t(k)}</b>${sub?`<small>${t(sub)}</small>`:''}</span>${on?CK_ON:CK_OFF}</button>`}).join('')}
-  </div><button class="ob-cta" style="top:740px" data-a="obnext" ${ready?'':'disabled'}>${t(n===5?'build':'cont')}</button></div>`};
+  </div></div>${header(n)}<button class="ob-cta" style="top:740px" data-a="obnext" ${ready?'':'disabled'}>${t(n===5?'build':'cont')}</button></div>`};
 
 /* fit the question layout: keep options below the helper text in every language */
-function fit(){const q=app&&app.querySelector('.ob-q'),o=app&&app.querySelector('.ob-opts,.ob-grid');if(!q||!o)return;
+function fit(root){root=root||(app&&app.querySelector('.ob-body:not(.out-l):not(.out-r)'));if(!root)return;const q=root.querySelector('.ob-q'),o=root.querySelector('.ob-opts,.ob-grid');if(!q||!o)return;
  const need=q.offsetTop+q.offsetHeight+(o.classList.contains('ob-grid')?24:24);if(o.offsetTop<need)o.style.top=need+'px'}
 
-function step(n,anim){S.ob=n;render(anim);fit()}
+/* question → question: header and button stay put; only the body slides */
+function step(n,dir){const from=S.ob||0;S.ob=n;const ob=app.querySelector('.ob');
+ const old=ob&&ob.querySelector('.ob-body:not(.out-l):not(.out-r)');
+ if(!from||!n||!old){render('push');return}
+ const tmp=document.createElement('div');tmp.innerHTML=V.onboard();const nob=tmp.firstElementChild;
+ const segs=ob.querySelectorAll('.ob-prog i');nob.querySelectorAll('.ob-prog i').forEach((x,i)=>{segs[i].className=x.className});ob.querySelector('.ob-prog').setAttribute('aria-valuenow',n);
+ ob.querySelectorAll('.ob-cta').forEach(c=>c.remove());nob.querySelectorAll('.ob-cta').forEach(c=>ob.appendChild(c));
+ const nb=nob.querySelector('.ob-body');old.classList.add(dir>0?'out-l':'out-r');nb.classList.add(dir>0?'in-r':'in-l');old.after(nb);fit(nb);
+ let gone=false;const rm=()=>{if(!gone){gone=true;old.remove()}};old.addEventListener('animationend',rm);setTimeout(rm,450)}
 function finish(){S.onboarded=true;hist=[];S.s='home';S.sheet=null;render('push');syncRail();setTimeout(()=>toast(t('obDone')),260)}
 Object.assign(ACT,{
- obnext(){const n=S.ob||0;if(n>=5)return finish();step(nextOf(n),'push')},
- obback(){const n=S.ob||0;if(n<=0)return;step(prevOf(n),'push')},
+ obnext(){const n=S.ob||0;if(n>=5)return finish();step(nextOf(n),1)},
+ obback(){const n=S.ob||0;if(n<=0)return;step(prevOf(n),-1)},
  obskip(){finish()},
- obnosay(){A().age=null;step(nextOf(1),'push')},
+ obnosay(){A().age=null;step(nextOf(1),1)},
  obpick(v){const[k,val]=v.split(':'),a=A();
   if(k==='top'){const i=a.top.indexOf(val);i<0?a.top.push(val):a.top.splice(i,1)}else a[k]=val;
   render()}
