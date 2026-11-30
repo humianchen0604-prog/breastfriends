@@ -150,7 +150,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
 /* topic page: no title text next to the back button */
-const _vt=V.topic;V.topic=function(){return _vt().replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
+const _vt=V.topic;V.topic=function(){const tp=TOPICS.find(o=>o.id===S.topic)||TOPICS[0],keep=PEOPLE.map(p=>p.bg);PEOPLE.forEach(p=>{p.bg=tp.bg});const html=_vt();PEOPLE.forEach((p,i)=>{p.bg=keep[i]});return html.replace(/(<div class="bar-head">[\s\S]*?)<b>[\s\S]*?<\/b>/,'$1<b aria-hidden="true"></b>')};
 /* playlist sheet mirrors the topics on Home, in the same colors and shapes */
 window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTopics)?Q:p,clk=window.bfClk?bfClk():{};
  if(!show.some(q=>q.id===S.open))S.open=show[0].id;
