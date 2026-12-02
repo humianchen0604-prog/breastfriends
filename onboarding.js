@@ -213,19 +213,19 @@ document.addEventListener('input',e=>{if(e.target.id==='ob-nm'&&S&&S.ans)S.ans.n
 const _render=render;render=function(anim){if(S&&S.s==='onboard'&&(S.ob||0)===0)anim='';_render(anim);if(S&&S.s==='onboard')fit()};
 
 /* ---------- review board + clickable entry ---------- */
-const sel={age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
+const sel={who:'other',rel:'mom',age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
 Object.assign(PRESETS,{
  'ob-welcome':{s:'onboard',ob:0},
- 'ob-who':{s:'onboard',ob:W,ans:{who:'me',top:[]}},
+ 'ob-who':{s:'onboard',ob:W,ans:{who:'other',rel:'mom',top:[]}},
  'ob-who-other':{s:'onboard',ob:W,ans:{who:'other',rel:'mom',top:[]}},
  'ob-age-mom':{s:'onboard',ob:1,ans:{who:'other',rel:'mom',age:'age3',top:[]}},
- 'ob-age':{s:'onboard',ob:1,ans:{age:sel.age,top:[]}},
- 'ob-family':{s:'onboard',ob:2,ans:{age:sel.age,fam:sel.fam,top:[]}},
- 'ob-last':{s:'onboard',ob:3,ans:{age:sel.age,fam:sel.fam,last:sel.last,top:[]}},
- 'ob-coverage':{s:'onboard',ob:4,ans:{age:sel.age,fam:sel.fam,last:sel.last,pay:sel.pay,top:[]}},
+ 'ob-age':{s:'onboard',ob:1,ans:{who:'other',rel:'mom',age:sel.age,top:[]}},
+ 'ob-family':{s:'onboard',ob:2,ans:{who:'other',rel:'mom',age:sel.age,fam:sel.fam,top:[]}},
+ 'ob-last':{s:'onboard',ob:3,ans:{who:'other',rel:'mom',age:sel.age,fam:sel.fam,last:sel.last,top:[]}},
+ 'ob-coverage':{s:'onboard',ob:4,ans:{who:'other',rel:'mom',age:sel.age,fam:sel.fam,last:sel.last,pay:sel.pay,top:[]}},
  'ob-topics':{s:'onboard',ob:5,ans:{...sel}},
  'ob-building':{s:'onboard',ob:6,ans:{...sel}}});
-GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-who','Who it’s for'],['ob-who-other','Who it’s for: someone else'],['ob-age','Age'],['ob-age-mom','Age: for Mom'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first'],['ob-building','Building your playlist']]]);
+GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-who','Who it’s for: Mom'],['ob-age','Age'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first'],['ob-building','Building your playlist']]]);
 // the clickable prototype starts at the welcome screen; history for the onboarding screens is linear
 const _load=load;load=function(id){_load(id);if(S.s==='onboard'){hist=[];if(id==='ob-welcome')S.ans={top:[]};fit()}};
 current='ob-welcome';

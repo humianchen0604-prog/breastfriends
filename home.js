@@ -188,7 +188,9 @@ const CHEV=up=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 /* answers survive moving around the review rail */
 /* ---------- profiles: learn for yourself and for the people you care about ---------- */
 const PROFILES=[];let ACTIVE=0;
-const ans=()=>S.ans||(PROFILES[ACTIVE]&&PROFILES[ACTIVE].ans)||{};
+/* review board default: someone learning for their mom */
+const DEF={who:'other',rel:'mom',age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
+const ans=()=>S.ans||(PROFILES[ACTIVE]&&PROFILES[ACTIVE].ans)||DEF;
 const isOther=a=>(a||ans()).who==='other';
 const rel=a=>window.BFrel?BFrel(a||ans()):null;
 const nameOf=a=>{const r=rel(a);return r?r.label:t('me')};
@@ -198,7 +200,7 @@ const O=(k,...x)=>isOther()&&STR.en[k+'_o']!==undefined?t(k+'_o',phr()):t(k,...x
 const PERSON='<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d2567" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="9.5" r="4.75"/><path d="M5.5 24c.8-4.6 4.2-7.5 8.5-7.5s7.7 2.9 8.5 7.5"/></svg>';
 const PCOL=[['#1d2567','#f4f1ec'],['#e56296','#f4f1ec'],['#fb4238','#f4f1ec'],['#9faff8','#1d2567'],['#f0fdb5','#1d2567']];
 function avatar(i,a,size){const [bg,ink]=PCOL[i%PCOL.length],n=nameOf(a);return `<span class="bf-pav" style="width:${size}px;height:${size}px;background:${bg};color:${ink};font-size:${Math.round(size*.4)}px" aria-hidden="true">${isOther(a)?esc(n.charAt(0).toUpperCase()):t('me')}</span>`}
-function ensureMe(){if(!PROFILES.length){PROFILES.push({ans:S.ans||{who:'me',top:[]}});ACTIVE=0}}
+function ensureMe(){if(!PROFILES.length){PROFILES.push({ans:S.ans||JSON.parse(JSON.stringify(DEF))});ACTIVE=0}}
 function saveProfile(){const a=JSON.parse(JSON.stringify(S.ans||{top:[]}));if(!a.who)a.who='me';
  if(S.editing!=null&&PROFILES[S.editing]){PROFILES[S.editing].ans=a;ACTIVE=S.editing}else{PROFILES.push({ans:a});ACTIVE=PROFILES.length-1}
  S.editing=null;S.ans=PROFILES[ACTIVE].ans;if(a.who==='other')S.pendingHelp=true}
@@ -339,13 +341,13 @@ const _r=render;render=function(anim){_r(anim);if(!app)return;const sc=app.query
 const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){saveProfile();clearClip()}return _fin()};
 const _skip=ACT.obskip;ACT.obskip=function(){saveProfile();clearClip();return _skip()};
 /* a review preset that shows the filtered Home */
-PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
-PRESETS['cost-medi']={s:'topic',topic:'cost',ans:{age:'age2',pay:'pay1',top:['top5']}};
-PRESETS['why-age']={s:'topic',topic:'why',ans:{age:'age2',fam:'fam0',top:['top1']}};
+PRESETS['home-picked']={s:'home',ans:{who:'other',rel:'mom',age:'age2',pay:'pay2',top:['top0','top3','top5']}};
+PRESETS['cost-medi']={s:'topic',topic:'cost',ans:{who:'other',rel:'mom',age:'age2',pay:'pay1',top:['top5']}};
+PRESETS['why-age']={s:'topic',topic:'why',ans:{who:'other',rel:'mom',age:'age2',fam:'fam0',top:['top1']}};
 PRESETS['home-mom']={s:'home',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']}};
 PRESETS['home-profiles']={s:'home',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']},sheet:'profiles'};
 PRESETS['why-mom']={s:'topic',topic:'why',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']}};
-PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
+PRESETS['home-find']={s:'home',ans:{who:'other',rel:'mom',age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
 GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['home-mom','Home: learning for Mom'],['home-profiles','Switch profiles'],['why-mom','Why do I need one? (for Mom)'],['why-age','Why do I need one? (age 40–49)'],['cost-medi','How much does it cost? (Medi-Cal)']);
 
 if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi'||frameId==='home-mom'||frameId==='home-profiles'||frameId==='why-mom')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
