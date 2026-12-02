@@ -4,6 +4,11 @@
 (function(){
 /* ---------- copy ---------- */
 Object.assign(STR.en,{
+ youCan:'You can help',profiles:'Who you’re learning for',profilesSub:'Switch people to see stories and tips for each one.',me:'Me',addPerson:'Add someone',redo:'Edit answers',
+ pickedFor:n=>`Picked for ${n}`,helpT:n=>`How to help ${n}`,help1:'Listen to a story together',help2:'Find a place and book a time',help3:'Go with her on the day',helpH:'You know her best. Each topic has a tip for you.',
+ g0T_o:'She doesn’t need routine mammograms yet.',g0B_o:'Encourage her to know how her breasts normally look and feel.',g1T_o:'Her mammograms usually start at 40.',g1B_o:'Ask what she knows about her family’s health history.',
+ g2T_o:'It’s time for her to start: once every 2 years.',g3T_o:'She should keep going: once every 2 years until 74.',g3B_o:'Regular mammograms catch changes early. After 75, she can decide with her doctor.',
+ gFam_o:'With her family history, she should ask her doctor about starting earlier or going more often.',
  insights:'Insights',srcL:'Source',forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
  g0T:'You don’t need routine mammograms yet.',g0B:'Get to know how your breasts normally look and feel, and tell a doctor about any changes.',
  g1T:'Mammograms usually start at 40.',g1B:'Use these years to learn your family history. If your risk is high, your doctor may suggest starting sooner.',
@@ -18,6 +23,11 @@ Object.assign(STR.en,{
  tag3d:'3D mammogram',tagWomen:'Women’s center',tagEve:'Evening & weekend hours',tagScreen:'Screening mammogram',tagSlide:'Sliding-scale fees',tagUnins:'Uninsured welcome',tagRef:'Ask for a referral',tagAll:'Serves everyone',
  addr3:'3 locations in Bakersfield',findEmpty:'Type a ZIP code or address first'});
 Object.assign(STR.es,{
+ youCan:'Tú puedes ayudar',profiles:'Para quién aprendes',profilesSub:'Cambia de persona para ver historias y consejos para cada una.',me:'Yo',addPerson:'Agregar a alguien',redo:'Editar',
+ pickedFor:n=>`Elegido para ${n}`,helpT:n=>`Cómo ayudar a ${n}`,help1:'Escuchen una historia juntas',help2:'Busca un lugar y agenda una cita',help3:'Acompáñala ese día',helpH:'Tú la conoces mejor. Cada tema tiene un consejo para ti.',
+ g0T_o:'Todavía no necesita mamografías de rutina.',g0B_o:'Anímala a conocer cómo se ven y se sienten sus senos normalmente.',g1T_o:'Sus mamografías suelen empezar a los 40.',g1B_o:'Pregúntale qué sabe del historial de salud de su familia.',
+ g2T_o:'Es hora de que empiece: una vez cada 2 años.',g3T_o:'Debe seguir: una vez cada 2 años hasta los 74.',g3B_o:'Las mamografías regulares detectan cambios a tiempo. Después de los 75, puede decidir con su médico.',
+ gFam_o:'Por su historial familiar, debe preguntar a su médico si empezar antes o ir más seguido.',
  insights:'Resumen',srcL:'Fuente',forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
  g0T:'Todavía no necesitas mamografías de rutina.',g0B:'Conoce cómo se ven y se sienten tus senos normalmente y cuéntale a un médico cualquier cambio.',
  g1T:'Las mamografías suelen empezar a los 40.',g1B:'Aprovecha para conocer tu historial familiar. Si tu riesgo es alto, tu médico podría sugerir empezar antes.',
@@ -78,6 +88,24 @@ const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:
 
 /* ---------- styles ---------- */
 const css=`
+.bf-pfbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.bf-pav{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;letter-spacing:-.2px;line-height:1}
+.bf-pav.add{width:44px;height:44px;background:transparent;border:2px dashed rgba(29,37,103,.3);color:var(--nightfall);font-size:22px;font-weight:600}
+.bf-prow{position:relative}
+.bf-prow .row{padding-right:92px;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s ease}
+.bf-prow.on .row{box-shadow:inset 0 0 0 2px var(--nightfall)}
+.bf-prow .t small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--ink-slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.bf-prow .tick{position:absolute;right:16px}
+.bf-redo{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--ink-slate);text-decoration:underline;text-underline-offset:2px}
+.bf-help{background:#f8d3e2;border-radius:24px;padding:18px 18px 14px;margin-bottom:20px;color:var(--nightfall)}
+.bf-help>b{display:block;font-size:20px;font-weight:700;letter-spacing:-.2px}
+.bf-help p{margin-top:4px;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink-slate)}
+.bf-help ol{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.bf-help li,.bf-help li button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;font-size:15px;font-weight:600;text-align:left;color:var(--nightfall)}
+.bf-help li button svg{margin-left:auto}
+.bf-help li span{flex:none;width:26px;height:26px;border-radius:50%;background:#e56296;color:var(--sand);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.bf-tip{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+.bf-age .fam{flex-direction:column;gap:0}
 .bf-age{background:var(--pearl);border-radius:20px;padding:16px 18px 14px;margin-bottom:14px}
 .bf-age .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.3px}
 .bf-age h3{margin-top:10px;font-size:18px;font-weight:700;line-height:1.25;color:var(--nightfall)}
@@ -134,8 +162,28 @@ const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 const CHEV=up=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d2567" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(${up?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg>`;
 
 /* answers survive moving around the review rail */
-let OB=null;
-const ans=()=>S.ans||OB||{};
+/* ---------- profiles: learn for yourself and for the people you care about ---------- */
+const PROFILES=[];let ACTIVE=0;
+const ans=()=>S.ans||(PROFILES[ACTIVE]&&PROFILES[ACTIVE].ans)||{};
+const isOther=a=>(a||ans()).who==='other';
+const rel=a=>window.BFrel?BFrel(a||ans()):null;
+const nameOf=a=>{const r=rel(a);return r?r.label:t('me')};
+const O=(k,...x)=>isOther()&&STR.en[k+'_o']!==undefined?t(k+'_o',...x):t(k,...x);
+const PCOL=[['#1d2567','#f4f1ec'],['#e56296','#f4f1ec'],['#fb4238','#f4f1ec'],['#9faff8','#1d2567'],['#f0fdb5','#1d2567']];
+function avatar(i,a,size){const [bg,ink]=PCOL[i%PCOL.length],n=nameOf(a);return `<span class="bf-pav" style="width:${size}px;height:${size}px;background:${bg};color:${ink};font-size:${Math.round(size*.4)}px" aria-hidden="true">${isOther(a)?esc(n.charAt(0).toUpperCase()):t('me')}</span>`}
+function ensureMe(){if(!PROFILES.length){PROFILES.push({ans:S.ans||{who:'me',top:[]}});ACTIVE=0}}
+function saveProfile(){const a=JSON.parse(JSON.stringify(S.ans||{top:[]}));if(!a.who)a.who='me';
+ if(S.editing!=null&&PROFILES[S.editing]){PROFILES[S.editing].ans=a;ACTIVE=S.editing}else{PROFILES.push({ans:a});ACTIVE=PROFILES.length-1}
+ S.editing=null;S.ans=PROFILES[ACTIVE].ans}
+function summary(a){const bits=[];if(a.age)bits.push(t(a.age));if(a.fam==='fam0'||a.fam==='fam1')bits.push(t('famShort'));if(a.pay)bits.push(t(a.pay+'_s'));return bits.join(' · ')||'—'}
+Object.assign(STR.en,{famShort:'Family history',pay0_s:'Own insurance',pay1_s:'Medi-Cal or Medicare',pay2_s:'No insurance',pay3_s:'Insurance unsure'});
+Object.assign(STR.es,{famShort:'Historial familiar',pay0_s:'Seguro propio',pay1_s:'Medi-Cal o Medicare',pay2_s:'Sin seguro',pay3_s:'Seguro sin confirmar'});
+SH.profiles=function(){ensureMe();
+ return `<h2>${t('profiles')}</h2><p class="sub">${t('profilesSub')}</p><div class="body">
+ ${PROFILES.map((pf,i)=>{const on=i===ACTIVE;return `<div class="bf-prow${on?' on':''}"><button class="row press" data-a="pfswitch:${i}" role="radio" aria-checked="${on}">${avatar(i,pf.ans,44)}<span class="t"><b>${esc(nameOf(pf.ans))}</b><small>${summary(pf.ans)}</small></span></button>
+  <button class="bf-redo" data-a="pfredo:${i}">${t('redo')}</button></div>`}).join('')}
+ <button class="row press bf-add" data-a="pfadd"><span class="bf-pav add" aria-hidden="true">+</span><span class="t"><b>${t('addPerson')}</b></span></button></div>`};
+function startOb(a,editing){closeSheet();S.editing=editing;S.ans=a;hist=[];S.s='onboard';S.ob=7;S.allTopics=false;render('push');syncRail()}
 const picked=()=>{const top=(ans().top)||[];return Q.filter(q=>top.includes(q.k))};
 
 function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
@@ -152,9 +200,12 @@ function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
   ${q?`<div class="bf-res" id="bf-res"><div class="bf-res-h">${t('near',esc(q))}<span>${t('places',list.length)}</span></div>
    ${low?`<div class="bf-ewc">${check('#1d2567',16)}<span>${t('ewc')}</span></div>`:''}${list.map(card).join('')}</div>`:''}`}
 
-V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
- return `${apphead(t('hello'),true)}
- <div class="scroll" style="top:123px"><div class="stack"><h2>${p.length&&!S.allTopics?t('forYou'):t('mam')}</h2>
+V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p,oth=isOther(),nm=nameOf();ensureMe();
+ const head=apphead(t('hello'),true).replace('<div class="acts">',`<div class="acts"><button class="iconbtn bf-pfbtn press" data-a="sheet:profiles" aria-label="${t('profiles')}: ${esc(nm)}">${avatar(ACTIVE,ans(),32)}</button>`);
+ const help=oth?`<div class="bf-help"><b>${t('helpT',esc(nm))}</b><p>${t('helpH')}</p><ol>
+  <li><span>1</span>${t('help1')}</li><li><button data-a="gofind"><span>2</span>${t('help2')}${CHEV(false).replace('rotate(0deg)','rotate(-90deg)')}</button></li><li><span>3</span>${t('help3')}</li></ol></div>`:'';
+ return `${head}
+ <div class="scroll" style="top:123px"><div class="stack">${help}<h2>${p.length&&!S.allTopics?(oth?t('pickedFor',esc(nm)):t('forYou')):t('mam')}</h2>
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
  <h2 class="bf-sec">${t('findT')}</h2>${finder()}
@@ -162,6 +213,9 @@ V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p;
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
+ pfswitch(v){const i=+v;if(!PROFILES[i])return;ACTIVE=i;S.ans=PROFILES[i].ans;S.allTopics=false;closeSheet();render('ob-fade')},
+ pfadd(){ensureMe();startOb({who:'other',top:[]},null)},
+ pfredo(v){const i=+v;startOb(JSON.parse(JSON.stringify(PROFILES[i].ans)),i)},
  gofind(){hist=[];S.s='home';S.sheet=null;render('push');syncRail();setTimeout(()=>{const h=[...app.querySelectorAll('.bf-sec')].pop(),sc=app.querySelector('.scroll');if(h&&sc)sc.scrollTo({top:h.offsetTop-8,behavior:'smooth'})},60)},
  findfold(){S.findOpen=S.findOpen===false;render()},
  pl(v){const[id,i]=v.split(':');S.open=id;closeSheet();window.bfStart(id,+i);render()},
@@ -171,9 +225,9 @@ document.addEventListener('submit',e=>{if(e.target.id!=='bf-near')return;e.preve
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a&&window.top!==window)toast(t('calling')?t('calling',a.dataset.call):a.dataset.call)});
 
 /* age-based guidance on "Why do I need one?" (USPSTF 2024: every 2 years, ages 40–74) */
-function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i;
- return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')} · ${i==null?t('forAll'):t(a.age)}</span>
- <h3>${t(g+'T')}</h3><p>${t(g+'B')}</p>${fam?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)"><span>${t('gFam')}</span></div>`:''}</div>`}
+function ageCard(tp){const a=ans(),i={age0:0,age1:1,age2:2,age3:3}[a.age],fam=a.fam==='fam0'||a.fam==='fam1',g=i==null?'gx':'g'+i,who=isOther()?esc(nameOf())+' · ':'';
+ return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')} · ${who}${i==null?t('forAll'):t(a.age)}</span>
+ <h3>${O(g+'T')}</h3><p>${O(g+'B')}</p>${fam?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)"><span>${O('gFam')}</span></div>`:''}</div>`}
 /* "Insights" on every topic page, tailored to onboarding answers */
 const X=(en,es)=>({en,es});
 const SRC={usp:X('U.S. Preventive Services Task Force, 2024','U.S. Preventive Services Task Force, 2024'),
@@ -205,10 +259,22 @@ const INS={
  where:a=>{const low=a.pay==='pay2'||a.pay==='pay3';
    return low?{T:X('Start with a community clinic.','Empieza con una clínica comunitaria.'),B:X('Clinica Sierra Vista and Omni Family Health in Bakersfield charge based on income and welcome people without insurance.','Clinica Sierra Vista y Omni Family Health en Bakersfield cobran según tus ingresos y atienden a personas sin seguro.'),go:1}
      :{T:X('5 places in Kern County take mammogram appointments.','5 lugares en el condado de Kern hacen mamografías.'),B:X('Several offer 3D mammograms, and Quest Imaging has evening and weekend hours.','Varios ofrecen mamografía 3D, y Quest Imaging abre tardes y fines de semana.'),go:1}}};
-function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c=f(a);
- const ctx=c.chipX?L(c.chipX):'';
+/* caregiver mode: facts about her, plus one thing you can do */
+const HELP={what:X('Explain it simply: a quick X-ray that takes a few minutes.','Explícalo fácil: una radiografía rápida de unos minutos.'),
+ steps:X('Offer to drive her and wait with her.','Ofrece llevarla y esperarla.'),
+ hurt:X('Tell her it’s pressure for a few seconds. Many women say it was easier than they expected.','Dile que es presión por unos segundos. Muchas dicen que fue más fácil de lo que esperaban.'),
+ time:X('Pick a time that works for you both, so you can go with her.','Elijan una hora que les sirva a las dos para que puedas acompañarla.'),
+ where:X('Call the clinic together and book a time.','Llamen juntas a la clínica y agenden una cita.')};
+const HELPCOST={pay0:X('Help her check her plan before booking.','Ayúdala a revisar su plan antes de agendar.'),pay1:X('Remind her to bring her Medi-Cal or Medicare card.','Recuérdale llevar su tarjeta de Medi-Cal o Medicare.'),
+ pay2:X('Call Every Woman Counts with her: (800) 511-2300.','Llama con ella a Every Woman Counts: (800) 511-2300.'),pay3:X('Help her find out if she has coverage.','Ayúdala a averiguar si tiene cobertura.')};
+const SHE={what:{T:X('A quick, low-dose X-ray of the breasts.','Una radiografía rápida y de dosis baja de los senos.')},
+ steps:{B:X('She undresses from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Se quita la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.')},
+ cost:{pay0:X('Likely $0 for her screening.','Probablemente $0 por su mamografía.'),pay1:X('Likely $0 for her screening.','Probablemente $0 por su mamografía.')}}
+function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c={...f(a)};
+ if(isOther(a)){const sh=SHE[tp.id]||{};if(sh.T)c.T=sh.T;if(sh.B)c.B=sh.B;if(tp.id==='cost'&&sh[a.pay])c.T=sh[a.pay];c.N=tp.id==='cost'?(HELPCOST[a.pay]||HELPCOST.pay3):HELP[tp.id];c.help=1}
+ const ctx=[isOther(a)?esc(nameOf(a)):'',c.chipX?L(c.chipX):''].filter(Boolean).join(' · ');
  return `<div class="bf-age"><span class="chip" style="background:${tp.bg};color:${tp.ink}">${t('insights')}${ctx?` · ${ctx}`:''}</span>
- <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)"><span>${L(c.N)}</span></div>`:''}
+ <h3>${L(c.T)}</h3><p>${L(c.B)}</p>${c.N?`<div class="fam" style="background:color-mix(in srgb,${tp.bg} 20%,#fff)">${c.help?`<b class="bf-tip">${t('youCan')}</b>`:''}<span>${L(c.N)}</span></div>`:''}
  ${c.go?`<button class="bf-go press" style="height:40px;margin-top:12px;font-size:14px" data-a="gofind">${t('findT')}</button>`:''}</div>`}
 /* profile photos sit on pink everywhere */
 PEOPLE.forEach(p=>{p.bg='#f0a3c3'});
@@ -228,22 +294,27 @@ window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTop
 const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()&&S.playing?_pb():''};
 /* onboarding is a fresh start: nothing is selected when it ends */
 const clearClip=()=>{const c=window.bfClk&&bfClk();if(c){c.k=null;c.t=0}S.playing=false};
+/* review board: show two people (Me + Mom) on the profile presets */
+const _ld=load;load=function(id){_ld(id);if(id==='home-profiles'||id==='home-mom'||id==='why-mom'){PROFILES.length=0;PROFILES.push({ans:{who:'me',age:'age1',fam:'fam1',pay:'pay0',top:['top0','top3']}},{ans:S.ans});ACTIVE=1;render()}};
 /* edge fades follow scrolling; topic list starts under a (possibly two-line) banner */
 const upd=el=>{if(el&&el.classList&&el.classList.contains('scroll'))el.classList.toggle('bf-up',el.scrollTop>4)};
 document.addEventListener('scroll',e=>upd(e.target),true);
 const _r=render;render=function(anim){_r(anim);if(!app)return;const sc=app.querySelector('#scr .scroll');
  if(S&&S.s==='topic'){const h=app.querySelector('.hero-topic');if(h&&sc)sc.style.top=(h.offsetTop+h.offsetHeight+16)+'px'}upd(sc)};
 /* remember onboarding answers when it finishes */
-const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip()}return _fin()};
-const _skip=ACT.obskip;ACT.obskip=function(){OB=JSON.parse(JSON.stringify(S.ans||{}));clearClip();return _skip()};
+const _fin=ACT.obnext;ACT.obnext=function(){if((S.ob||0)===5){saveProfile();clearClip()}return _fin()};
+const _skip=ACT.obskip;ACT.obskip=function(){saveProfile();clearClip();return _skip()};
 /* a review preset that shows the filtered Home */
 PRESETS['home-picked']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']}};
 PRESETS['cost-medi']={s:'topic',topic:'cost',ans:{age:'age2',pay:'pay1',top:['top5']}};
 PRESETS['why-age']={s:'topic',topic:'why',ans:{age:'age2',fam:'fam0',top:['top1']}};
+PRESETS['home-mom']={s:'home',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']}};
+PRESETS['home-profiles']={s:'home',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']},sheet:'profiles'};
+PRESETS['why-mom']={s:'topic',topic:'why',ans:{who:'other',rel:'mom',age:'age3',fam:'fam1',last:'last2',pay:'pay1',top:['top1','top3','top6']}};
 PRESETS['home-find']={s:'home',ans:{age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
-GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['why-age','Why do I need one? (age 40–49)'],['cost-medi','How much does it cost? (Medi-Cal)']);
+GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['home-mom','Home: learning for Mom'],['home-profiles','Switch profiles'],['why-mom','Why do I need one? (for Mom)'],['why-age','Why do I need one? (age 40–49)'],['cost-medi','How much does it cost? (Medi-Cal)']);
 
-if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi'||frameId==='home-mom'||frameId==='home-profiles'||frameId==='why-mom')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
 else if(frameId&&S)render();
 else shell();
 })();

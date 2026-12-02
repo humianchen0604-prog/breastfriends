@@ -14,7 +14,13 @@ Object.assign(STR.en,{
  pay0:'I have my own insurance',pay1:'Medi-Cal or Medicare',pay2:'No insurance',pay2s:'Free screenings may be available',pay3:'I’m not sure',
  obTopQ:'What do you want to know first?',obTopH:'Pick any. We’ll start your playlist with these.',
  top0:'What is a mammogram?',top1:'Why do I need a mammogram?',top2:'What happens, step by step',top3:'Does it hurt?',top4:'How long does it take?',top5:'How much does it cost?',top6:'Where can I get one?',
- obDone:'Your playlist is ready',building:'Building your playlist'});
+ obDone:'Your playlist is ready',building:'Building your playlist',
+ whoQ:'Who are you learning for?',whoH:'Learn for yourself, or for someone you want to help.',who0:'Myself',who0s:'Learn what to expect',who1:'Someone I care about',who1s:'Help her get screened',relQ:'Who is she to you?',namePh:'Her name (optional)',
+ obAgeQ_o:p=>`How old is ${p}?`,obAgeH_o:'We’ll show stories and steps that fit where she is.',noSay_o:'I’m not sure',
+ obFamQ_o:'Has anyone in her family had breast or ovarian cancer?',obFamH_o:'Your best guess is fine. You can change this later.',
+ obLastQ_o:p=>`Has ${p} had a mammogram before?`,last0s_o:'We’ll help you walk her through the first one',last1s_o:'She’s on track',
+ obPayQ_o:'How would she pay for a mammogram?',pay0_o:'She has her own insurance',
+ obTopQ_o:'What would help her most?',building_o:p=>`Building a playlist for ${p}`});
 Object.assign(STR.es,{
  obHead:'Aprende sobre la mamografía con historias reales.',obStart:'Comenzar',skip:'Omitir',cont:'Continuar',build:'Crear mi lista',noSay:'Prefiero no decirlo',
  obAgeQ:'¿Cuántos años tienes?',obAgeH:'Te mostraremos historias y pasos que van contigo.',
@@ -27,7 +33,13 @@ Object.assign(STR.es,{
  pay0:'Tengo mi propio seguro',pay1:'Medi-Cal o Medicare',pay2:'Sin seguro',pay2s:'Puede haber mamografías gratis',pay3:'No estoy segura',
  obTopQ:'¿Qué quieres saber primero?',obTopH:'Elige las que quieras. Tu lista empieza con estas.',
  top0:'¿Qué es una mamografía?',top1:'¿Por qué necesito una?',top2:'Qué pasa, paso a paso',top3:'¿Duele?',top4:'¿Cuánto tarda?',top5:'¿Cuánto cuesta?',top6:'¿Dónde me la hago?',
- obDone:'Tu lista está lista',building:'Creando tu lista'});
+ obDone:'Tu lista está lista',building:'Creando tu lista',
+ whoQ:'¿Para quién estás aprendiendo?',whoH:'Aprende para ti o para alguien a quien quieres ayudar.',who0:'Para mí',who0s:'Saber qué esperar',who1:'Alguien que quiero',who1s:'Ayudarla a hacerse la prueba',relQ:'¿Quién es ella para ti?',namePh:'Su nombre (opcional)',
+ obAgeQ_o:p=>`¿Cuántos años tiene ${p}?`,obAgeH_o:'Te mostraremos historias y pasos según su etapa.',noSay_o:'No estoy segura',
+ obFamQ_o:'¿Alguien en su familia ha tenido cáncer de mama o de ovario?',obFamH_o:'Con lo que sepas basta. Puedes cambiarlo después.',
+ obLastQ_o:p=>`¿${p.charAt(0).toUpperCase()+p.slice(1)} se ha hecho una mamografía?`,last0s_o:'Te ayudamos a acompañarla en la primera',last1s_o:'Va bien',
+ obPayQ_o:'¿Cómo pagaría ella una mamografía?',pay0_o:'Tiene su propio seguro',
+ obTopQ_o:'¿Qué le ayudaría más?',building_o:p=>`Creando una lista para ${p}`});
 
 /* ---------- styles (Figma values, Pangram) ---------- */
 const css=`
@@ -88,8 +100,20 @@ const css=`
 .layer.ob-fade{animation:obfade .3s cubic-bezier(.23,1,.32,1)}
 @keyframes obfade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ob-spin svg{animation:none!important}.ob-load{animation:none!important;-webkit-text-fill-color:currentColor;background:none}}
+.ob-rel{position:absolute;left:16px;width:358px;animation:obrel .36s cubic-bezier(.23,1,.32,1) both}
+.ob-rel.still{animation:none}
+@keyframes obrel{from{opacity:0;transform:translateY(10px)}}
+.ob-rel p{font-size:15px;font-weight:600;color:var(--nightfall);margin:0 4px 10px}
+.ob-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ob-chip{height:40px;padding:0 16px;border-radius:999px;background:var(--pearl);font-size:15px;font-weight:600;color:var(--nightfall);transition:background-color .18s ease,color .18s ease,transform .16s ease}
+.ob-chip:active{transform:scale(.96)}
+.ob-chip[aria-checked="true"]{background:var(--nightfall);color:var(--sand)}
+.ob-name{display:flex;align-items:center;height:52px;margin-top:12px;padding:0 18px;border-radius:999px;background:var(--pearl)}
+.ob-name input{flex:1;min-width:0;border:0;background:none;font:500 16px var(--pg);color:var(--nightfall);outline:none}
+.ob-name input::placeholder{color:rgba(107,111,146,.8)}
 .ob-dash{display:inline-block;width:.34em;height:.1em;margin:0 .16em;border-radius:.05em;background:currentColor;vertical-align:.32em}
 .ob-tile span{display:block;width:110px;margin-top:6px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.52px;opacity:.85}
+.ob-tile b{max-width:118px}
 .ob-tile .ob-ck{position:absolute;left:137px;top:14px}
 .ob-cta{position:absolute;left:16px;width:358px;height:56px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-size:17px;font-weight:600;text-align:center;transition:transform .16s ease,opacity .2s}
 .ob-cta:active{transform:scale(.98)}
@@ -116,35 +140,51 @@ const STEPS=[null,
  {k:'top',q:'obTopQ',h:'obTopH',opts:[['top0'],['top1'],['top2'],['top3'],['top4'],['top5'],['top6']],y:250,multi:true}];
 const TILES=[['age0','#1d2567'],['age1','#1d2567'],['age2','#1b2569'],['age3','#f4f1ec']];
 const A=()=>S.ans||(S.ans={top:[]});
+/* who the person is learning for: themselves, or someone they care about */
+const RELS=[['mom',{en:'Mom',es:'Mamá'},{en:'your mom',es:'tu mamá'}],['grandma',{en:'Grandma',es:'Abuela'},{en:'your grandma',es:'tu abuela'}],['sister',{en:'Sister',es:'Hermana'},{en:'your sister',es:'tu hermana'}],
+ ['aunt',{en:'Aunt',es:'Tía'},{en:'your aunt',es:'tu tía'}],['friend',{en:'Friend',es:'Amiga'},{en:'your friend',es:'tu amiga'}],['partner',{en:'Partner',es:'Pareja'},{en:'your partner',es:'tu pareja'}],['other',{en:'Someone else',es:'Otra persona'},{en:'her',es:'ella'}]];
+window.BFrel=a=>{a=a||{};if(a.who!=='other')return null;const r=RELS.find(x=>x[0]===a.rel)||RELS[6],nm=(a.name||'').trim();
+ return{label:nm||(r[0]==='other'?L({en:'Her',es:'Ella'}):L(r[1])),phrase:nm||L(r[2])}};
+const other=()=>A().who==='other';
+/* translated copy that switches to "she/her" when learning for someone else */
+const tq=(k,...x)=>{const o=k+'_o';if(other()&&STR.en[o]!==undefined){const v=STR[S.lang][o]??STR.en[o];return typeof v==='function'?v(BFrel(A()).phrase):v}return t(k,...x)};
+const W=7,ORDER=[0,W,1,2,3,4,5];
 // people under 30 skip the "last mammogram" question
 const skipStep=n=>n===3&&A().age==='age0';
-function nextOf(n){let m=n+1;while(skipStep(m))m++;return m}
-function prevOf(n){let m=n-1;while(m>0&&skipStep(m))m--;return m}
+function nextOf(n){let i=ORDER.indexOf(n)+1;while(i<ORDER.length&&skipStep(ORDER[i]))i++;return ORDER[i]??6}
+function prevOf(n){let i=ORDER.indexOf(n)-1;while(i>0&&skipStep(ORDER[i]))i--;return ORDER[Math.max(i,0)]}
 
-function header(n){return `<div class="ob-top"><button class="ob-back" data-a="obback" aria-label="${t('back')}">${img('ic-back-navy.svg',28)}</button>
- <div class="ob-prog" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>
+function header(n){const pos=ORDER.indexOf(n),tot=ORDER.length-1;return `<div class="ob-top"><button class="ob-back" data-a="obback" aria-label="${t('back')}">${img('ic-back-navy.svg',28)}</button>
+ <div class="ob-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${tot}" aria-valuenow="${pos}">${Array.from({length:tot},(_,i)=>`<i class="${i<pos?'on':''}"></i>`).join('')}</div>
  <button class="ob-skip" data-a="obskip">${t('skip')}</button></div>`}
-function question(s){return `<div class="ob-q"><h1>${t(s.q)}</h1><p>${t(s.h)}</p></div>`}
+function question(s){return `<div class="ob-q"><h1>${tq(s.q)}</h1><p>${tq(s.h)}</p></div>`}
 
 V.onboard=function(){const n=S.ob||0,a=A();
  if(n===0)return `<div class="ob">${HERO}<div class="ob-brand">Breast Friends</div>
   <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
   <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
- if(n===6)return `<div class="ob ob-build" role="status" aria-live="polite"><div class="ob-spin" aria-hidden="true">${QUAD}</div><h1 class="ob-load" data-t="${t('building')}">${t('building')}</h1></div>`;
+ if(n===6)return `<div class="ob ob-build" role="status" aria-live="polite"><div class="ob-spin" aria-hidden="true">${QUAD}</div><h1 class="ob-load">${tq('building')}</h1></div>`;
+ if(n===W){const oth=a.who==='other',anim=S.relAnim;S.relAnim=false;
+  const tile=(k,i,img,ink)=>{const on=a.who===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:who:${k}" style="background-image:url(assets/ob-age${img}.svg);color:${ink}"><b style="font-size:22px">${t(i)}</b><span>${t(i+'s')}</span>${on?CK_TILE:''}</button>`};
+  return `<div class="ob"><div class="ob-body"><div class="ob-q"><h1>${t('whoQ')}</h1><p>${t('whoH')}</p></div>
+  <div class="ob-grid" role="radiogroup" aria-label="${t('whoQ')}">${tile('me','who0',1,'#1d2567')}${tile('other','who1',2,'#1b2569')}</div>
+  ${oth?`<div class="ob-rel${anim?'':' still'}"><p id="ob-relq">${t('relQ')}</p><div class="ob-chips" role="radiogroup" aria-labelledby="ob-relq">${RELS.map(([k,l])=>`<button class="ob-chip" role="radio" aria-checked="${a.rel===k}" data-a="obpick:rel:${k}">${L(l)}</button>`).join('')}</div>
+   <label class="ob-name"><input id="ob-nm" maxlength="24" autocomplete="off" placeholder="${t('namePh')}" value="${esc(a.name||'')}" aria-label="${t('namePh')}"></label></div>`:''}</div>${header(W)}
+  <button class="ob-cta" style="top:740px" data-a="obnext" ${a.who==='me'||(oth&&a.rel)?'':'disabled'}>${t('cont')}</button></div>`}
  const s=STEPS[n];
  if(n===1)return `<div class="ob"><div class="ob-body">${question(s)}
-  <div class="ob-grid" role="radiogroup" aria-label="${t('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div></div>${header(1)}
+  <div class="ob-grid" role="radiogroup" aria-label="${tq('obAgeQ')}">${TILES.map(([k,ink],i)=>{const on=a.age===k;return `<button class="ob-tile" role="radio" aria-checked="${on}" data-a="obpick:age:${k}" style="background-image:url(assets/ob-age${i}.svg);color:${ink}"><b>${t(k).replace('–','<i class="ob-dash"></i>')}</b><span>${t(k+'s')}</span>${on?CK_TILE:''}</button>`}).join('')}</div></div>${header(1)}
   <button class="ob-cta" style="top:712px" data-a="obnext" ${a.age?'':'disabled'}>${t('cont')}</button>
-  <button class="ob-cta ghost" style="top:768px" data-a="obnosay">${t('noSay')}</button></div>`;
+  <button class="ob-cta ghost" style="top:768px" data-a="obnosay">${tq('noSay')}</button></div>`;
  const has=k=>s.multi?a.top.includes(k):a[s.k]===k,ready=s.multi?a.top.length>0:!!a[s.k];
  return `<div class="ob"><div class="ob-body">${question(s)}
-  <div class="ob-opts${s.multi?' tight':''}" style="top:${s.y}px" role="${s.multi?'group':'radiogroup'}" aria-label="${t(s.q)}">
-  ${s.opts.map(([k,sub])=>{const on=has(k);return `<button class="ob-opt${sub?' has-sub':''}" role="${s.multi?'checkbox':'radio'}" aria-checked="${on}" data-a="obpick:${s.k}:${k}"><span class="t"><b>${t(k)}</b>${sub?`<small>${t(sub)}</small>`:''}</span>${on?CK_ON:CK_OFF}</button>`}).join('')}
+  <div class="ob-opts${s.multi?' tight':''}" style="top:${s.y}px" role="${s.multi?'group':'radiogroup'}" aria-label="${tq(s.q)}">
+  ${s.opts.map(([k,sub])=>{const on=has(k);return `<button class="ob-opt${sub?' has-sub':''}" role="${s.multi?'checkbox':'radio'}" aria-checked="${on}" data-a="obpick:${s.k}:${k}"><span class="t"><b>${tq(k)}</b>${sub?`<small>${tq(sub)}</small>`:''}</span>${on?CK_ON:CK_OFF}</button>`}).join('')}
   </div></div>${header(n)}<button class="ob-cta" style="top:740px" data-a="obnext" ${ready?'':'disabled'}>${t(n===5?'build':'cont')}</button></div>`};
 
 /* fit the question layout: keep options below the helper text in every language */
 function fit(root){root=root||(app&&app.querySelector('.ob-body:not(.out-l):not(.out-r)'));if(!root)return;const q=root.querySelector('.ob-q'),o=root.querySelector('.ob-opts,.ob-grid');if(!q||!o)return;
- const need=q.offsetTop+q.offsetHeight+(o.classList.contains('ob-grid')?24:24);if(o.offsetTop<need)o.style.top=need+'px'}
+ const need=q.offsetTop+q.offsetHeight+24;if(o.offsetTop<need)o.style.top=need+'px';const r=root.querySelector('.ob-rel');if(r)r.style.top=(o.offsetTop+o.offsetHeight+24)+'px'}
 
 /* question → question: header and button stay put; only the body slides */
 function step(n,dir){const from=S.ob||0;S.ob=n;const ob=app.querySelector('.ob');
@@ -159,15 +199,16 @@ function finish(){S.onboarded=true;hist=[];S.s='home';S.sheet=null;render('push'
 let buildT;
 function build(){S.ob=6;render('ob-fade');clearTimeout(buildT);buildT=setTimeout(()=>{if(S.s==='onboard'&&S.ob===6)finish()},2600)}
 Object.assign(ACT,{
- obnext(){const n=S.ob||0;if(n>=6)return;if(n===5)return build();step(nextOf(n),1)},
- obback(){const n=S.ob||0;if(n<=0||n>=6)return;step(prevOf(n),-1)},
+ obnext(){const n=S.ob||0;if(n===6)return;if(n===5)return build();step(nextOf(n),1)},
+ obback(){const n=S.ob||0;if(n<=0||n===6)return;step(prevOf(n),-1)},
  obskip(){finish()},
  obnosay(){A().age=null;step(nextOf(1),1)},
  obpick(v){const[k,val]=v.split(':'),a=A();
-  if(k==='top'){const i=a.top.indexOf(val);i<0?a.top.push(val):a.top.splice(i,1)}else a[k]=val;
+  if(k==='top'){const i=a.top.indexOf(val);i<0?a.top.push(val):a.top.splice(i,1)}else{if(k==='who'&&val==='other'&&a.who!=='other')S.relAnim=true;a[k]=val}
   render()}
 });
 
+document.addEventListener('input',e=>{if(e.target.id==='ob-nm'&&S&&S.ans)S.ans.name=e.target.value});
 /* keep the layout fitted after any render on these screens */
 const _render=render;render=function(anim){if(S&&S.s==='onboard'&&(S.ob||0)===0)anim='';_render(anim);if(S&&S.s==='onboard')fit()};
 
@@ -175,13 +216,16 @@ const _render=render;render=function(anim){if(S&&S.s==='onboard'&&(S.ob||0)===0)
 const sel={age:'age2',fam:'fam0',last:'last0',pay:'pay1',top:['top0','top3','top5']};
 Object.assign(PRESETS,{
  'ob-welcome':{s:'onboard',ob:0},
+ 'ob-who':{s:'onboard',ob:W,ans:{who:'me',top:[]}},
+ 'ob-who-other':{s:'onboard',ob:W,ans:{who:'other',rel:'mom',top:[]}},
+ 'ob-age-mom':{s:'onboard',ob:1,ans:{who:'other',rel:'mom',age:'age3',top:[]}},
  'ob-age':{s:'onboard',ob:1,ans:{age:sel.age,top:[]}},
  'ob-family':{s:'onboard',ob:2,ans:{age:sel.age,fam:sel.fam,top:[]}},
  'ob-last':{s:'onboard',ob:3,ans:{age:sel.age,fam:sel.fam,last:sel.last,top:[]}},
  'ob-coverage':{s:'onboard',ob:4,ans:{age:sel.age,fam:sel.fam,last:sel.last,pay:sel.pay,top:[]}},
  'ob-topics':{s:'onboard',ob:5,ans:{...sel}},
  'ob-building':{s:'onboard',ob:6,ans:{...sel}}});
-GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-age','Age'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first'],['ob-building','Building your playlist']]]);
+GROUPS.unshift(['Onboarding','first launch',[['ob-welcome','Welcome'],['ob-who','Who it’s for'],['ob-who-other','Who it’s for: someone else'],['ob-age','Age'],['ob-age-mom','Age: for Mom'],['ob-family','Family history'],['ob-last','Last mammogram'],['ob-coverage','Coverage'],['ob-topics','What to know first'],['ob-building','Building your playlist']]]);
 // the clickable prototype starts at the welcome screen; history for the onboarding screens is linear
 const _load=load;load=function(id){_load(id);if(S.s==='onboard'){hist=[];if(id==='ob-welcome')S.ans={top:[]};fit()}};
 current='ob-welcome';
