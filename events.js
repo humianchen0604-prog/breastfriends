@@ -42,6 +42,7 @@ const ic={
  info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e56296" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>'};
 
 const css=`
+.ev.ew-card{height:274px}
 .ev .tx b.ew-title{white-space:normal;font-size:18px;line-height:1.15;margin-bottom:6px;max-width:320px}
 .ew-keys{background:var(--pearl);border-radius:20px;padding:6px 16px;margin:12px 0 10px}
 .ew-key{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(29,37,103,.08)}
@@ -86,7 +87,7 @@ V.workshop=function(){const e=ev();if(e.id!=='ornaments')return _ws();const goin
  <div class="cta-bar">${going?`<button class="cta lime press" data-a="sheet:rsvp">${check('#1d2567',18)}${t('going')}</button>`:`<button class="cta press" data-a="sheet:rsvp">${t('save')}</button>`}</div>`};
 
 /* event card: show the full time range */
-const _ec=eventCard;eventCard=function(e,tag,detail){let h=_ec(e,tag,detail);if(e.id==='ornaments')h=h.replace('<span class="tx"><b>','<span class="tx"><b class="ew-title">').replace(`<span>${detail?`${t(e.day)} / ${t(e.dow)} · ${e.time}`:e.time}</span>`,`<span>${detail?`${t(e.day)} / ${t(e.dow)} · `:''}${e.time} – ${e.end}</span>`);return h};
+const _ec=eventCard;eventCard=function(e,tag,detail){let h=_ec(e,tag,detail);if(e.id==='ornaments')h=h.replace('<span class="tx"><b>','<span class="tx"><b class="ew-title">').replace('class="ev press"','class="ev press ew-card"').replace('inset:'+e.ins,'inset:-10px -46.76% 120px -11.83%').replace(`<span>${detail?`${t(e.day)} / ${t(e.dow)} · ${e.time}`:e.time}</span>`,`<span>${detail?`${t(e.day)} / ${t(e.dow)} · `:''}${e.time} – ${e.end}</span>`);return h};
 
 PRESETS['workshop-community']={s:'workshop',ev:'ornaments'};PRESETS['workshop-community-more']={s:'workshop',ev:'ornaments',scroll:9999};
 for(const g of GROUPS){const i=g[2].findIndex(x=>x[0]==='workshop');if(i>=0){g[2].splice(i,0,['workshop-community','Community Table Workshop'],['workshop-community-more','Community Table Workshop · scrolled']);break}}
