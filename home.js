@@ -12,7 +12,7 @@ Object.assign(STR.en,{
  hpSub:'Pick a step to start.',hpN:'3 steps',later:'Maybe later',
  hs1T:'Listen to a story together',hs1B:'Play a short story when you’re together. It’s an easy way to start the talk.',hs1C:'Pick a story',
  hs2T:'Find a place and book a time',hs2B:'Search clinics near them and call together to book.',hs2C:'Find a place',
- hs3T:'Go with them on the day',hs3B:'Offer a ride and keep them company. Free screening days are listed in Events.',hs3C:'See events',
+ hs3T:'Go with them on the day',hs3B:'Offer a ride and keep them company while they wait.',hs3C:'See events',
  insights:'Insights',srcL:'Source',forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
  g0T:'You don’t need routine mammograms yet.',g0B:'Get to know how your breasts normally look and feel, and tell a doctor about any changes.',
  g1T:'Mammograms usually start at 40.',g1B:'Use these years to learn your family history. If your risk is high, your doctor may suggest starting sooner.',
@@ -35,7 +35,7 @@ Object.assign(STR.es,{
  hpSub:'Elige un paso para empezar.',hpN:'3 pasos',later:'Quizás después',
  hs1T:'Escuchen una historia juntos',hs1B:'Pon una historia corta cuando estén juntos. Es una forma fácil de empezar a hablar.',hs1C:'Elegir historia',
  hs2T:'Busca un lugar y agenda una cita',hs2B:'Busca clínicas cerca y llamen juntos para agendar.',hs2C:'Buscar lugar',
- hs3T:'Acompáñale ese día',hs3B:'Ofrece llevarle y hacerle compañía. Los días de detección gratis están en Eventos.',hs3C:'Ver eventos',
+ hs3T:'Acompáñale ese día',hs3B:'Ofrece llevarle y hacerle compañía mientras espera.',hs3C:'Ver eventos',
  insights:'Resumen',srcL:'Fuente',forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
  g0T:'Todavía no necesitas mamografías de rutina.',g0B:'Conoce cómo se ven y se sienten tus senos normalmente y cuéntale a un médico cualquier cambio.',
  g1T:'Las mamografías suelen empezar a los 40.',g1B:'Aprovecha para conocer tu historial familiar. Si tu riesgo es alto, tu médico podría sugerir empezar antes.',
@@ -108,6 +108,8 @@ const css=`
 .bf-hstep .t{flex:1;min-width:0}.bf-hstep b{display:block;font-size:16px;font-weight:700;line-height:1.25}
 .bf-hstep small{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink-slate)}
 .bf-cta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;height:32px;padding:0 12px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-style:normal;font-size:13px;font-weight:600}
+.bf-x{position:absolute;right:20px;top:34px;width:40px;height:40px;border-radius:50%;background:var(--pearl);display:flex;align-items:center;justify-content:center;z-index:2}
+.bf-hp{padding-bottom:8px}
 .bf-later{display:block;width:100%;height:48px;font-size:15px;font-weight:600;color:var(--nightfall)}
 .bf-hp{padding:0 16px}
 .bf-pfbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
@@ -227,9 +229,10 @@ function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
 
 /* helping someone else: three steps, shown once as a sheet after onboarding, then folded on Home */
 const NUM=n=>`<span class="bf-hnum" aria-hidden="true">${n}</span>`;
-function helpSteps(){return [1,2,3].map(i=>`<button class="bf-hstep press" data-a="hp:${i}"><span class="bf-hnum">${i}</span><span class="t"><b>${t('hs'+i+'T')}</b><small>${t('hs'+i+'B')}</small><i class="bf-cta">${t('hs'+i+'C')}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i></span></button>`).join('')}
+function helpSteps(){return [1,2,3].map(i=>{const inner=`<span class="bf-hnum">${i}</span><span class="t"><b>${t('hs'+i+'T')}</b><small>${t('hs'+i+'B')}</small>${i<3?`<i class="bf-cta">${t('hs'+i+'C')}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i>`:''}</span>`;
+ return i<3?`<button class="bf-hstep press" data-a="hp:${i}">${inner}</button>`:`<div class="bf-hstep">${inner}</div>`}).join('')}
 function helpFold(){const op=!!S.helpOpen;return `<section class="bf-hfold${op?' open':''}"><button class="bf-fold-h" data-a="helpfold" aria-expanded="${op}"><span class="bf-hico" aria-hidden="true">${PERSON.replace('#1d2567','#e56296')}</span><span class="t"><b>${t('helpT',esc(phr()))}</b><small>${t('hpN')}</small></span>${CHEV(op)}</button>${op?`<div class="bf-fold-b">${helpSteps()}</div>`:''}</section>`}
-SH.helpplan=function(){return `<h2 style="white-space:normal">${t('helpT',esc(phr()))}</h2><p class="sub">${t('hpSub')}</p><div class="body bf-hp">${helpSteps()}<button class="bf-later" data-a="close">${t('later')}</button></div>`};
+SH.helpplan=function(){return `<button class="bf-x press" data-a="close" aria-label="${t('close')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d2567" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 style="white-space:normal;padding-right:72px;margin-bottom:16px">${t('helpT',esc(phr()))}</h2><div class="body bf-hp">${helpSteps()}</div>`};
 V.home=function(){if(S.pendingHelp){S.pendingHelp=false;setTimeout(()=>{if(S.s==='home'){S.sheet='helpplan';render()}},420)}const p=picked(),all=!p.length||S.allTopics,show=all?Q:p,oth=isOther(),nm=nameOf();ensureMe();
  const head=apphead(t('hello'),true).replace('<div class="acts">',`<div class="acts"><button class="iconbtn" data-a="sheet:profiles" aria-label="${t('profiles')}: ${esc(nm)}">${PERSON}</button>`);
  const help=oth?helpFold():'';
