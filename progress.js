@@ -290,9 +290,10 @@ V.player=function(){const i=CLK.k?CLK.i:0,tp=CLK.k?CLK.tp:'hurt',v=cur(),video=S
  const f=CLK.dur?Math.min(1,CLK.t/CLK.dur):0;lastLine=-2;
  const card=lines?`<div class="ts" data-tx>${S.lang!=='en'?`<p class="bf-lang">${t('txLang')}</p>`:''}<p class="bf-pad"></p>${(capsFor(v)||[]).map(([s,l],i,a)=>`<p class="bf-l" data-s="${s}" data-e="${i+1<a.length?a[i+1][0]:v.len}">${l.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ')}</p>`).join('')}<p class="bf-pad"></p></div><div class="bf-fadetop"></div><div class="fade"></div>`
   :`<div class="bf-notx"><b>${t('noTxT')}</b><span>${t('noTxB',esc(v.name))}</span></div><a class="bf-ytpill" href="${ytLink(v)}" target="_blank" rel="noopener" style="background:var(--nightfall);top:24px;left:24px;right:auto">${YTICON}YouTube</a>`;
- return `<div class="layer" style="background:${video?'linear-gradient(to top,#150100,#fb4238 159.48%)':'#fb4238'}">
+ const tc=(TOPICS.find(o=>o.id===tp)||{}).bg||'#fb4238',light=['#f0fdb5','#dceff8','#c4d5f8','#9faff8'].includes(tc.toLowerCase()),top=`color-mix(in srgb,${tc} ${light?48:86}%,#000)`;
+ return `<div class="layer" style="background:linear-gradient(to top,#100006,${top} 159.48%)">
  <div class="ph-head"><div class="l"><button data-a="back" aria-label="${t('close')}">${img('ic-chev-cream-24.svg',24,24,'down')}</button></div>
- <button class="switch press" data-a="mode" style="background:${video?'rgba(255,255,255,.1)':'#fe6057'}">${img(video?'ic-audio.svg':'ic-video.svg',20)}${t(video?'toAudio':'toVideo')}</button>
+ <button class="switch press" data-a="mode" style="background:rgba(255,255,255,.1)">${img(video?'ic-audio.svg':'ic-video.svg',20)}${t(video?'toAudio':'toVideo')}</button>
  <div class="r"><button data-a="sheet:playlist" aria-label="${t('list')}">${img('ic-list.svg',24)}</button><button data-a="share:${i}" aria-label="${t('share')}">${img('ic-share.svg',24)}</button></div></div>
  ${video?`<div class="vid bf-vid bf-gray">${isStatic()?`<img src="${thumb(v.id)}" alt="">`:''}${isStatic()?`<span class="bf-ytpill">${YTICON}YouTube</span>`:''}</div>`:`<div class="ts-card">${card}</div>`}
  <div class="pinfo"><h2>${t(tp==='cost'?'costQ':tp)}</h2><div>${vav(v,24)}<p><b>${esc(v.name)}</b> <span>· ${L(v.role)}</span></p></div></div>
