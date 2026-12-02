@@ -330,6 +330,12 @@ window.SH_PL=1;SH.playlist=function(){const p=picked(),show=(!p.length||S.allTop
 const _pb=playbar;playbar=function(){return window.bfPlayed&&bfPlayed()&&S.playing?_pb():''};
 /* onboarding is a fresh start: nothing is selected when it ends */
 const clearClip=()=>{const c=window.bfClk&&bfClk();if(c){c.k=null;c.t=0}S.playing=false};
+/* review board: helping Mom — plan sheet, clinic finder, and a story playing */
+Object.assign(PRESETS,{'help-plan':{s:'home',sheet:'helpplan'},'find-near':{s:'home',near:'93301'},'video-what':{s:'player',mode:'video'},'audio-what':{s:'player',mode:'audio'}});
+GROUPS.splice(1,0,['Helping Mom','after onboarding',[['help-plan','How to help your mom'],['find-near','Find screening near me'],['video-what','What is a mammogram? · video'],['audio-what','What is a mammogram? · audio']]]);
+const _ldp=load;load=function(id){_ldp(id);
+ if(id==='find-near'){const sc=app.querySelector('.scroll'),h=[...app.querySelectorAll('.bf-sec')].pop();if(sc&&h)sc.scrollTop=h.offsetTop-8}
+ if((id==='video-what'||id==='audio-what')&&window.bfStart){bfStart('what',0);const c=bfClk();c.t=id==='video-what'?8:13;S.playing=true;render()}};
 /* review board: show two people (Me + Mom) on the profile presets */
 const _ld=load;load=function(id){_ld(id);if(id==='home-profiles'||id==='home-mom'||id==='why-mom'){PROFILES.length=0;PROFILES.push({ans:{who:'me',age:'age1',fam:'fam1',pay:'pay0',top:['top0','top3']}},{ans:S.ans});ACTIVE=1;render()}};
 /* edge fades follow scrolling; topic list starts under a (possibly two-line) banner */
@@ -350,7 +356,7 @@ PRESETS['why-mom']={s:'topic',topic:'why',ans:{who:'other',rel:'mom',age:'age3',
 PRESETS['home-find']={s:'home',ans:{who:'other',rel:'mom',age:'age2',pay:'pay2',top:['top0','top3','top5']},near:'93301',scroll:9999};
 GROUPS[0][2].push(['home-picked','Home, filtered by picks'],['home-find','Find screening near me'],['home-mom','Home: learning for Mom'],['home-profiles','Switch profiles'],['why-mom','Why do I need one? (for Mom)'],['why-age','Why do I need one? (age 40–49)'],['cost-medi','How much does it cost? (Medi-Cal)']);
 
-if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi'||frameId==='home-mom'||frameId==='home-profiles'||frameId==='why-mom')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+if(frameId&&(frameId==='home-picked'||frameId==='home-find'||frameId==='why-age'||frameId==='cost-medi'||frameId==='home-mom'||frameId==='home-profiles'||frameId==='why-mom'||['help-plan','find-near','video-what','audio-what'].includes(frameId))){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
 else if(frameId&&S)render();
 else shell();
 })();
