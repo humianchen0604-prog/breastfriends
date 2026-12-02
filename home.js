@@ -6,9 +6,13 @@
 Object.assign(STR.en,{
  youCan:'You can help',profiles:'Who you’re learning for',profilesSub:'Switch people to see stories and tips for each one.',me:'Me',addPerson:'Add someone',redo:'Edit answers',
  pickedFor:n=>`Picked for ${n}`,helpT:n=>`How to help ${n}`,help1:'Listen to a story together',help2:'Find a place and book a time',help3:'Go with her on the day',helpH:'You know her best. Each topic has a tip for you.',
- g0T_o:'She doesn’t need routine mammograms yet.',g0B_o:'Encourage her to know how her breasts normally look and feel.',g1T_o:'Her mammograms usually start at 40.',g1B_o:'Ask what she knows about her family’s health history.',
- g2T_o:'It’s time for her to start: once every 2 years.',g3T_o:'She should keep going: once every 2 years until 74.',g3B_o:'Regular mammograms catch changes early. After 75, she can decide with her doctor.',
- gFam_o:'With her family history, she should ask her doctor about starting earlier or going more often.',
+ g0T_o:p=>`${cap(p)} doesn’t need routine mammograms yet.`,g0B_o:p=>`Encourage ${p} to notice how their breasts normally look and feel.`,g1T_o:p=>`For ${p}, mammograms usually start at 40.`,g1B_o:p=>`Ask what ${p} knows about their family’s health history.`,
+ g2T_o:p=>`It’s time for ${p} to start: once every 2 years.`,g3T_o:p=>`${cap(p)} should keep going: once every 2 years until 74.`,g3B_o:p=>`Regular mammograms catch changes early. After 75, ${p} can decide with a doctor.`,
+ gFam_o:p=>`With that family history, ${p} should ask a doctor about starting earlier or going more often.`,
+ hpSub:'Pick a step to start.',hpN:'3 steps',later:'Maybe later',
+ hs1T:'Listen to a story together',hs1B:'Play a short story when you’re together. It’s an easy way to start the talk.',hs1C:'Pick a story',
+ hs2T:'Find a place and book a time',hs2B:'Search clinics near them and call together to book.',hs2C:'Find a place',
+ hs3T:'Go with them on the day',hs3B:'Offer a ride and keep them company. Free screening days are listed in Events.',hs3C:'See events',
  insights:'Insights',srcL:'Source',forYouAge:a=>`For you · ${a}`,forAll:'For most women',src:'Source: U.S. Preventive Services Task Force, 2024',
  g0T:'You don’t need routine mammograms yet.',g0B:'Get to know how your breasts normally look and feel, and tell a doctor about any changes.',
  g1T:'Mammograms usually start at 40.',g1B:'Use these years to learn your family history. If your risk is high, your doctor may suggest starting sooner.',
@@ -25,9 +29,13 @@ Object.assign(STR.en,{
 Object.assign(STR.es,{
  youCan:'Tú puedes ayudar',profiles:'Para quién aprendes',profilesSub:'Cambia de persona para ver historias y consejos para cada una.',me:'Yo',addPerson:'Agregar a alguien',redo:'Editar',
  pickedFor:n=>`Elegido para ${n}`,helpT:n=>`Cómo ayudar a ${n}`,help1:'Escuchen una historia juntas',help2:'Busca un lugar y agenda una cita',help3:'Acompáñala ese día',helpH:'Tú la conoces mejor. Cada tema tiene un consejo para ti.',
- g0T_o:'Todavía no necesita mamografías de rutina.',g0B_o:'Anímala a conocer cómo se ven y se sienten sus senos normalmente.',g1T_o:'Sus mamografías suelen empezar a los 40.',g1B_o:'Pregúntale qué sabe del historial de salud de su familia.',
- g2T_o:'Es hora de que empiece: una vez cada 2 años.',g3T_o:'Debe seguir: una vez cada 2 años hasta los 74.',g3B_o:'Las mamografías regulares detectan cambios a tiempo. Después de los 75, puede decidir con su médico.',
- gFam_o:'Por su historial familiar, debe preguntar a su médico si empezar antes o ir más seguido.',
+ g0T_o:p=>`${cap(p)} todavía no necesita mamografías de rutina.`,g0B_o:p=>`Anima a ${p} a conocer cómo se ven y se sienten sus senos.`,g1T_o:p=>`Para ${p}, las mamografías suelen empezar a los 40.`,g1B_o:p=>`Pregunta qué sabe ${p} del historial de salud de su familia.`,
+ g2T_o:p=>`Es hora de que ${p} empiece: una vez cada 2 años.`,g3T_o:p=>`${cap(p)} debe seguir: una vez cada 2 años hasta los 74.`,g3B_o:p=>`Las mamografías regulares detectan cambios a tiempo. Después de los 75, ${p} puede decidir con su médico.`,
+ gFam_o:p=>`Con ese historial familiar, ${p} debe preguntar al médico si empezar antes o ir más seguido.`,
+ hpSub:'Elige un paso para empezar.',hpN:'3 pasos',later:'Quizás después',
+ hs1T:'Escuchen una historia juntos',hs1B:'Pon una historia corta cuando estén juntos. Es una forma fácil de empezar a hablar.',hs1C:'Elegir historia',
+ hs2T:'Busca un lugar y agenda una cita',hs2B:'Busca clínicas cerca y llamen juntos para agendar.',hs2C:'Buscar lugar',
+ hs3T:'Acompáñale ese día',hs3B:'Ofrece llevarle y hacerle compañía. Los días de detección gratis están en Eventos.',hs3C:'Ver eventos',
  insights:'Resumen',srcL:'Fuente',forYouAge:a=>`Para ti · ${a}`,forAll:'Para la mayoría',src:'Fuente: U.S. Preventive Services Task Force, 2024',
  g0T:'Todavía no necesitas mamografías de rutina.',g0B:'Conoce cómo se ven y se sienten tus senos normalmente y cuéntale a un médico cualquier cambio.',
  g1T:'Las mamografías suelen empezar a los 40.',g1B:'Aprovecha para conocer tu historial familiar. Si tu riesgo es alto, tu médico podría sugerir empezar antes.',
@@ -88,6 +96,20 @@ const fmtTel=d=>d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:
 
 /* ---------- styles ---------- */
 const css=`
+.bf-hfold{background:var(--pearl);border-radius:20px;margin:4px 0 8px;overflow:hidden}
+.bf-fold-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;color:var(--nightfall)}
+.bf-fold-h .t{flex:1;min-width:0}.bf-fold-h b{display:block;font-size:17px;font-weight:700}.bf-fold-h small{display:block;font-size:13px;font-weight:500;color:var(--ink-slate);margin-top:2px}
+.bf-fold-h>svg{transition:transform .24s cubic-bezier(.23,1,.32,1)}
+.bf-hico{width:40px;height:40px;border-radius:50%;background:#f8d3e2;display:flex;align-items:center;justify-content:center;flex:none}
+.bf-fold-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;animation:obrel .3s cubic-bezier(.23,1,.32,1) both}
+.bf-hstep{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px;border-radius:16px;background:var(--sand);text-align:left;color:var(--nightfall)}
+.bf-hp .bf-hstep{background:var(--pearl);margin-bottom:10px}
+.bf-hnum{flex:none;width:28px;height:28px;border-radius:50%;background:#e56296;color:var(--sand);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.bf-hstep .t{flex:1;min-width:0}.bf-hstep b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.bf-hstep small{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink-slate)}
+.bf-cta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;height:32px;padding:0 12px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-style:normal;font-size:13px;font-weight:600}
+.bf-later{display:block;width:100%;height:48px;font-size:15px;font-weight:600;color:var(--nightfall)}
+.bf-hp{padding:0 16px}
 .bf-pfbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
 .bf-pav{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;letter-spacing:-.2px;line-height:1}
 .bf-pav.add{width:44px;height:44px;background:transparent;border:2px dashed rgba(29,37,103,.3);color:var(--nightfall);font-size:22px;font-weight:600}
@@ -168,13 +190,16 @@ const ans=()=>S.ans||(PROFILES[ACTIVE]&&PROFILES[ACTIVE].ans)||{};
 const isOther=a=>(a||ans()).who==='other';
 const rel=a=>window.BFrel?BFrel(a||ans()):null;
 const nameOf=a=>{const r=rel(a);return r?r.label:t('me')};
-const O=(k,...x)=>isOther()&&STR.en[k+'_o']!==undefined?t(k+'_o',...x):t(k,...x);
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const phr=a=>{const r=rel(a);return r?r.phrase:''};
+const O=(k,...x)=>isOther()&&STR.en[k+'_o']!==undefined?t(k+'_o',phr()):t(k,...x);
+const PERSON='<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d2567" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="9.5" r="4.75"/><path d="M5.5 24c.8-4.6 4.2-7.5 8.5-7.5s7.7 2.9 8.5 7.5"/></svg>';
 const PCOL=[['#1d2567','#f4f1ec'],['#e56296','#f4f1ec'],['#fb4238','#f4f1ec'],['#9faff8','#1d2567'],['#f0fdb5','#1d2567']];
 function avatar(i,a,size){const [bg,ink]=PCOL[i%PCOL.length],n=nameOf(a);return `<span class="bf-pav" style="width:${size}px;height:${size}px;background:${bg};color:${ink};font-size:${Math.round(size*.4)}px" aria-hidden="true">${isOther(a)?esc(n.charAt(0).toUpperCase()):t('me')}</span>`}
 function ensureMe(){if(!PROFILES.length){PROFILES.push({ans:S.ans||{who:'me',top:[]}});ACTIVE=0}}
 function saveProfile(){const a=JSON.parse(JSON.stringify(S.ans||{top:[]}));if(!a.who)a.who='me';
  if(S.editing!=null&&PROFILES[S.editing]){PROFILES[S.editing].ans=a;ACTIVE=S.editing}else{PROFILES.push({ans:a});ACTIVE=PROFILES.length-1}
- S.editing=null;S.ans=PROFILES[ACTIVE].ans}
+ S.editing=null;S.ans=PROFILES[ACTIVE].ans;if(a.who==='other')S.pendingHelp=true}
 function summary(a){const bits=[];if(a.age)bits.push(t(a.age));if(a.fam==='fam0'||a.fam==='fam1')bits.push(t('famShort'));if(a.pay)bits.push(t(a.pay+'_s'));return bits.join(' · ')||'—'}
 Object.assign(STR.en,{famShort:'Family history',pay0_s:'Own insurance',pay1_s:'Medi-Cal or Medicare',pay2_s:'No insurance',pay3_s:'Insurance unsure'});
 Object.assign(STR.es,{famShort:'Historial familiar',pay0_s:'Seguro propio',pay1_s:'Medi-Cal o Medicare',pay2_s:'Sin seguro',pay3_s:'Seguro sin confirmar'});
@@ -200,19 +225,25 @@ function finder(){const q=S.near,a=ans(),low=a.pay==='pay2'||a.pay==='pay3';
   ${q?`<div class="bf-res" id="bf-res"><div class="bf-res-h">${t('near',esc(q))}<span>${t('places',list.length)}</span></div>
    ${low?`<div class="bf-ewc">${check('#1d2567',16)}<span>${t('ewc')}</span></div>`:''}${list.map(card).join('')}</div>`:''}`}
 
-V.home=function(){const p=picked(),all=!p.length||S.allTopics,show=all?Q:p,oth=isOther(),nm=nameOf();ensureMe();
- const head=apphead(t('hello'),true).replace('<div class="acts">',`<div class="acts"><button class="iconbtn bf-pfbtn press" data-a="sheet:profiles" aria-label="${t('profiles')}: ${esc(nm)}">${avatar(ACTIVE,ans(),32)}</button>`);
- const help=oth?`<div class="bf-help"><b>${t('helpT',esc(nm))}</b><p>${t('helpH')}</p><ol>
-  <li><span>1</span>${t('help1')}</li><li><button data-a="gofind"><span>2</span>${t('help2')}${CHEV(false).replace('rotate(0deg)','rotate(-90deg)')}</button></li><li><span>3</span>${t('help3')}</li></ol></div>`:'';
+/* helping someone else: three steps, shown once as a sheet after onboarding, then folded on Home */
+const NUM=n=>`<span class="bf-hnum" aria-hidden="true">${n}</span>`;
+function helpSteps(){return [1,2,3].map(i=>`<button class="bf-hstep press" data-a="hp:${i}"><span class="bf-hnum">${i}</span><span class="t"><b>${t('hs'+i+'T')}</b><small>${t('hs'+i+'B')}</small><i class="bf-cta">${t('hs'+i+'C')}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i></span></button>`).join('')}
+function helpFold(){const op=!!S.helpOpen;return `<section class="bf-hfold${op?' open':''}"><button class="bf-fold-h" data-a="helpfold" aria-expanded="${op}"><span class="bf-hico" aria-hidden="true">${PERSON.replace('#1d2567','#e56296')}</span><span class="t"><b>${t('helpT',esc(phr()))}</b><small>${t('hpN')}</small></span>${CHEV(op)}</button>${op?`<div class="bf-fold-b">${helpSteps()}</div>`:''}</section>`}
+SH.helpplan=function(){return `<h2 style="white-space:normal">${t('helpT',esc(phr()))}</h2><p class="sub">${t('hpSub')}</p><div class="body bf-hp">${helpSteps()}<button class="bf-later" data-a="close">${t('later')}</button></div>`};
+V.home=function(){if(S.pendingHelp){S.pendingHelp=false;setTimeout(()=>{if(S.s==='home'){S.sheet='helpplan';render()}},420)}const p=picked(),all=!p.length||S.allTopics,show=all?Q:p,oth=isOther(),nm=nameOf();ensureMe();
+ const head=apphead(t('hello'),true).replace('<div class="acts">',`<div class="acts"><button class="iconbtn" data-a="sheet:profiles" aria-label="${t('profiles')}: ${esc(nm)}">${PERSON}</button>`);
+ const help=oth?helpFold():'';
  return `${head}
- <div class="scroll" style="top:123px"><div class="stack">${help}<h2>${p.length&&!S.allTopics?(oth?t('pickedFor',esc(nm)):t('forYou')):t('mam')}</h2>
+ <div class="scroll" style="top:123px"><div class="stack"><h2>${p.length&&!S.allTopics?(oth?t('pickedFor',esc(nm)):t('forYou')):t('mam')}</h2>
  ${show.map(q=>{const x=TOPICS.find(o=>o.id===q.id);return `<button class="tcard press" data-a="topic:${x.id}" style="background:${x.bg};color:${x.ink}"><b>${t(x.id)}</b><span class="n">${t('stories',x.n)}</span>${SHAPES[x.id]}</button>`}).join('')}
  ${p.length&&p.length<Q.length?`<button class="bf-more press" data-a="alltopics">${S.allTopics?t('fewer'):t('allTopics',Q.length)}${CHEV(S.allTopics)}</button>`:''}
- <h2 class="bf-sec">${t('findT')}</h2>${finder()}
+ ${help}<h2 class="bf-sec">${t('findT')}</h2>${finder()}
  </div></div>${playbar()}${tabbar('home')}`};
 
 Object.assign(ACT,{
  alltopics(){S.allTopics=!S.allTopics;render()},
+ helpfold(){S.helpOpen=!S.helpOpen;render()},
+ hp(v){const i=+v;closeSheet();if(i===1){const p=picked()[0]||Q[0];ACT.topic(p.id)}else if(i===2)ACT.gofind();else ACT.nav('events')},
  pfswitch(v){const i=+v;if(!PROFILES[i])return;ACTIVE=i;S.ans=PROFILES[i].ans;S.allTopics=false;closeSheet();render('ob-fade')},
  pfadd(){ensureMe();startOb({who:'other',top:[]},null)},
  pfredo(v){const i=+v;startOb(JSON.parse(JSON.stringify(PROFILES[i].ans)),i)},
@@ -261,15 +292,15 @@ const INS={
      :{T:X('5 places in Kern County take mammogram appointments.','5 lugares en el condado de Kern hacen mamografías.'),B:X('Several offer 3D mammograms, and Quest Imaging has evening and weekend hours.','Varios ofrecen mamografía 3D, y Quest Imaging abre tardes y fines de semana.'),go:1}}};
 /* caregiver mode: facts about her, plus one thing you can do */
 const HELP={what:X('Explain it simply: a quick X-ray that takes a few minutes.','Explícalo fácil: una radiografía rápida de unos minutos.'),
- steps:X('Offer to drive her and wait with her.','Ofrece llevarla y esperarla.'),
- hurt:X('Tell her it’s pressure for a few seconds. Many women say it was easier than they expected.','Dile que es presión por unos segundos. Muchas dicen que fue más fácil de lo que esperaban.'),
- time:X('Pick a time that works for you both, so you can go with her.','Elijan una hora que les sirva a las dos para que puedas acompañarla.'),
+ steps:X('Offer to drive them and wait with them.','Ofrece llevarla y esperarla.'),
+ hurt:X('Tell them it’s pressure for a few seconds. Many women say it was easier than they expected.','Dile que es presión por unos segundos. Muchas dicen que fue más fácil de lo que esperaban.'),
+ time:X('Pick a time that works for you both, so you can go along.','Elijan una hora que les sirva a las dos para que puedas acompañarla.'),
  where:X('Call the clinic together and book a time.','Llamen juntas a la clínica y agenden una cita.')};
-const HELPCOST={pay0:X('Help her check her plan before booking.','Ayúdala a revisar su plan antes de agendar.'),pay1:X('Remind her to bring her Medi-Cal or Medicare card.','Recuérdale llevar su tarjeta de Medi-Cal o Medicare.'),
- pay2:X('Call Every Woman Counts with her: (800) 511-2300.','Llama con ella a Every Woman Counts: (800) 511-2300.'),pay3:X('Help her find out if she has coverage.','Ayúdala a averiguar si tiene cobertura.')};
+const HELPCOST={pay0:X('Help them check their plan before booking.','Ayúdala a revisar su plan antes de agendar.'),pay1:X('Remind them to bring their Medi-Cal or Medicare card.','Recuérdale llevar su tarjeta de Medi-Cal o Medicare.'),
+ pay2:X('Call Every Woman Counts together: (800) 511-2300.','Llama con ella a Every Woman Counts: (800) 511-2300.'),pay3:X('Help them find out if they have coverage.','Ayúdala a averiguar si tiene cobertura.')};
 const SHE={what:{T:X('A quick, low-dose X-ray of the breasts.','Una radiografía rápida y de dosis baja de los senos.')},
- steps:{B:X('She undresses from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Se quita la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.')},
- cost:{pay0:X('Likely $0 for her screening.','Probablemente $0 por su mamografía.'),pay1:X('Likely $0 for her screening.','Probablemente $0 por su mamografía.')}}
+ steps:{B:X('They undress from the waist up. The tech presses each breast between two plates for a few seconds per picture.','Se quita la ropa de la cintura para arriba. La técnica presiona cada seno unos segundos por imagen.')},
+ cost:{pay0:X('Likely $0 for their screening.','Probablemente $0 por su mamografía.'),pay1:X('Likely $0 for their screening.','Probablemente $0 por su mamografía.')}}
 function insightCard(tp){if(tp.id==='why')return ageCard(tp);const f=INS[tp.id];if(!f)return '';const a=ans(),c={...f(a)};
  if(isOther(a)){const sh=SHE[tp.id]||{};if(sh.T)c.T=sh.T;if(sh.B)c.B=sh.B;if(tp.id==='cost'&&sh[a.pay])c.T=sh[a.pay];c.N=tp.id==='cost'?(HELPCOST[a.pay]||HELPCOST.pay3):HELP[tp.id];c.help=1}
  const ctx=[isOther(a)?esc(nameOf(a)):'',c.chipX?L(c.chipX):''].filter(Boolean).join(' · ');

@@ -15,12 +15,12 @@ Object.assign(STR.en,{
  obTopQ:'What do you want to know first?',obTopH:'Pick any. We’ll start your playlist with these.',
  top0:'What is a mammogram?',top1:'Why do I need a mammogram?',top2:'What happens, step by step',top3:'Does it hurt?',top4:'How long does it take?',top5:'How much does it cost?',top6:'Where can I get one?',
  obDone:'Your playlist is ready',building:'Building your playlist',
- whoQ:'Who are you learning for?',whoH:'Learn for yourself, or for someone you want to help.',who0:'Myself',who0s:'Learn what to expect',who1:'Someone I care about',who1s:'Help her get screened',relQ:'Who is she to you?',namePh:'Her name (optional)',
- obAgeQ_o:p=>`How old is ${p}?`,obAgeH_o:'We’ll show stories and steps that fit where she is.',noSay_o:'I’m not sure',
- obFamQ_o:'Has anyone in her family had breast or ovarian cancer?',obFamH_o:'Your best guess is fine. You can change this later.',
- obLastQ_o:p=>`Has ${p} had a mammogram before?`,last0s_o:'We’ll help you walk her through the first one',last1s_o:'She’s on track',
- obPayQ_o:'How would she pay for a mammogram?',pay0_o:'She has her own insurance',
- obTopQ_o:'What would help her most?',building_o:p=>`Building a playlist for ${p}`});
+ whoQ:'Who are you learning for?',whoH:'Learn for yourself, or for someone you want to help.',who0:'Myself',who0s:'Learn what to expect',who1:'Someone I care about',who1s:'Help them get screened',relQ:'Who are they to you?',namePh:'Their name (optional)',
+ obAgeQ_o:p=>`How old is ${p}?`,obAgeH_o:'We’ll show stories and steps that fit where they are.',noSay_o:'I’m not sure',
+ obFamQ_o:'Has anyone in their family had breast or ovarian cancer?',obFamH_o:'Your best guess is fine. You can change this later.',
+ obLastQ_o:p=>`Has ${p} had a mammogram before?`,last0s_o:'We’ll help you walk them through the first one',last1s_o:'They’re on track',
+ obPayQ_o:p=>`How would ${p} pay for a mammogram?`,pay0_o:'They have their own insurance',
+ obTopQ_o:p=>`What would help ${p} most?`,building_o:p=>`Building a playlist for ${p}`});
 Object.assign(STR.es,{
  obHead:'Aprende sobre la mamografía con historias reales.',obStart:'Comenzar',skip:'Omitir',cont:'Continuar',build:'Crear mi lista',noSay:'Prefiero no decirlo',
  obAgeQ:'¿Cuántos años tienes?',obAgeH:'Te mostraremos historias y pasos que van contigo.',
@@ -34,12 +34,12 @@ Object.assign(STR.es,{
  obTopQ:'¿Qué quieres saber primero?',obTopH:'Elige las que quieras. Tu lista empieza con estas.',
  top0:'¿Qué es una mamografía?',top1:'¿Por qué necesito una?',top2:'Qué pasa, paso a paso',top3:'¿Duele?',top4:'¿Cuánto tarda?',top5:'¿Cuánto cuesta?',top6:'¿Dónde me la hago?',
  obDone:'Tu lista está lista',building:'Creando tu lista',
- whoQ:'¿Para quién estás aprendiendo?',whoH:'Aprende para ti o para alguien a quien quieres ayudar.',who0:'Para mí',who0s:'Saber qué esperar',who1:'Alguien que quiero',who1s:'Ayudarla a hacerse la prueba',relQ:'¿Quién es ella para ti?',namePh:'Su nombre (opcional)',
+ whoQ:'¿Para quién estás aprendiendo?',whoH:'Aprende para ti o para alguien a quien quieres ayudar.',who0:'Para mí',who0s:'Saber qué esperar',who1:'Alguien que quiero',who1s:'Ayudar a alguien a hacerse la prueba',relQ:'¿Quién es para ti?',namePh:'Su nombre (opcional)',
  obAgeQ_o:p=>`¿Cuántos años tiene ${p}?`,obAgeH_o:'Te mostraremos historias y pasos según su etapa.',noSay_o:'No estoy segura',
  obFamQ_o:'¿Alguien en su familia ha tenido cáncer de mama o de ovario?',obFamH_o:'Con lo que sepas basta. Puedes cambiarlo después.',
- obLastQ_o:p=>`¿${p.charAt(0).toUpperCase()+p.slice(1)} se ha hecho una mamografía?`,last0s_o:'Te ayudamos a acompañarla en la primera',last1s_o:'Va bien',
- obPayQ_o:'¿Cómo pagaría ella una mamografía?',pay0_o:'Tiene su propio seguro',
- obTopQ_o:'¿Qué le ayudaría más?',building_o:p=>`Creando una lista para ${p}`});
+ obLastQ_o:p=>`¿${p.charAt(0).toUpperCase()+p.slice(1)} se ha hecho una mamografía?`,last0s_o:'Te ayudamos a acompañar en la primera',last1s_o:'Va bien',
+ obPayQ_o:p=>`¿Cómo pagaría ${p} una mamografía?`,pay0_o:'Tiene su propio seguro',
+ obTopQ_o:p=>`¿Qué le ayudaría más a ${p}?`,building_o:p=>`Creando una lista para ${p}`});
 
 /* ---------- styles (Figma values, Pangram) ---------- */
 const css=`
@@ -142,9 +142,9 @@ const TILES=[['age0','#1d2567'],['age1','#1d2567'],['age2','#1b2569'],['age3','#
 const A=()=>S.ans||(S.ans={top:[]});
 /* who the person is learning for: themselves, or someone they care about */
 const RELS=[['mom',{en:'Mom',es:'Mamá'},{en:'your mom',es:'tu mamá'}],['grandma',{en:'Grandma',es:'Abuela'},{en:'your grandma',es:'tu abuela'}],['sister',{en:'Sister',es:'Hermana'},{en:'your sister',es:'tu hermana'}],
- ['aunt',{en:'Aunt',es:'Tía'},{en:'your aunt',es:'tu tía'}],['friend',{en:'Friend',es:'Amiga'},{en:'your friend',es:'tu amiga'}],['partner',{en:'Partner',es:'Pareja'},{en:'your partner',es:'tu pareja'}],['other',{en:'Someone else',es:'Otra persona'},{en:'her',es:'ella'}]];
+ ['aunt',{en:'Aunt',es:'Tía'},{en:'your aunt',es:'tu tía'}],['friend',{en:'Friend',es:'Amiga'},{en:'your friend',es:'tu amiga'}],['partner',{en:'Partner',es:'Pareja'},{en:'your partner',es:'tu pareja'}],['other',{en:'Someone else',es:'Otra persona'},{en:'this person',es:'esta persona'}]];
 window.BFrel=a=>{a=a||{};if(a.who!=='other')return null;const r=RELS.find(x=>x[0]===a.rel)||RELS[6],nm=(a.name||'').trim();
- return{label:nm||(r[0]==='other'?L({en:'Her',es:'Ella'}):L(r[1])),phrase:nm||L(r[2])}};
+ return{label:nm||(r[0]==='other'?L({en:'This person',es:'Esta persona'}):L(r[1])),phrase:nm||L(r[2])}};
 const other=()=>A().who==='other';
 /* translated copy that switches to "she/her" when learning for someone else */
 const tq=(k,...x)=>{const o=k+'_o';if(other()&&STR.en[o]!==undefined){const v=STR[S.lang][o]??STR.en[o];return typeof v==='function'?v(BFrel(A()).phrase):v}return t(k,...x)};
