@@ -2,7 +2,7 @@
    Loads after home.js. Replaces the card title/time and the workshop detail page for that event. */
 (function(){
 const E=EVENTS.find(e=>e.id==='ornaments');if(!E)return;
-E.title={en:'Breast Friends: A Community Table Workshop',es:'Breast Friends: Taller de mesas comunitarias',pa:'Breast Friends: ਕਮਿਊਨਿਟੀ ਟੇਬਲ ਵਰਕਸ਼ਾਪ'};
+E.title={en:'Community Table Ornament Making Workshop',es:'Taller comunitario de adornos navideños',pa:'ਕਮਿਊਨਿਟੀ ਟੇਬਲ ਸਜਾਵਟ ਵਰਕਸ਼ਾਪ'};
 E.time='10:00 AM';E.end='12:00 PM';
 
 const X=(en,es)=>({en,es});
@@ -89,8 +89,9 @@ V.workshop=function(){const e=ev();if(e.id!=='ornaments')return _ws();const goin
 /* event card: show the full time range */
 const _ec=eventCard;eventCard=function(e,tag,detail){let h=_ec(e,tag,detail);if(e.id==='ornaments')h=h.replace('<span class="tx"><b>','<span class="tx"><b class="ew-title">').replace('class="ev press"','class="ev press ew-card"').replace('inset:'+e.ins,'inset:-10px -46.76% 120px -11.83%').replace(`<span>${detail?`${t(e.day)} / ${t(e.dow)} · ${e.time}`:e.time}</span>`,`<span>${detail?`${t(e.day)} / ${t(e.dow)} · `:''}${e.time} – ${e.end}</span>`);return h};
 
-PRESETS['workshop-community']={s:'workshop',ev:'ornaments'};PRESETS['workshop-community-more']={s:'workshop',ev:'ornaments',scroll:9999};
-for(const g of GROUPS){const i=g[2].findIndex(x=>x[0]==='workshop');if(i>=0){g[2].splice(i,0,['workshop-community','Community Table Workshop'],['workshop-community-more','Community Table Workshop · scrolled']);break}}
-if(frameId&&frameId.startsWith('workshop-community')){document.body.classList.add('static','frame-only');document.body.style.background='transparent';mount(document.getElementById('root'));load(frameId)}
+/* every workshop screen on the board shows this event */
+for(const k in PRESETS){const p=PRESETS[k];if(p.s==='workshop'&&p.ev==='cards'){p.ev='ornaments';if(p.going&&p.going.cards){p.going={ornaments:p.going.cards}}}}
+for(const g of GROUPS)for(const it of g[2])if(it[0]==='workshop')it[1]='Community Table workshop';
+if(frameId&&PRESETS[frameId]&&PRESETS[frameId].s==='workshop'){load(frameId)}
 else if(frameId&&S)render();
 })();
