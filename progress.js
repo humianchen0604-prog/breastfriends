@@ -47,7 +47,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="bf-progress">
 .bf-step p{font:400 14px/1.42 var(--in);color:var(--ink-slate);margin-top:4px}
 .bf-step .chip{height:36px;margin-top:10px;padding:0 14px;gap:6px;font-size:13px}
 .bf-foot{padding:12px 16px 0;border-top:1px solid rgba(29,37,103,.08)}
-.cta.bf-cedars{height:auto;min-height:56px;padding:10px 16px;font-size:15px;background:#dc1e34;color:#fff;white-space:normal;text-align:center;line-height:1.2}
+.cta.bf-cedars{height:auto;min-height:56px;padding:10px 16px;font-size:16px;background:var(--nightfall);color:var(--sand);white-space:normal;text-align:center;line-height:1.2}
 .bf-later{display:block;width:100%;height:44px;margin-top:4px;text-align:center;font-size:15px;font-weight:600;color:var(--ink-slate)}
 </style>`);
 
@@ -60,7 +60,7 @@ Object.assign(STR.en,{
  s3T:'Ask for a referral',s3B:'Ask your own clinic, or call Clinica Sierra Vista Women’s Health in Bakersfield.',s3C:'Call (833) 278-4584',
  s4T:'Plan your ride',s4B:'Kern Family Health Care members can get a ride. Call 1-800-391-2000, option 3, at least 5 days before. Bring a friend if you can.',s4C:'Call for a ride',
  s5T:'Book your mammogram',s5B:'Choose a day and a place that work for you.',
- cedars:'Schedule my mammogram with Cedars‑Sinai',later:'Maybe later',opCedars:'Opening Cedars-Sinai scheduling',calling:n=>`Calling ${n}`});
+ cedars:'Schedule mammogram',later:'Maybe later',opCedars:'Opening Cedars-Sinai scheduling',calling:n=>`Calling ${n}`});
 Object.assign(STR.es,{
  marked:'Marcada como completada',heard:(a,b)=>`${a} de ${b} escuchadas`,allT:n=>`Escuchaste las ${n} historias`,allB:'Mira tus próximos pasos',replay:'Volver a escuchar',realFrom:'Historia real',
  nsTag:x=>`Terminaste ${x}`,nsT:'Tus próximos pasos',nsSub:'Cómo hacerte una mamografía en el condado de Kern.',
@@ -69,7 +69,7 @@ Object.assign(STR.es,{
  s3T:'Pide una referencia',s3B:'Pregunta en tu clínica o llama a Salud de la Mujer de Clínica Sierra Vista en Bakersfield.',s3C:'Llamar al (833) 278-4584',
  s4T:'Planea cómo llegar',s4B:'Si tienes Kern Family Health Care, te pueden llevar. Llama al 1-800-391-2000, opción 3, con al menos 5 días de anticipación. Si puedes, ve con una amiga.',s4C:'Pedir transporte',
  s5T:'Reserva tu mamografía',s5B:'Elige el día y el lugar que mejor te queden.',
- cedars:'Agendar mi mamografía con Cedars‑Sinai',later:'Quizás después',opCedars:'Abriendo la agenda de Cedars-Sinai',calling:n=>`Llamando al ${n}`});
+ cedars:'Agendar mamografía',later:'Quizás después',opCedars:'Abriendo la agenda de Cedars-Sinai',calling:n=>`Llamando al ${n}`});
 Object.assign(STR.pa,{
  marked:'ਪੂਰੀ ਹੋ ਗਈ',heard:(a,b)=>`${b} ਵਿੱਚੋਂ ${a} ਸੁਣੀਆਂ`,allT:n=>`ਤੁਸੀਂ ਸਾਰੀਆਂ ${n} ਕਹਾਣੀਆਂ ਸੁਣ ਲਈਆਂ`,allB:'ਆਪਣੇ ਅਗਲੇ ਕਦਮ ਵੇਖੋ',replay:'ਮੁੜ ਚਲਾਓ',realFrom:'ਅਸਲ ਕਹਾਣੀ',
  nsTag:x=>`ਤੁਸੀਂ ${x} ਪੂਰਾ ਕਰ ਲਿਆ`,nsT:'ਤੁਹਾਡੇ ਅਗਲੇ ਕਦਮ',nsSub:'Kern County ਵਿੱਚ ਮੈਮੋਗ੍ਰਾਮ ਕਿਵੇਂ ਕਰਵਾਈਏ।',
@@ -78,7 +78,7 @@ Object.assign(STR.pa,{
  s3T:'ਰੈਫ਼ਰਲ ਮੰਗੋ',s3B:'ਆਪਣੇ ਕਲੀਨਿਕ ਤੋਂ ਪੁੱਛੋ, ਜਾਂ Bakersfield ਵਿੱਚ Clinica Sierra Vista Women’s Health ਨੂੰ ਕਾਲ ਕਰੋ।',s3C:'(833) 278-4584 ’ਤੇ ਕਾਲ ਕਰੋ',
  s4T:'ਸਵਾਰੀ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ',s4B:'Kern Family Health Care ਦੇ ਮੈਂਬਰਾਂ ਨੂੰ ਸਵਾਰੀ ਮਿਲ ਸਕਦੀ ਹੈ। ਘੱਟੋ-ਘੱਟ 5 ਦਿਨ ਪਹਿਲਾਂ 1-800-391-2000 ’ਤੇ ਕਾਲ ਕਰੋ ਅਤੇ 3 ਦਬਾਓ। ਹੋ ਸਕੇ ਤਾਂ ਕਿਸੇ ਸਹੇਲੀ ਨੂੰ ਨਾਲ ਲਿਆਓ।',s4C:'ਸਵਾਰੀ ਲਈ ਕਾਲ ਕਰੋ',
  s5T:'ਆਪਣਾ ਮੈਮੋਗ੍ਰਾਮ ਬੁੱਕ ਕਰੋ',s5B:'ਆਪਣੀ ਸਹੂਲਤ ਮੁਤਾਬਕ ਦਿਨ ਅਤੇ ਥਾਂ ਚੁਣੋ।',
- cedars:'Cedars‑Sinai ਨਾਲ ਮੈਮੋਗ੍ਰਾਮ ਬੁੱਕ ਕਰੋ',later:'ਫਿਰ ਕਦੇ',opCedars:'Cedars-Sinai ਬੁਕਿੰਗ ਖੁੱਲ੍ਹ ਰਹੀ ਹੈ',calling:n=>`${n} ’ਤੇ ਕਾਲ ਹੋ ਰਹੀ ਹੈ`});
+ cedars:'ਮੈਮੋਗ੍ਰਾਮ ਬੁੱਕ ਕਰੋ',later:'ਫਿਰ ਕਦੇ',opCedars:'Cedars-Sinai ਬੁਕਿੰਗ ਖੁੱਲ੍ਹ ਰਹੀ ਹੈ',calling:n=>`${n} ’ਤੇ ਕਾਲ ਹੋ ਰਹੀ ਹੈ`});
 
 
 ['https://www.youtube-nocookie.com','https://www.youtube.com','https://i.ytimg.com','https://www.google.com'].forEach(h=>{const l=document.createElement('link');l.rel='preconnect';l.href=h;l.crossOrigin='';document.head.appendChild(l)});

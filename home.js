@@ -4,7 +4,7 @@
 (function(){
 /* ---------- copy ---------- */
 Object.assign(STR.en,{
- youCan:'You can help',profiles:'Who you’re learning for',profilesSub:'Switch people to see stories and tips for each one.',me:'Me',addPerson:'Add someone',redo:'Edit answers',
+ youCan:'Ways to support',profiles:'Who you’re learning for',profilesSub:'Switch people to see stories and tips for each one.',me:'Me',addPerson:'Add someone',redo:'Edit answers',
  pickedFor:n=>`Picked for ${n}`,helpT:n=>`How to help ${n}`,help1:'Listen to a story together',help2:'Find a place and book a time',help3:'Go with her on the day',helpH:'You know her best. Each topic has a tip for you.',
  g0T_o:p=>`${cap(p)} doesn’t need routine mammograms yet.`,g0B_o:p=>`Encourage ${p} to notice how their breasts normally look and feel.`,g1T_o:p=>`For ${p}, mammograms usually start at 40.`,g1B_o:p=>`Ask what ${p} knows about their family’s health history.`,
  g2T_o:p=>`It’s time for ${p} to start: once every 2 years.`,g3T_o:p=>`${cap(p)} should keep going: once every 2 years until 74.`,g3B_o:p=>`Regular mammograms catch changes early. After 75, ${p} can decide with a doctor.`,
@@ -27,7 +27,7 @@ Object.assign(STR.en,{
  tag3d:'3D mammogram',tagWomen:'Women’s center',tagEve:'Evening & weekend hours',tagScreen:'Screening mammogram',tagSlide:'Sliding-scale fees',tagUnins:'Uninsured welcome',tagRef:'Ask for a referral',tagAll:'Serves everyone',
  addr3:'3 locations in Bakersfield',findEmpty:'Type a ZIP code or address first'});
 Object.assign(STR.es,{
- youCan:'Tú puedes ayudar',profiles:'Para quién aprendes',profilesSub:'Cambia de persona para ver historias y consejos para cada una.',me:'Yo',addPerson:'Agregar a alguien',redo:'Editar',
+ youCan:'Formas de apoyar',profiles:'Para quién aprendes',profilesSub:'Cambia de persona para ver historias y consejos para cada una.',me:'Yo',addPerson:'Agregar a alguien',redo:'Editar',
  pickedFor:n=>`Elegido para ${n}`,helpT:n=>`Cómo ayudar a ${n}`,help1:'Escuchen una historia juntas',help2:'Busca un lugar y agenda una cita',help3:'Acompáñala ese día',helpH:'Tú la conoces mejor. Cada tema tiene un consejo para ti.',
  g0T_o:p=>`${cap(p)} todavía no necesita mamografías de rutina.`,g0B_o:p=>`Anima a ${p} a conocer cómo se ven y se sienten sus senos.`,g1T_o:p=>`Para ${p}, las mamografías suelen empezar a los 40.`,g1B_o:p=>`Pregunta qué sabe ${p} del historial de salud de su familia.`,
  g2T_o:p=>`Es hora de que ${p} empiece: una vez cada 2 años.`,g3T_o:p=>`${cap(p)} debe seguir: una vez cada 2 años hasta los 74.`,g3B_o:p=>`Las mamografías regulares detectan cambios a tiempo. Después de los 75, ${p} puede decidir con su médico.`,
@@ -101,11 +101,11 @@ const css=`
 .bf-fold-h .t{flex:1;min-width:0}.bf-fold-h b{display:block;font-size:17px;font-weight:700}.bf-fold-h small{display:block;font-size:13px;font-weight:500;color:var(--ink-slate);margin-top:2px}
 .bf-fold-h>svg{transition:transform .24s cubic-bezier(.23,1,.32,1)}
 .bf-hico{width:40px;height:40px;border-radius:50%;background:#f8d3e2;display:flex;align-items:center;justify-content:center;flex:none}
-.bf-fold-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;animation:obrel .3s cubic-bezier(.23,1,.32,1) both}
-.bf-hstep{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px;border-radius:16px;background:var(--sand);text-align:left;color:var(--nightfall)}
-.bf-hp .bf-hstep{background:var(--pearl);margin-bottom:10px}
-.bf-hnum{flex:none;width:28px;height:28px;border-radius:50%;background:#e56296;color:var(--sand);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-.bf-hstep .t{flex:1;min-width:0}.bf-hstep b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.bf-fold-b{padding:6px 14px 0;display:flex;flex-direction:column;gap:0;animation:obrel .3s cubic-bezier(.23,1,.32,1) both}
+.bf-hstep{position:relative;display:flex;align-items:flex-start;gap:14px;width:100%;padding:0 4px 22px;text-align:left;color:var(--nightfall);background:none}
+.bf-hstep:not(:last-child)::before{content:"";position:absolute;left:18px;top:34px;bottom:4px;border-left:2px dashed #f2b8cf}
+.bf-hnum{position:relative;z-index:1;flex:none;width:30px;height:30px;border-radius:50%;background:#f8d3e2;color:#c2386f;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.bf-hstep .t{padding-top:4px;flex:1;min-width:0}.bf-hstep b{display:block;font-size:16px;font-weight:700;line-height:1.25}
 .bf-hstep small{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink-slate)}
 .bf-cta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;height:32px;padding:0 12px;border-radius:999px;background:var(--nightfall);color:var(--sand);font-style:normal;font-size:13px;font-weight:600}
 .bf-x{position:absolute;right:20px;top:34px;width:40px;height:40px;border-radius:50%;background:var(--pearl);display:flex;align-items:center;justify-content:center;z-index:2}
@@ -128,7 +128,7 @@ const css=`
 .bf-help li,.bf-help li button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;font-size:15px;font-weight:600;text-align:left;color:var(--nightfall)}
 .bf-help li button svg{margin-left:auto}
 .bf-help li span{flex:none;width:26px;height:26px;border-radius:50%;background:#e56296;color:var(--sand);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.bf-tip{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+.bf-tip{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
 .bf-age .fam{flex-direction:column;gap:0}
 .bf-age{background:var(--pearl);border-radius:20px;padding:16px 18px 14px;margin-bottom:14px}
 .bf-age .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.3px}
