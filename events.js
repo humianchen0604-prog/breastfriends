@@ -3,7 +3,8 @@
 (function(){
 const E=EVENTS.find(e=>e.id==='ornaments');if(!E)return;
 E.title={en:'Community Table Ornament Making Workshop',es:'Taller comunitario de adornos navideños',pa:'ਕਮਿਊਨਿਟੀ ਟੇਬਲ ਸਜਾਵਟ ਵਰਕਸ਼ਾਪ'};
-E.time='10:00 AM';E.end='12:00 PM';
+E.time='10:00 AM';E.end='12:00 PM';E.img='workshop-community.jpg';
+{const c=EVENTS.find(e=>e.id==='cards'),w=EVENTS.find(e=>e.id==='wreath');if(c)c.img='workshop-ornament-ball.jpg';if(w)w.img='workshop-crafting.jpg'}
 
 const X=(en,es)=>({en,es});
 const C={
