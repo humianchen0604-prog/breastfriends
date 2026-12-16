@@ -255,9 +255,9 @@ mark{background:none;color:inherit;padding:0}
 @media (max-width:760px){.proto{display:flex;justify-content:center}.shell{padding:16px}.rail{display:none}.fr{width:calc(50% - 12px)}.board{gap:16px 12px}.fr .box{width:100%}}
 .app-only{background:var(--sand);overflow:hidden}
 .app-only #root{display:flex;justify-content:center;align-items:flex-start;height:100%}
-.app-only .phone{border:0;border-radius:0;transform-origin:top center}
+.app-only .phone{border:0;border-radius:0;transform-origin:top center;margin-top:-40px}
 .app-only .sheet{left:0}
-@media (max-width:500px){.app-only .phone{width:100vw;height:100vh;height:100dvh}.app-only .sheet{width:100%}}
+@media (max-width:500px){.app-only .phone{width:100vw;height:calc(100vh + 40px);height:calc(100dvh + 40px)}.app-only .sheet{width:100%}}
 .view .vlink{display:flex;align-items:center;height:34px;padding:0 14px;white-space:nowrap;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 </style>
 </head>
@@ -590,7 +590,7 @@ const VIEWPATH={board:'/gallery',proto:'/spec'};
 function syncLang(){document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===G))}
 function syncRail(id){if(id)current=id;document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.f===current&&!!id))}
 function appView(){const root=document.getElementById('root');document.body.classList.add('app-only');mount(root);load(PRESETS['ob-welcome']?'ob-welcome':'home');
- const ph=root.querySelector('.phone');const fit=()=>{if(innerWidth<=500){ph.style.transform='';return}const z=Math.min(1,innerHeight/844,innerWidth/390);ph.style.transform=z<1?`scale(${z})`:''};fit();if(!window.__appFit){window.__appFit=1;addEventListener('resize',()=>{const p=document.querySelector('.app-only .phone');if(p){const z=innerWidth<=500?1:Math.min(1,innerHeight/844,innerWidth/390);p.style.transform=z<1?`scale(${z})`:''}})}}
+ const ph=root.querySelector('.phone');const fit=()=>{if(innerWidth<=500){ph.style.transform='';return}const z=Math.min(1,innerHeight/804,innerWidth/390);ph.style.transform=z<1?`scale(${z})`:''};fit();if(!window.__appFit){window.__appFit=1;addEventListener('resize',()=>{const p=document.querySelector('.app-only .phone');if(p){const z=innerWidth<=500?1:Math.min(1,innerHeight/804,innerWidth/390);p.style.transform=z<1?`scale(${z})`:''}})}}
 function shell(){if(MODE==='app')return appView();const root=document.getElementById('root');
  root.innerHTML=`<div class="shell"><div class="topbar"><h1>BONTO</h1><div class="tools"><div class="view" aria-label="Language">${[['en','English'],['es','Español'],['pa','ਪੰਜਾਬੀ']].map(([k,l])=>`<button data-l="${k}" class="${G===k?'on':''}">${l}</button>`).join('')}</div><div class="view nav"><a class="vlink" href="/">Prototype</a><button data-v="board" class="${view==='board'?'on':''}">All screens</button><button data-v="proto" class="${view==='proto'?'on':''}">Clickable</button></div></div></div><div id="v"></div></div>`;
  if(location.pathname!==VIEWPATH[view])history.replaceState(null,'',VIEWPATH[view]+location.search);
