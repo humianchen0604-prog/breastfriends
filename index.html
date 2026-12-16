@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Breast Friends Prototype</title>
+<base href="/">
+<title>BONTO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -252,6 +253,12 @@ mark{background:none;color:inherit;padding:0}
 .hw.l{left:-3px;border-radius:2px 0 0 2px}
 .hw.r{right:-3px;border-radius:0 2px 2px 0}
 @media (max-width:760px){.proto{display:flex;justify-content:center}.shell{padding:16px}.rail{display:none}.fr{width:calc(50% - 12px)}.board{gap:16px 12px}.fr .box{width:100%}}
+.app-only{background:var(--sand);overflow:hidden}
+.app-only #root{display:flex;justify-content:center;align-items:flex-start;height:100%}
+.app-only .phone{border:0;border-radius:0;transform-origin:top center}
+.app-only .sheet{left:0}
+@media (max-width:500px){.app-only .phone{width:100vw;height:100vh;height:100dvh}.app-only .sheet{width:100%}}
+.view .vlink{display:flex;align-items:center;height:34px;padding:0 14px;white-space:nowrap;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
@@ -259,7 +266,7 @@ mark{background:none;color:inherit;padding:0}
 <script>
 /* ---------- content ---------- */
 const STR={
-en:{hello:'Breast Friends',mam:'Mammogram screening',stories:n=>`${n} stories`,women:n=>`${n} women answered`,clips:n=>`${n} clips`,
+en:{hello:'BONTO',mam:'Mammogram screening',stories:n=>`${n} stories`,women:n=>`${n} women answered`,clips:n=>`${n} clips`,
  hurt:'Does it hurt?',family:'Family & kids',cost:'How much it costs',costQ:'How much it costs?',getting:'Getting there',after:'After the result',all:'All stories',
  topicL:'Topic: ',events:'Events and Workshops',miles:'miles',today:'Today',sun:'Sunday',sat:'Saturday',nov8:'Nov 8',nov9:'Nov 9',
  center:'Art and Spirituality Center',toAudio:'Switch to audio',toVideo:'Switch to video',ep:'Does a mammogram hurt?',playlist:'Playlist',
@@ -267,11 +274,11 @@ en:{hello:'Breast Friends',mam:'Mammogram screening',stories:n=>`${n} stories`,w
  search:'Search',ph:'Search stories, people, events',recent:'Recent',browse:'Browse topics',clear:'Clear search',fAll:'All',fTopics:'Topics',fStories:'Stories',fMoments:'In the stories',fEvents:'Events',
  noneT:q=>`Nothing for “${q}” yet`,noneB:'Try a shorter word, or start with one of these.',tryA:'hurt',tryB:'cost',tryC:'ride',recentA:'does it hurt',recentB:'free mammogram',recentC:'ride to clinic',
  shareTitle:'Share this story',shareEvent:'Share this workshop',whole:'Whole story',moment:'This moment',msg:'Messages',wa:'WhatsApp',copy:'Copy link',copied:'Copied',fb:'Facebook',ig:'Instagram',linkCopied:'Link copied',opening:c=>`Opening ${c}`,
- workshop:'Workshop',free:'Free',cost2:'to attend',min:'90 min',len:'hands-on',spots:n=>`${n} spots`,left:'still open',about:'About',aboutB:'Make something by hand alongside other women in the Breast Friends community. No art experience needed. Come as you are and take your time.',know:'Good to know',k1:'All supplies are provided',k2:'Bring a friend or caregiver',k3:'Spanish interpreter on site',host:'Your host',hear:"Hear Elena's story",where:'Where',whereL:'Where',away:'Bakersfield · 40 miles away',dirs:'Get directions',save:'Save my spot',going:"You're going",goingB:'Going',
+ workshop:'Workshop',free:'Free',cost2:'to attend',min:'90 min',len:'hands-on',spots:n=>`${n} spots`,left:'still open',about:'About',aboutB:'Make something by hand alongside other women in the BONTO community. No art experience needed. Come as you are and take your time.',know:'Good to know',k1:'All supplies are provided',k2:'Bring a friend or caregiver',k3:'Spanish interpreter on site',host:'Your host',hear:"Hear Elena's story",where:'Where',whereL:'Where',away:'Bakersfield · 40 miles away',dirs:'Get directions',save:'Save my spot',going:"You're going",goingB:'Going',
  rsvp:'Save your spot',howMany:'How many are coming?',inclYou:'Including you',interp:'Need an interpreter?',none:'No',confirm:'Confirm my spot',inT:"You're in!",inB:(d,t)=>`${d} at ${t}`,addCal:'Add to calendar',done:'Done',calAdded:'Added to calendar',dirOpen:'Opening directions',
  locT:'Find events near',radius:'Distance',show:'Show events',back:'Back',close:'Close',share:'Share',list:'Playlist',play:'Play',pause:'Pause',heart:'Save',more2:'More options',globe:'Change language',back10:'Back 10 seconds',fwd10:'Forward 10 seconds',home:'Home',myScr:'Events',
  caption:'For some women, it hurts a little.'},
-es:{hello:'Breast Friends',mam:'Mamografía',stories:n=>`${n} historias`,women:n=>`${n} mujeres respondieron`,clips:n=>`${n} clips`,
+es:{hello:'BONTO',mam:'Mamografía',stories:n=>`${n} historias`,women:n=>`${n} mujeres respondieron`,clips:n=>`${n} clips`,
  hurt:'¿Duele?',family:'Familia e hijos',cost:'Cuánto cuesta',costQ:'¿Cuánto cuesta?',getting:'Cómo llegar',after:'Tras el resultado',all:'Todas',
  topicL:'Tema: ',events:'Eventos y talleres',miles:'millas',today:'Hoy',sun:'domingo',sat:'sábado',nov8:'8 nov',nov9:'9 nov',
  center:'Centro de Arte y Espiritualidad',toAudio:'Cambiar a audio',toVideo:'Cambiar a video',ep:'¿Duele una mamografía?',playlist:'Lista',
@@ -279,11 +286,11 @@ es:{hello:'Breast Friends',mam:'Mamografía',stories:n=>`${n} historias`,women:n
  search:'Buscar',ph:'Busca historias, personas, eventos',recent:'Recientes',browse:'Explorar temas',clear:'Borrar búsqueda',fAll:'Todo',fTopics:'Temas',fStories:'Historias',fMoments:'En las historias',fEvents:'Eventos',
  noneT:q=>`Aún no hay nada para “${q}”`,noneB:'Prueba una palabra más corta o empieza con una de estas.',tryA:'duele',tryB:'cuesta',tryC:'llegar',recentA:'¿duele?',recentB:'mamografía gratis',recentC:'transporte a la clínica',
  shareTitle:'Compartir esta historia',shareEvent:'Compartir este taller',whole:'Historia completa',moment:'Este momento',msg:'Mensajes',wa:'WhatsApp',copy:'Copiar',copied:'Copiado',fb:'Facebook',ig:'Instagram',linkCopied:'Enlace copiado',opening:c=>`Abriendo ${c}`,
- workshop:'Taller',free:'Gratis',cost2:'la entrada',min:'90 min',len:'práctico',spots:n=>`${n} lugares`,left:'disponibles',about:'Acerca de',aboutB:'Crea algo con tus manos junto a otras mujeres de la comunidad Breast Friends. No necesitas experiencia. Ven como eres y a tu ritmo.',know:'Es bueno saber',k1:'Incluye todos los materiales',k2:'Trae a una amiga o cuidadora',k3:'Intérprete de español en el lugar',host:'Te recibe',hear:'Escucha la historia de Elena',where:'Dónde',whereL:'Dónde',away:'Bakersfield · a 40 millas',dirs:'Cómo llegar',save:'Reservar mi lugar',going:'Vas a asistir',goingB:'Asistirás',
+ workshop:'Taller',free:'Gratis',cost2:'la entrada',min:'90 min',len:'práctico',spots:n=>`${n} lugares`,left:'disponibles',about:'Acerca de',aboutB:'Crea algo con tus manos junto a otras mujeres de la comunidad BONTO. No necesitas experiencia. Ven como eres y a tu ritmo.',know:'Es bueno saber',k1:'Incluye todos los materiales',k2:'Trae a una amiga o cuidadora',k3:'Intérprete de español en el lugar',host:'Te recibe',hear:'Escucha la historia de Elena',where:'Dónde',whereL:'Dónde',away:'Bakersfield · a 40 millas',dirs:'Cómo llegar',save:'Reservar mi lugar',going:'Vas a asistir',goingB:'Asistirás',
  rsvp:'Reserva tu lugar',howMany:'¿Cuántas personas vienen?',inclYou:'Contándote a ti',interp:'¿Necesitas intérprete?',none:'No',confirm:'Confirmar mi lugar',inT:'¡Ya estás dentro!',inB:(d,t)=>`${d} a las ${t}`,addCal:'Al calendario',done:'Listo',calAdded:'Añadido al calendario',dirOpen:'Abriendo indicaciones',
  locT:'Buscar eventos cerca de',radius:'Distancia',show:'Ver eventos',back:'Atrás',close:'Cerrar',share:'Compartir',list:'Lista',play:'Reproducir',pause:'Pausa',heart:'Guardar',more2:'Más opciones',globe:'Cambiar idioma',back10:'Atrás 10 segundos',fwd10:'Adelante 10 segundos',home:'Inicio',myScr:'Eventos',
  caption:'Para algunas mujeres, duele un poco.'},
-pa:{hello:'Breast Friends',mam:'ਮੈਮੋਗ੍ਰਾਮ ਜਾਂਚ',stories:n=>`${n} ਕਹਾਣੀਆਂ`,women:n=>`${n} ਔਰਤਾਂ ਨੇ ਜਵਾਬ ਦਿੱਤਾ`,clips:n=>`${n} ਕਲਿੱਪ`,
+pa:{hello:'BONTO',mam:'ਮੈਮੋਗ੍ਰਾਮ ਜਾਂਚ',stories:n=>`${n} ਕਹਾਣੀਆਂ`,women:n=>`${n} ਔਰਤਾਂ ਨੇ ਜਵਾਬ ਦਿੱਤਾ`,clips:n=>`${n} ਕਲਿੱਪ`,
  hurt:'ਕੀ ਦਰਦ ਹੁੰਦਾ ਹੈ?',family:'ਪਰਿਵਾਰ ਅਤੇ ਬੱਚੇ',cost:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ',costQ:'ਕਿੰਨਾ ਖਰਚਾ ਆਉਂਦਾ ਹੈ?',getting:'ਉੱਥੇ ਕਿਵੇਂ ਪਹੁੰਚੀਏ',after:'ਨਤੀਜੇ ਤੋਂ ਬਾਅਦ',all:'ਸਾਰੀਆਂ ਕਹਾਣੀਆਂ',
  topicL:'ਵਿਸ਼ਾ: ',events:'ਸਮਾਗਮ ਅਤੇ ਵਰਕਸ਼ਾਪਾਂ',miles:'ਮੀਲ',today:'ਅੱਜ',sun:'ਐਤਵਾਰ',sat:'ਸ਼ਨਿੱਚਰਵਾਰ',nov8:'8 ਨਵੰ',nov9:'9 ਨਵੰ',
  center:'ਕਲਾ ਅਤੇ ਅਧਿਆਤਮ ਕੇਂਦਰ',toAudio:'ਆਡੀਓ ’ਤੇ ਜਾਓ',toVideo:'ਵੀਡੀਓ ’ਤੇ ਜਾਓ',ep:'ਕੀ ਮੈਮੋਗ੍ਰਾਮ ਨਾਲ ਦਰਦ ਹੁੰਦਾ ਹੈ?',playlist:'ਪਲੇਲਿਸਟ',
@@ -291,7 +298,7 @@ pa:{hello:'Breast Friends',mam:'ਮੈਮੋਗ੍ਰਾਮ ਜਾਂਚ',storie
  search:'ਖੋਜੋ',ph:'ਕਹਾਣੀਆਂ, ਲੋਕ, ਸਮਾਗਮ ਖੋਜੋ',recent:'ਹਾਲੀਆ',browse:'ਵਿਸ਼ੇ ਵੇਖੋ',clear:'ਖੋਜ ਮਿਟਾਓ',fAll:'ਸਭ',fTopics:'ਵਿਸ਼ੇ',fStories:'ਕਹਾਣੀਆਂ',fMoments:'ਕਹਾਣੀਆਂ ਵਿੱਚੋਂ',fEvents:'ਸਮਾਗਮ',
  noneT:q=>`“${q}” ਲਈ ਅਜੇ ਕੁਝ ਨਹੀਂ`,noneB:'ਛੋਟਾ ਸ਼ਬਦ ਵਰਤੋ, ਜਾਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।',tryA:'ਦਰਦ',tryB:'ਖਰਚਾ',tryC:'ਪਹੁੰਚ',recentA:'ਕੀ ਦਰਦ ਹੁੰਦਾ ਹੈ',recentB:'ਮੁਫ਼ਤ ਮੈਮੋਗ੍ਰਾਮ',recentC:'ਕਲੀਨਿਕ ਤੱਕ ਸਵਾਰੀ',
  shareTitle:'ਇਹ ਕਹਾਣੀ ਸਾਂਝੀ ਕਰੋ',shareEvent:'ਇਹ ਵਰਕਸ਼ਾਪ ਸਾਂਝੀ ਕਰੋ',whole:'ਪੂਰੀ ਕਹਾਣੀ',moment:'ਇਹ ਪਲ',msg:'ਸੁਨੇਹੇ',wa:'WhatsApp',copy:'ਲਿੰਕ ਕਾਪੀ',copied:'ਕਾਪੀ ਹੋਇਆ',fb:'Facebook',ig:'Instagram',linkCopied:'ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ',opening:c=>`${c} ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ`,
- workshop:'ਵਰਕਸ਼ਾਪ',free:'ਮੁਫ਼ਤ',cost2:'ਦਾਖਲਾ',min:'90 ਮਿੰਟ',len:'ਹੱਥੀਂ ਕੰਮ',spots:n=>`${n} ਥਾਵਾਂ`,left:'ਅਜੇ ਖਾਲੀ',about:'ਜਾਣਕਾਰੀ',aboutB:'Breast Friends ਭਾਈਚਾਰੇ ਦੀਆਂ ਹੋਰ ਔਰਤਾਂ ਨਾਲ ਮਿਲ ਕੇ ਆਪਣੇ ਹੱਥੀਂ ਕੁਝ ਬਣਾਓ। ਕਿਸੇ ਕਲਾ ਦੇ ਤਜਰਬੇ ਦੀ ਲੋੜ ਨਹੀਂ। ਜਿਵੇਂ ਹੋ, ਉਵੇਂ ਆਓ ਅਤੇ ਆਰਾਮ ਨਾਲ ਕਰੋ।',know:'ਜਾਣਨ ਵਾਲੀਆਂ ਗੱਲਾਂ',k1:'ਸਾਰਾ ਸਮਾਨ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ',k2:'ਕਿਸੇ ਸਹੇਲੀ ਜਾਂ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੇ ਨੂੰ ਨਾਲ ਲਿਆਓ',k3:'ਮੌਕੇ ’ਤੇ ਸਪੇਨੀ ਦੁਭਾਸ਼ੀਆ',host:'ਤੁਹਾਡੀ ਮੇਜ਼ਬਾਨ',hear:'Elena ਦੀ ਕਹਾਣੀ ਸੁਣੋ',where:'ਕਿੱਥੇ',whereL:'ਕਿੱਥੇ',away:'Bakersfield · 40 ਮੀਲ ਦੂਰ',dirs:'ਰਸਤਾ ਵੇਖੋ',save:'ਮੇਰੀ ਥਾਂ ਰਾਖਵੀਂ ਕਰੋ',going:'ਤੁਸੀਂ ਆ ਰਹੇ ਹੋ',goingB:'ਆ ਰਹੇ ਹੋ',
+ workshop:'ਵਰਕਸ਼ਾਪ',free:'ਮੁਫ਼ਤ',cost2:'ਦਾਖਲਾ',min:'90 ਮਿੰਟ',len:'ਹੱਥੀਂ ਕੰਮ',spots:n=>`${n} ਥਾਵਾਂ`,left:'ਅਜੇ ਖਾਲੀ',about:'ਜਾਣਕਾਰੀ',aboutB:'BONTO ਭਾਈਚਾਰੇ ਦੀਆਂ ਹੋਰ ਔਰਤਾਂ ਨਾਲ ਮਿਲ ਕੇ ਆਪਣੇ ਹੱਥੀਂ ਕੁਝ ਬਣਾਓ। ਕਿਸੇ ਕਲਾ ਦੇ ਤਜਰਬੇ ਦੀ ਲੋੜ ਨਹੀਂ। ਜਿਵੇਂ ਹੋ, ਉਵੇਂ ਆਓ ਅਤੇ ਆਰਾਮ ਨਾਲ ਕਰੋ।',know:'ਜਾਣਨ ਵਾਲੀਆਂ ਗੱਲਾਂ',k1:'ਸਾਰਾ ਸਮਾਨ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ',k2:'ਕਿਸੇ ਸਹੇਲੀ ਜਾਂ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੇ ਨੂੰ ਨਾਲ ਲਿਆਓ',k3:'ਮੌਕੇ ’ਤੇ ਸਪੇਨੀ ਦੁਭਾਸ਼ੀਆ',host:'ਤੁਹਾਡੀ ਮੇਜ਼ਬਾਨ',hear:'Elena ਦੀ ਕਹਾਣੀ ਸੁਣੋ',where:'ਕਿੱਥੇ',whereL:'ਕਿੱਥੇ',away:'Bakersfield · 40 ਮੀਲ ਦੂਰ',dirs:'ਰਸਤਾ ਵੇਖੋ',save:'ਮੇਰੀ ਥਾਂ ਰਾਖਵੀਂ ਕਰੋ',going:'ਤੁਸੀਂ ਆ ਰਹੇ ਹੋ',goingB:'ਆ ਰਹੇ ਹੋ',
  rsvp:'ਆਪਣੀ ਥਾਂ ਰਾਖਵੀਂ ਕਰੋ',howMany:'ਕਿੰਨੇ ਲੋਕ ਆ ਰਹੇ ਹਨ?',inclYou:'ਤੁਹਾਨੂੰ ਮਿਲਾ ਕੇ',interp:'ਕੀ ਦੁਭਾਸ਼ੀਏ ਦੀ ਲੋੜ ਹੈ?',none:'ਨਹੀਂ',confirm:'ਮੇਰੀ ਥਾਂ ਪੱਕੀ ਕਰੋ',inT:'ਤੁਹਾਡੀ ਥਾਂ ਪੱਕੀ ਹੋ ਗਈ!',inB:(d,t)=>`${d}, ${t}`,addCal:'ਕੈਲੰਡਰ ਵਿੱਚ',done:'ਹੋ ਗਿਆ',calAdded:'ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ',dirOpen:'ਰਸਤਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ',
  locT:'ਨੇੜਲੇ ਸਮਾਗਮ ਲੱਭੋ',radius:'ਦੂਰੀ',show:'ਸਮਾਗਮ ਵੇਖੋ',back:'ਪਿੱਛੇ',close:'ਬੰਦ ਕਰੋ',share:'ਸਾਂਝਾ ਕਰੋ',list:'ਪਲੇਲਿਸਟ',play:'ਚਲਾਓ',pause:'ਰੋਕੋ',heart:'ਸੰਭਾਲੋ',more2:'ਹੋਰ ਵਿਕਲਪ',globe:'ਭਾਸ਼ਾ ਬਦਲੋ',back10:'10 ਸਕਿੰਟ ਪਿੱਛੇ',fwd10:'10 ਸਕਿੰਟ ਅੱਗੇ',home:'ਮੁੱਖ ਪੰਨਾ',myScr:'ਸਮਾਗਮ',
  caption:'ਕੁਝ ਔਰਤਾਂ ਨੂੰ ਥੋੜ੍ਹਾ ਦਰਦ ਹੁੰਦਾ ਹੈ।'}};
@@ -367,6 +374,7 @@ const GROUPS=[
 
 /* ---------- state ---------- */
 const frameId=new URLSearchParams(location.search).get('frame');
+const MODE=frameId?'frame':/^\/gallery\/?$/.test(location.pathname)?'gallery':/^\/spec\/?$/.test(location.pathname)?'spec':'app';
 let G=new URLSearchParams(location.search).get('lang')||'en';
 let S,hist=[];
 function fresh(p={}){return{s:'home',topic:'hurt',mode:'video',lang:'en',sheet:null,q:'',filter:'all',share:null,ev:'cards',going:{},guests:1,interp:'none',city:'Bakersfield',miles:40,open:'hurt',cur:0,playing:true,...JSON.parse(JSON.stringify(p))}}
@@ -577,11 +585,15 @@ function load(id){S=fresh({lang:G,...PRESETS[id]});if(id==='results')S.q=t('tryA
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.sheet)closeSheet()});
 
 /* ---------- review shell ---------- */
-let current='home',view='board';
+let current='home',view=MODE==='spec'?'proto':'board';
+const VIEWPATH={board:'/gallery',proto:'/spec'};
 function syncLang(){document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===G))}
 function syncRail(id){if(id)current=id;document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.f===current&&!!id))}
-function shell(){const root=document.getElementById('root');
- root.innerHTML=`<div class="shell"><div class="topbar"><h1>Breast Friends</h1><div class="tools"><div class="view" aria-label="Language">${[['en','English'],['es','Español'],['pa','ਪੰਜਾਬੀ']].map(([k,l])=>`<button data-l="${k}" class="${G===k?'on':''}">${l}</button>`).join('')}</div><div class="view"><button data-v="board" class="${view==='board'?'on':''}">All screens</button><button data-v="proto" class="${view==='proto'?'on':''}">Clickable</button></div></div></div><div id="v"></div></div>`;
+function appView(){const root=document.getElementById('root');document.body.classList.add('app-only');mount(root);load(PRESETS['ob-welcome']?'ob-welcome':'home');
+ const ph=root.querySelector('.phone');const fit=()=>{if(innerWidth<=500){ph.style.transform='';return}const z=Math.min(1,innerHeight/844,innerWidth/390);ph.style.transform=z<1?`scale(${z})`:''};fit();if(!window.__appFit){window.__appFit=1;addEventListener('resize',()=>{const p=document.querySelector('.app-only .phone');if(p){const z=innerWidth<=500?1:Math.min(1,innerHeight/844,innerWidth/390);p.style.transform=z<1?`scale(${z})`:''}})}}
+function shell(){if(MODE==='app')return appView();const root=document.getElementById('root');
+ root.innerHTML=`<div class="shell"><div class="topbar"><h1>BONTO</h1><div class="tools"><div class="view" aria-label="Language">${[['en','English'],['es','Español'],['pa','ਪੰਜਾਬੀ']].map(([k,l])=>`<button data-l="${k}" class="${G===k?'on':''}">${l}</button>`).join('')}</div><div class="view nav"><a class="vlink" href="/">Prototype</a><button data-v="board" class="${view==='board'?'on':''}">All screens</button><button data-v="proto" class="${view==='proto'?'on':''}">Clickable</button></div></div></div><div id="v"></div></div>`;
+ if(location.pathname!==VIEWPATH[view])history.replaceState(null,'',VIEWPATH[view]+location.search);
  root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;shell()});
  root.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{G=b.dataset.l;if(view==='proto'){S.lang=G;if(S.s==='search'&&current==='results')S.q=t('tryA');syncLang();render()}else shell()});
  const v=root.querySelector('#v');

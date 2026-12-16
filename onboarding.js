@@ -160,7 +160,7 @@ function header(n){const pos=ORDER.indexOf(n),tot=ORDER.length-1;return `<div cl
 function question(s){return `<div class="ob-q"><h1>${tq(s.q)}</h1><p>${tq(s.h)}</p></div>`}
 
 V.onboard=function(){const n=S.ob||0,a=A();
- if(n===0)return `<div class="ob">${HERO}<div class="ob-brand">Breast Friends</div>
+ if(n===0)return `<div class="ob">${HERO}<div class="ob-brand">BONTO</div>
   <button class="ob-globe" data-a="sheet:language" aria-label="${t('globe')}">${img('ic-globe-28.svg',28)}</button>
   <h1 class="ob-big">${t('obHead')}</h1><button class="ob-cta press" style="top:740px" data-a="obnext">${t('obStart')}</button></div>`;
  if(n===6)return `<div class="ob ob-build" role="status" aria-live="polite"><div class="ob-spin" aria-hidden="true">${QUAD}</div><h1 class="ob-load">${tq('building')}</h1></div>`;

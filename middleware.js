@@ -20,7 +20,7 @@ const page = (failed) => new Response(`<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Breast Friends</title>
+<title>BONTO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ button:focus-visible{outline:2px solid #9faff8;outline-offset:2px}
 </head>
 <body>
 <form method="post" action="/__enter">
-<h1>Breast Friends</h1>
+<h1>BONTO</h1>
 <p>Enter the password to view this prototype.</p>
 <label for="password">Password</label>
 <input id="password" name="password" type="password" autocomplete="current-password" autofocus required${failed ? ' aria-describedby="error"' : ''}>
